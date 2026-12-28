@@ -15,7 +15,8 @@ set_progress(0.2);
 		ifelse(is_mounted("/cache"), unmount("/cache"));
 		ifelse(is_mounted("/data"), unmount("/data"));
 		ifelse(is_mounted("/odm"), unmount("/odm"));
-	
+		ifelse(is_mounted("/metadata"), unmount("/metadata"));
+
 set_progress(0.5);
 	ui_print(" + Executing repartition script");
 		package_extract_file("sgdisk", "/tmp/sgdisk");
@@ -29,11 +30,13 @@ set_progress(0.5);
 		ifelse(is_mounted("/cache"), unmount("/cache"));
 		ifelse(is_mounted("/data"), unmount("/data"));
 		ifelse(is_mounted("/odm"), unmount("/odm"));
+		ifelse(is_mounted("/metadata"), unmount("/metadata"));
 		format("ext4", "EMMC", "/dev/block/platform/13540000.dwmmc0/by-name/ODM", "0", "/odm");
 	ui_print(" INFO: NEW PARTITIONS SIZES");
-	ui_print("       SYSTEM: 2695MB");
-	ui_print("       VENDOR: 388MB");
-	ui_print("       CACHE: 32MB");
+	ui_print("       SYSTEM: 4096MB");
+	ui_print("       VENDOR: 512MB");
+	ui_print("       CACHE: 64MB");
+	ui_print("       METADATA: 64MB");
 set_progress(0.9);
 	ui_print(" + Finished! ");
 	ui_print(" ");

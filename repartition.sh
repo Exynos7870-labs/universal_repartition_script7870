@@ -33,6 +33,7 @@
 SYSTEMSIZE=4096
 VENDORSIZE=512
 CACHESIZE=64
+METADATASIZE=64
 MISCSIZE=8 # Only used if the device has no MISC partition yet. 8 MiB is comfortably larger than the ~2KB bootloader_message struct AOSP actually writes there.
 #############
 
@@ -49,6 +50,7 @@ ODM=`$SGDISK --print $DISK | grep ODM | awk '{printf $1}'`
 OMR=`$SGDISK --print $DISK | grep OMR | awk '{printf $1}'`
 VENDOR=`$SGDISK --print $DISK | grep VENDOR | awk '{printf $1}'`
 MISC=`$SGDISK --print $DISK | grep -w MISC | awk '{printf $1}'`
+METADATA=`$SGDISK --print $DISK | grep -iw metadata | awk '{printf $1}'`
 
 DISKCODE=`$SGDISK --print $DISK | grep SYSTEM | awk '{printf $6}'`
 SECSIZE=`$SGDISK --print $DISK | grep 'sector size' | awk '{printf $4}'`
@@ -130,6 +132,12 @@ function calculate() {
 	# device already has one, it is left completely alone (not touched at
 	# all, not even on devices where it happens to sit after SYSTEM).
 
+	# Get metadata partition number and delete it, if exists
+	if [ ! -z $METADATA ]; then
+		METADATAPART=`$SGDISK --print $DISK | grep -iw metadata | awk '{printf $1}'`
+		delete $METADATAPART
+	fi
+
 	# Get USERDATA partition number and delete it
 	DATAPART=`$SGDISK --print $DISK | grep USERDATA | awk '{printf $1}'`
 	delete $DATAPART
@@ -169,6 +177,14 @@ function repart() {
 	if [ ! -z $NAD_REFER ] && [ $NADRFPART -gt $SYSPART ]; then
 		$SGDISK --new=0:0:+$NADRFSIZE --typecode=0:$DISKCODE --change-name=0:NAD_REFER $DISK
 	fi
+
+	# metadata partition (must use lowercase name to match fstab/file_contexts)
+	$SGDISK --new=0:0:+${METADATASIZE}Mib --typecode=0:$DISKCODE --change-name=0:metadata $DISK
+
+	# Clear the beginning of metadata so fs_mgr treats it as wiped and
+	# formats it with ext4 on first boot.
+	METASTART=`$SGDISK --print $DISK | grep -iw metadata | awk '{printf $2}'`
+	dd if=/dev/zero of=$DISK bs=512 seek=$METASTART count=8 conv=notrunc 2>/dev/null
 
 	# MISC: only create a new one if this device doesn't already have one.
 	# Must run before the USERDATA step below, since USERDATA claims all
