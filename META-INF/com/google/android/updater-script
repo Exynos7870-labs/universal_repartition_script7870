@@ -1,49 +1,52 @@
-ui_print("Repart-AOSP10-exynos7870-20220710");
-assert(is_substring("A320", getprop("ro.boot.bootloader")) || is_substring("A600", getprop("ro.boot.bootloader")) || is_substring("G610", getprop("ro.boot.bootloader")) || is_substring("J530", getprop("ro.boot.bootloader")) || is_substring("J701", getprop("ro.boot.bootloader")) || is_substring("J710", getprop("ro.boot.bootloader")) || is_substring("J730", getprop("ro.boot.bootloader")) || is_substring("J600", getprop("ro.boot.bootloader")) || is_substring("T585", getprop("ro.boot.bootloader")) || is_substring("T580", getprop("ro.boot.bootloader")) || abort(" 	This device is not supported - This script only supports A320X, A600X, G610X, J530X, J701X, J710X, J730X, J600X, T580, T585"););
+ui_print("Universal7870 PIT-aware repartition");
+ui_print(" ");
 
-set_progress(0.00);
-	ui_print(" ");
-	ui_print("     Universal7870 repartition script V1.0      ");
-	ui_print("done by @Astrako, values edited by debie/TheObcd");
-	ui_print(" ");
+# Refuse to run unless aroma-config prepared the options file.
+assert(file_getprop("/tmp/aroma/apply.prop","apply_ready")=="1");
+assert(file_getprop("/tmp/aroma/apply.prop","backup_dir")!="");
+assert(file_getprop("/tmp/aroma/apply.prop","pit_out")!="");
 
-set_progress(0.2);
-	ui_print(" ");
-	ui_print(" + Unmounting partitions");
-		ifelse(is_mounted("/system"), unmount("/system"));
-		ifelse(is_mounted("/vendor"), unmount("/vendor"));
-		ifelse(is_mounted("/cache"), unmount("/cache"));
-		ifelse(is_mounted("/data"), unmount("/data"));
-		ifelse(is_mounted("/odm"), unmount("/odm"));
-		ifelse(is_mounted("/metadata"), unmount("/metadata"));
+set_progress(0.05);
 
-set_progress(0.5);
-	ui_print(" + Executing repartition script");
-		package_extract_file("sgdisk", "/tmp/sgdisk");
-		set_perm(0, 0, 0777, "/tmp/sgdisk");
-		package_extract_file("repartition.sh", "/tmp/repartition.sh");
-		set_perm(0, 0, 0777, "/tmp/repartition.sh");
-		run_program("/tmp/repartition.sh");
-		delete_recursive("/tmp/repartition.sh");
-		ifelse(is_mounted("/system"), unmount("/system"));
-		ifelse(is_mounted("/vendor"), unmount("/vendor"));
-		ifelse(is_mounted("/cache"), unmount("/cache"));
-		ifelse(is_mounted("/data"), unmount("/data"));
-		ifelse(is_mounted("/odm"), unmount("/odm"));
-		ifelse(is_mounted("/metadata"), unmount("/metadata"));
-		format("ext4", "EMMC", "/dev/block/platform/13540000.dwmmc0/by-name/ODM", "0", "/odm");
-	ui_print(" INFO: NEW PARTITIONS SIZES");
-	ui_print("       SYSTEM: 4096MB");
-	ui_print("       VENDOR: 512MB");
-	ui_print("       CACHE: 64MB");
-	ui_print("       METADATA: 64MB");
+# Unmount only partition mounts that pit-tool may touch/zero.
+# Never unmount /data, /sdcard or /sdcard1: the zip, the logs and the
+# backup destination live there.
+ifelse(is_mounted("/system"), unmount("/system"));
+ifelse(is_mounted("/vendor"), unmount("/vendor"));
+ifelse(is_mounted("/cache"), unmount("/cache"));
+ifelse(is_mounted("/odm"), unmount("/odm"));
+ifelse(is_mounted("/metadata"), unmount("/metadata"));
+
+ui_print("@Writing new PIT and GPT...");
+set_progress(0.1);
+
+# run_program returns the raw wait status as a string: "0" only on success.
+ifelse(
+  run_program("/tmp/aroma/pit-tool","apply",
+    "--disk","/dev/block/mmcblk0",
+    "--mode",file_getprop("/tmp/aroma/apply.prop","mode"),
+    "--pit",file_getprop("/tmp/aroma/apply.prop","pit"),
+    "--system-mib",file_getprop("/tmp/aroma/apply.prop","system_mib"),
+    "--vendor-mib",file_getprop("/tmp/aroma/apply.prop","vendor_mib"),
+    "--cache-mib",file_getprop("/tmp/aroma/apply.prop","cache_mib"),
+    "--metadata-mib",file_getprop("/tmp/aroma/apply.prop","metadata_mib"),
+    "--misc-mib",file_getprop("/tmp/aroma/apply.prop","misc_mib"),
+    "--odm-mib",file_getprop("/tmp/aroma/apply.prop","odm_mib"),
+    "--write-pit",file_getprop("/tmp/aroma/apply.prop","write_pit"),
+    "--backup-dir",file_getprop("/tmp/aroma/apply.prop","backup_dir"),
+    "--pit-out",file_getprop("/tmp/aroma/apply.prop","pit_out"),
+    "--result","/tmp/aroma/pit-tool-result"
+  ) == "0",
+  ui_print("@PIT and GPT updated successfully"),
+  abort(concat("PIT/GPT update failed: ", file_getprop("/tmp/aroma/pit-tool-result","error")))
+);
+
+ui_print(" ");
+ui_print(concat("New PIT file: ", file_getprop("/tmp/aroma/apply.prop","pit_out")));
+ui_print(concat("Old PIT/GPT backup: ", file_getprop("/tmp/aroma/apply.prop","backup_dir")));
+ui_print("@Reboot to recovery to reload the partition table.");
+ui_print("Format CACHE, SYSTEM, VENDOR, ODM/OMR and DATA in TWRP before flashing a ROM.");
+ui_print("No partition was formatted by this script.");
+
 set_progress(0.9);
-	ui_print(" + Finished! ");
-	ui_print(" ");
-	ui_print(" + REBOOTING TO RECOVERY! ");
-	ui_print("  REMEMBER TO FORMAT SYSTEM, VENDOR, CACHE AND DATA NOW! ");
-	ui_print(" ");
-	
 set_progress(1.0);
-	run_program("/sbin/sh", "-c", "sleep 5");
-	run_program("/sbin/sh", "-c", "reboot recovery");

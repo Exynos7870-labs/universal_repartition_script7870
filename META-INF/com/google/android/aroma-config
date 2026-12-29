@@ -1,0 +1,212 @@
+# Universal7870 PIT-aware repartition installer
+# AROMA Installer UI configuration.
+#
+# Reads a PIT (from the device PIT area or a .pit file), builds a new GPT
+# partition table with pit-tool, backs up the old PIT/GPT and writes the new
+# table. It does NOT format any partition.
+
+ini_set("rom_name", "Universal7870 PIT Repartition");
+ini_set("rom_version", "1.0");
+ini_set("rom_author", "Exynos7870-labs");
+ini_set("rom_device", "Samsung Exynos 7870");
+ini_set("rom_date", "2026");
+ini_set("text_next", "Next");
+ini_set("text_back", "Back");
+ini_set("text_yes", "Yes");
+ini_set("text_no", "No");
+ini_set("text_ok", "OK");
+ini_set("text_quit", "Quit");
+ini_set("text_quit_msg", "Quit the installer? No changes have been made.");
+theme("ics");
+fontresload("0", "ttf/Roboto-Regular.ttf", "10");
+fontresload("1", "ttf/Roboto-Regular.ttf", "14");
+
+# Extract pit-tool from the zip into /tmp/aroma.
+if ziptotmp("pit-tool","pit-tool")=="" then
+  alert("Missing pit-tool","pit-tool was not found inside this zip. The installer cannot continue.","@alert");
+  exit();
+endif;
+
+# Probe the eMMC block device and the on-device PIT (read-only).
+exec("/tmp/aroma/pit-tool","probe","--disk","/dev/block/mmcblk0","--out","/tmp/aroma/probe.prop");
+setvar("probe_text",getvar("exec_buffer"));
+if prop("probe.prop","total_sectors")=="" then
+  alert("Device probe failed","Cannot read /dev/block/mmcblk0.\n"+prop("probe.prop","error")+"\n\n"+getvar("probe_text"),"@alert");
+  exit();
+endif;
+if prop("probe.prop","gpt_valid")!="1" then
+  alert("GPT unreadable","The current GPT cannot be read.\n"+prop("probe.prop","error_gpt"),"@alert");
+  exit();
+endif;
+if prop("probe.prop","pit_valid")!="1" then
+  alert("No valid PIT","No usable PIT was found.\n"+prop("probe.prop","error_pit"),"@alert");
+  exit();
+endif;
+
+splash(1500,"sample");
+
+setvar("info_text",
+  getvar("probe_text")+"\n"+
+  iif(prop("probe.prop","gpt_dup_names")!="0",
+    "WARNING: the current GPT has duplicate partition names.\nThe new GPT will be rebuilt cleanly.\n\n","")+
+  "How this installer works:\n"+
+  "- Builds a new GPT and PIT from the PIT source you choose next.\n"+
+  "- Does NOT format or erase any partition.\n"+
+  "- Backs up the old PIT and GPT before writing.\n\n"+
+  "Preset mode: SYSTEM 4 GiB, VENDOR 512 MiB, CACHE 64 MiB, metadata 64 MiB, MISC 8 MiB, USERDATA gets the rest. HIDDEN is dropped.\n"+
+  "PIT layout mode: recreates the selected PIT GPT layout exactly.\n\n"+
+  "Press Next to choose the PIT source.");
+
+textbox("Device layout","Step 1: review the detected device, GPT and PIT information.","@info",getvar("info_text"));
+
+# Scan storage for .pit files and show the PIT source chooser.
+# scan-aroma prints an edify script: a selectbox that saves selected.0 and
+# sets var pitfile to "" (device PIT) or to the chosen .pit path.
+setvar("scan_rc",exec("/tmp/aroma/pit-tool","scan-aroma","--prop","pitlist.prop","--include-device","--dir","/sdcard1","--dir","/sdcard","--dir","/external_sd","--dir","/usb-otg","--dir","/tmp"));
+if getvar("scan_rc")!="0" then
+  alert("PIT scan failed",getvar("exec_buffer"),"@alert");
+  exit();
+endif;
+eval(getvar("exec_buffer"));
+
+selectbox("Repartition mode","Step 2: choose how the new partition layout is calculated.","@customize","mode.prop",
+  "Preset layout (recommended)","SYSTEM 4 GiB, VENDOR 512 MiB, CACHE 64 MiB, metadata 64 MiB, MISC 8 MiB, USERDATA gets the rest",1,
+  "Custom sizes","Pick sizes for SYSTEM, VENDOR, CACHE, metadata, MISC and ODM",0,
+  "PIT layout (exact)","Recreate the GPT layout stored in the selected PIT exactly",0);
+
+# Default sizes used by preset mode.
+setvar("mode","preset");
+setvar("system_mib","4096");
+setvar("vendor_mib","512");
+setvar("cache_mib","64");
+setvar("metadata_mib","64");
+setvar("misc_mib","8");
+setvar("odm_mib","128");
+
+if prop("mode.prop","selected.0")=="2" then
+  form("Custom partition sizes","Step 3: choose sizes in MiB. USERDATA always takes the remaining space.","@customize","custom.prop",
+    "system","SYSTEM size","Size of the SYSTEM partition","group",
+      "3072","3 GiB","Minimum for LineageOS 20 and newer","select",
+      "4096","4 GiB (recommended)","Default size for custom ROMs","select.selected",
+      "5120","5 GiB","Extra room for larger ROMs","select",
+      "6144","6 GiB","Maximum preset size","select",
+    "vendor","VENDOR size","Size of the VENDOR partition","group",
+      "256","256 MiB","Small vendor partition","select",
+      "512","512 MiB (recommended)","Default size for custom ROMs","select.selected",
+      "1024","1 GiB","Extra room for large vendor images","select",
+    "cache","CACHE size","Size of the CACHE partition","group",
+      "32","32 MiB","Minimum size","select",
+      "64","64 MiB (recommended)","Default size for custom ROMs","select.selected",
+      "128","128 MiB","Extra room for OTA caching","select",
+    "metadata","metadata size","Size of the metadata partition","group",
+      "32","32 MiB","Minimum size","select",
+      "64","64 MiB (recommended)","Default size for custom ROMs","select.selected",
+      "128","128 MiB","Extra room for metadata encryption","select",
+    "misc","MISC size","Size of the MISC (BCB) partition","group",
+      "8","8 MiB (recommended)","Default size for custom ROMs","select.selected",
+      "16","16 MiB","Extra room","select",
+      "32","32 MiB","Maximum size","select",
+    "odm","ODM size","Only used when the selected PIT has an ODM partition","group",
+      "64","64 MiB","Small ODM partition","select",
+      "128","128 MiB (recommended)","Default size for custom ROMs","select.selected",
+      "256","256 MiB","Extra room for vendor customizations","select");
+  setvar("system_mib",prop("custom.prop","system"));
+  setvar("vendor_mib",prop("custom.prop","vendor"));
+  setvar("cache_mib",prop("custom.prop","cache"));
+  setvar("metadata_mib",prop("custom.prop","metadata"));
+  setvar("misc_mib",prop("custom.prop","misc"));
+  setvar("odm_mib",prop("custom.prop","odm"));
+endif;
+
+if prop("mode.prop","selected.0")=="3" then
+  setvar("mode","pit");
+endif;
+
+checkbox("PIT area update","Also write the new PIT into the device PIT area (sectors 34-49).","@alert","opts.prop",
+  "Write new PIT to device (recommended)","Keeps the on-device PIT in sync with the new GPT so future flashes and tools see the same sizes.",1);
+setvar("write_pit",iif(prop("opts.prop","item.0.1")=="1","1","0"));
+
+# Build the repartition plan (read-only).
+setvar("plan_rc",exec("/tmp/aroma/pit-tool","plan","--disk","/dev/block/mmcblk0","--mode",getvar("mode"),"--pit",getvar("pitfile"),"--system-mib",getvar("system_mib"),"--vendor-mib",getvar("vendor_mib"),"--cache-mib",getvar("cache_mib"),"--metadata-mib",getvar("metadata_mib"),"--misc-mib",getvar("misc_mib"),"--odm-mib",getvar("odm_mib")));
+setvar("plan_text",getvar("exec_buffer"));
+if getvar("plan_rc")!="0" then
+  alert("Plan failed","pit-tool could not build a plan with the selected PIT or sizes.\n\n"+getvar("plan_text"),"@alert");
+  back("1");
+endif;
+
+# Choose the backup destination (read-only probe of storage).
+setvar("backup_rc",exec("/tmp/aroma/pit-tool","choose-backup"));
+setvar("backup_script",getvar("exec_buffer"));
+if getvar("backup_rc")!="0" then
+  alert("Backup setup failed",getvar("backup_script"),"@alert");
+  exit();
+endif;
+eval(getvar("backup_script"));
+
+# Write the options file consumed by updater-script.
+writetmpfile("apply.prop",
+  "apply_ready=1\n"+
+  "mode="+getvar("mode")+"\n"+
+  "pit="+getvar("pitfile")+"\n"+
+  "system_mib="+getvar("system_mib")+"\n"+
+  "vendor_mib="+getvar("vendor_mib")+"\n"+
+  "cache_mib="+getvar("cache_mib")+"\n"+
+  "metadata_mib="+getvar("metadata_mib")+"\n"+
+  "misc_mib="+getvar("misc_mib")+"\n"+
+  "odm_mib="+getvar("odm_mib")+"\n"+
+  "write_pit="+getvar("write_pit")+"\n"+
+  "backup_dir="+getvar("backup_dir")+"\n"+
+  "pit_out="+getvar("pit_out")+"\n");
+
+ini_set("text_next","Install Now");
+ini_set("icon_next","@installbutton");
+setvar("review_text",
+  getvar("plan_text")+"\n"+
+  "Backup folder: "+getvar("backup_dir")+"\n"+
+  "New PIT file: "+getvar("pit_out")+"\n"+
+  "Backup note: "+getvar("backup_note")+"\n"+
+  "Write PIT to device: "+iif(getvar("write_pit")=="1","YES","NO (GPT only)")+"\n\n"+
+  "Pressing Install Now writes the new GPT"+
+  iif(getvar("write_pit")=="1"," and the PIT area","")+
+  ". No partition is formatted or erased.\n"+
+  "After writing you must reboot to recovery so the kernel reloads the partition table.");
+
+textbox("Review plan","Step 4: check the new partition layout before writing it to the device.","@install",getvar("review_text"));
+
+# Reset the Next button label before the install screen redraws it.
+ini_set("text_next","Next");
+ini_set("icon_next","@next");
+
+# Run updater-script through update-binary-installer.
+setvar("tmp_ret",install("Writing PIT and GPT","Writing the new PIT and GPT to the device. Do not power off or unplug the device.","@install","The update script has finished."));
+if getvar("tmp_ret")!="" then
+  setvar("retstatus",getvar("tmp_ret"));
+endif;
+
+if getvar("retstatus")=="0" then
+  setvar("result_text",
+    "The new partition table was written successfully.\n\n"+
+    "New PIT file: "+getvar("pit_out")+"\n"+
+    "Old PIT/GPT backup: "+getvar("backup_dir")+"\n"+
+    "Backup note: "+getvar("backup_note")+"\n\n"+
+    "Next steps:\n"+
+    "1. Reboot to recovery to reload the partition table.\n"+
+    "2. Format CACHE, SYSTEM, VENDOR, ODM/OMR (if present) and DATA in TWRP before flashing a ROM.\n"+
+    "3. Do not restore old data over the new layout.\n\n"+
+    "No partition was formatted by this installer.");
+  textbox("Repartition complete","The PIT and GPT were updated successfully.","@finish",getvar("result_text"));
+else
+  setvar("result_text",
+    "pit-tool apply did not finish successfully.\n\n"+
+    "Status: "+getvar("retstatus")+"\n"+
+    "Error: "+prop("pit-tool-result","error")+"\n\n"+
+    "Do not flash anything until you check the log.\n"+
+    "Old PIT/GPT backup folder: "+getvar("backup_dir")+"\n"+
+    "Use Save Logs on the previous screen if you need the full log.");
+  textbox("Repartition failed","The PIT/GPT update failed.","@alert",getvar("result_text"));
+endif;
+
+checkviewbox("Finished","The repartition is complete. Reboot to recovery now to reload the partition table?","@finish","Reboot to recovery now","1","do_reboot");
+if getvar("do_reboot")=="1" then
+  reboot("onfinish","recovery");
+endif;

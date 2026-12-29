@@ -1,0 +1,17 @@
+// Static PIT/GPT repartition helper for Exynos7870 recovery.
+// Self-contained arm64 executable bundled in the PIT-aware Aroma repartition zip.
+
+cc_binary {
+    name: "pit-tool",
+    srcs: ["pit_tool.c"],
+    cflags: [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wno-unused-parameter",
+        "-D_FILE_OFFSET_BITS=64",
+    ],
+    static_executable: true,
+    stl: "none",
+    compile_multilib: "first",
+}
