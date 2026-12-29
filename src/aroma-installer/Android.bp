@@ -98,7 +98,10 @@ cc_binary {
 
     cflags: [
         "-O2",
-        "-w",
+        "-fgnu89-inline",
+        "-Wno-implicit-function-declaration",
+        "-Wno-int-conversion",
+        "-Wno-incompatible-function-pointer-types",
         "-fcommon",
         "-fno-strict-aliasing",
         "-DFT2_BUILD_LIBRARY=1",
