@@ -39,7 +39,18 @@ MISCSIZE=8 # Only used if the device has no MISC partition yet. 8 MiB is comfort
 
 ODMSIZE=128 # New ODM partition size for those devices having it. Mod this value at your own risk
 
-SGDISK=/sbin/sgdisk
+# Newer TWRP builds use /system/bin/linker64 while the bundled sgdisk
+# still requests /sbin/linker64, so probe it first and fall back to the
+# recovery's own sgdisk when the bundled one cannot run.
+SGDISK=/tmp/sgdisk
+$SGDISK --version >/dev/null 2>&1
+if [ $? -ne 0 ]; then
+	if [ -x /system/bin/sgdisk ]; then
+		SGDISK=/system/bin/sgdisk
+	elif [ -x /sbin/sgdisk ]; then
+		SGDISK=/sbin/sgdisk
+	fi
+fi
 DISK=/dev/block/mmcblk0
 
 CP_DEBUG=`$SGDISK --print $DISK | grep CP_DEBUG | awk '{printf $1}'`
