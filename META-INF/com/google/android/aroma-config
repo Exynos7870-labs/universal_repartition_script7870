@@ -72,6 +72,15 @@ endif;
 if ziptotmp("pitfiles/J6LTE_CIS_SER_ODM240M_HIDDEN100M.pit","J6LTE_CIS_SER_ODM240M_HIDDEN100M.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"J6LTE_CIS_SER_ODM240M_HIDDEN100M.pit ");
 endif;
+if ziptotmp("pitfiles/J5Y17LTE_LTN_OPENM.pit","J5Y17LTE_LTN_OPENM.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J5Y17LTE_LTN_OPENM.pit ");
+endif;
+if ziptotmp("pitfiles/J6LTE_CIS_SER_OMR50M.pit","J6LTE_CIS_SER_OMR50M.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J6LTE_CIS_SER_OMR50M.pit ");
+endif;
+if ziptotmp("pitfiles/A6LTE_LTN_OPEN_OMR80M.pit","A6LTE_LTN_OPEN_OMR80M.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"A6LTE_LTN_OPEN_OMR80M.pit ");
+endif;
 if ziptotmp("pitfiles/ON7XELTE_SWA_OPEN.pit","ON7XELTE_SWA_OPEN.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"ON7XELTE_SWA_OPEN.pit ");
 endif;
