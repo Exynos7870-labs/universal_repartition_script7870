@@ -4,7 +4,7 @@ These are Samsung **stock PIT images** pulled out of the official firmware
 (CSC archive) of the supported devices, shipped inside the installer zip
 (`pitfiles/`) as **reference layouts**.
 
-At install time the Aroma script extracts all 21 of them to `/tmp/aroma/` and
+At install time the Aroma script extracts all 26 of them to `/tmp/aroma/` and
 the `.pit` scan finds them next to any `.pit` files already on your storage
 (`/sdcard`, `/sdcard1`, `/external_sd`, `/usb-otg`). The preferred layout
 source is always the PIT area stored on the device (sectors 34-49); a bundled
@@ -21,17 +21,17 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
 | Bootloader prefix | Device | Model(s) | Bundled PIT | Size | Entries | PIT tag | sha256 |
 |---|---|---|---|---|---|---|---|
 | `A320X` | Galaxy A3 (2017) | SM-A320F / A320FL / A320Y | `A3Y17LTE_EUR_OPEN.pit` | 3996 B | 28 | `LSI7880` | `81ae9524ec3f947d4797c9ac04355fc34b254e5264b4755c48237cf42ee0964f` |
-| `A600X` | Galaxy A6 (2018) | SM-A600F / A600FN | `A6LTE_EUR_OPEN.pit` | 4648 B | 31 | `LSI7870` | `2e5be52f55c5d993019246bd1e02720d6edd71454e5935c3cfdbbeb0642b6998` |
-| `G610X` | Galaxy J7 Prime | SM-G610F / G610M | `ON7XELTE_SWA_OPEN.pit` | 4260 B | 30 | `LSI7870` | `b26f5fb692adf005191a0f5849e068781dc8a88920a7abe331a1e0322d3e329c` |
-| `J530X` | Galaxy J5 (2017) / J5 Pro | SM-J530F / J530FM / J530Y / J530YM | `J5Y17LTE_EUR_OPEN.pit` | 4128 B | 29 | `LSI7870` | `6a0d12f6b421939337f5c65ac7cf33b7a6d73cf38161283c97385d9094054766` |
+| `A600X` | Galaxy A6 (2018) | SM-A600F / A600FN / A600N | `A6LTE_EUR_OPEN.pit` | 4648 B | 31 | `LSI7870` | `2e5be52f55c5d993019246bd1e02720d6edd71454e5935c3cfdbbeb0642b6998` |
+| `G610X` | Galaxy J7 Prime | SM-G610F / G610M / G610K | `ON7XELTE_SWA_OPEN.pit` | 4260 B | 30 | `LSI7870` | `b26f5fb692adf005191a0f5849e068781dc8a88920a7abe331a1e0322d3e329c` |
+| `J530X` | Galaxy J5 (2017) / J5 Pro | SM-J530F / J530FM / J530Y / J530YM / J530K / J530L / J530S | `J5Y17LTE_EUR_OPEN.pit` | 4128 B | 29 | `LSI7870` | `6a0d12f6b421939337f5c65ac7cf33b7a6d73cf38161283c97385d9094054766` |
 | `J600X` | Galaxy J6 (2018) | SM-J600F / J600FN | `J6LTE_CIS_SER.pit` | 4648 B | 31 | `LSI7870` | `c092c45045bae2eab186758c3110902d2c3d96fc78fc790dabddadd6d6aa9029` |
 | `J701X` | Galaxy J7 Core | SM-J701F / J701M / J701MT | `J7VELTE_SEA_OPEN.pit` | 4128 B | 29 | `LSI7870` | `18ae21c22b508e4d579e2c20527be2dd5fb1aa83dc6b52cc367eb3039e0a98f1` |
 | `J710X` | Galaxy J7 (2016) | SM-J710F | `J7XELTE_EUR_OPEN.pit` | 4128 B | 29 | `LSI7870` | `07c09ce53e389129dbb6e68a54d3b3735854bd9533759bb3444416e22f30ee42` |
-| `J730X` | Galaxy J7 (2017) / J7 Pro | SM-J730F / J730G / J730GM | `J7Y17LTE_EUR_OPEN.pit` | 4128 B | 29 | `LSI7870` | `9749a6850bd8f8fe82c891a4f3e4403dc00dcbe421ec56b237b0b4c698d03427` |
+| `J730X` | Galaxy J7 (2017) / J7 Pro | SM-J730F / J730G / J730GM / J730K | `J7Y17LTE_EUR_OPEN.pit` | 4128 B | 29 | `LSI7870` | `9749a6850bd8f8fe82c891a4f3e4403dc00dcbe421ec56b237b0b4c698d03427` |
 | `T580` | Galaxy Tab A (2016) 10.1", Wi-Fi | SM-T580 | `GTAXLWIFI_EUR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `925b33164cbdbbdc72f18185bdb186f51abd4e252bc1095694460c273bb372cb` |
-| `T585` | Galaxy Tab A (2016) 10.1", LTE | SM-T585 | `GTAXLLTE_EUR_OPEN.pit` | 3996 B | 28 | `LSI7870` | `e6daa1cfe46f57c516ba998cb648da0586a500ac21083cbdaf325764d6b3f83d` |
+| `T585` | Galaxy Tab A (2016) 10.1", LTE | SM-T585 / T585C / T585N0 | `GTAXLLTE_EUR_OPEN.pit` | 3996 B | 28 | `LSI7870` | `e6daa1cfe46f57c516ba998cb648da0586a500ac21083cbdaf325764d6b3f83d` |
 
-* **PIT tag** – twenty of the twenty-one stock PITs are tagged `LSI7870`.
+* **PIT tag** – twenty-five of the twenty-six stock PITs are tagged `LSI7870`.
   The exception is the Galaxy A3 (2017) (`a3y17lte`): Samsung built the A3/A5/A7
   2017 on the same `universal7870` board but reused the 7880 PIT template,
   so its stock PIT is tagged `LSI7880`. `pit-tool` accepts both tags, reports
@@ -44,6 +44,14 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
   `J7VELTE_SEA_OPEN.pit` — those are the official stock PITs of those exact
   models (see the tables on full-repair-firmware.com / mymobitips.com), not
   leftovers of another region.
+* **Korean / China variants** – the Korean and Chinese models do **not** use
+  the European template: the Korean J5/J5 Pro (`J530K/L/S`) use
+  `J5Y17LTE_KOR_OPEN.pit`, the Korean J7 (`J730K`) `J7Y17LTE_KOR_OPEN.pit`, the
+  Korean J7 Prime (`G610K`) `ON7XELTE_KOR_SKT.pit`, the Korean A6 (`A600N`)
+  `A6LTE_KOR_SINGLE.pit` and the Tab A 10.1 LTE KOR/CHN (`T585N0` / `T585C`)
+  `GTAXLLTE_KOR_OPEN.pit` / `GTAXLLTE_CHN_OPEN.pit`. These five were added in
+  the second sweep; see the table below for their real layout differences
+  against the EUR templates.
 * **Out of scope: Galaxy A2 Core (SM-A260F / A260G).** Its stock PIT
   `A2CORELTE_MEA_OPEN.pit` (from A260F AFR, `A260FXXU9CVB1`) is tagged
   `LSI7570`, i.e. Samsung's `a2corelte` board template, not 7870 — it is in
@@ -53,8 +61,10 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
 
 Same devices, different PIT templates — Samsung ships a separate PIT when the
 partition layout or signature differs (dual-SIM models, different HIDDEN/ODM
-sizes for different storage sizes, regional templates). All eleven are stock
-files from the firmware CSC of the matching model, one per CSC family:
+sizes for different storage sizes, regional templates). All of them are stock
+files from the firmware CSC of the matching model, one per CSC family (the
+Korean/China ones came from the firmwarefile.com Google Drive mirrors; see
+"Where the PITs came from"):
 
 | PIT | Models | Layout difference | Source firmware | sha256 |
 |---|---|---|---|---|
@@ -69,19 +79,31 @@ files from the firmware CSC of the matching model, one per CSC family:
 | `A6LTE_LTN_OPEN_OMR80M.pit` | SM-A600GN (A6, dual-SIM, LATAM) | **different**: OMR 163 840 (80 MiB) instead of 40 960 (20 MiB); USERDATA starts at sector 12 056 576 instead of 11 933 696 | SM-A600GN BVO `A600GNUBUACVE2` | `72f3bc892ea57ecc9eae5a597284cbfce975a96a215307db7fe9294ef2fd5b40` |
 | `ON7XELTE_LTN_OPEN_HIDDEN200M.pit` | SM-G610M (J7 Prime, dual-SIM, LATAM) | **different**: HIDDEN 409 600 (200 MiB) instead of 122 880 (60 MiB); USERDATA starts at sector 7 481 344 instead of 7 194 624 | SM-G610M ZTO `G610MUBS8CTG1` | `e13b1b0314f58698bd7bda2fe5def8aa15b4f4adde7573cb4502bf65f550ca24` |
 | `J7Y17LTE_LTN_OPEN.pit` | SM-J730G / J730GM (J7 2017, dual-SIM, LATAM) | identical partition table to `J7Y17LTE_EUR_OPEN.pit` | SM-J730G ZTO `J730GUBUDCUG1` | `ec42246f4c3a30784f42b4f35fc1deb4af92901367c1e6e9e75b86bbf32acac0` |
+| `GTAXLLTE_KOR_OPEN.pit` | SM-T585N0 (Tab A 10.1 LTE, Korea) | **different**: 29 entries instead of 28 — adds CARRIER 106 496 + 2048, shifting everything from PARAM up by 2048 sectors; SYSTEM 6 144 000 instead of 6 963 200; USERDATA starts at 7 194 624 instead of 8 013 824 | SM-T585N0 KOO `T585N0KOU1CSC2` | `c7a9171fbe214c476571903ab32525f9a83944513d968e50679b584712db2f85` |
+| `GTAXLLTE_CHN_OPEN.pit` | SM-T585C (Tab A 10.1 LTE, China) | **different**: 30 entries instead of 28 — adds CARRIER (106 496 + 2048) and STEADY (478 208 + 2048); SYSTEM 6 144 000, USERDATA 7 194 624; the LTE sibling of `GTAXLWIFI_CHN_OPEN.pit` and it adds CP_DEBUG | SM-T585C CHC `T585CZCU5CTA1` | `731f1f865e64511c8a4e11aa30352c1b9de68703f06f0f7b75da5e76a7993269` |
+| `A6LTE_KOR_SINGLE.pit` | SM-A600N (A6, Korea, single-SIM) | **different**: SYSTEM 7 929 856 instead of 8 192 000 sectors, so VENDOR/ODM/CACHE/HIDDEN/OMR/CP_DEBUG/NAD_FW shift down by 262 144; USERDATA starts at 11 671 552 instead of 11 933 696 | SM-A600N LUC `A600NKSU3CTD1` | `eae32a4362fa456b45cbc9d93e8f4a2170a330705b6f0fad8d0280033b852065` |
+| `ON7XELTE_KOR_SKT.pit` | SM-G610K (J7 Prime, Korea) | identical partition table to `ON7XELTE_SWA_OPEN.pit`; only the trailing PIT signature differs | SM-G610K KTC `G610KKKU1BQL3` | `78efd9cd4f7feceb1c2ec62954b67111bc82f32fc66b55304bf55c7417560c95` |
+| `J7Y17LTE_KOR_OPEN.pit` | SM-J730K (J7 Pro, Korea) | **different**: HIDDEN 122 880 (60 MiB) instead of 204 800 (100 MiB); USERDATA starts at 7 368 704 instead of 7 450 624 | SM-J730K KTC `J730KKKU4CTF3` | `c897887ef691d264ff1bb4251d97f7694c5168b9a1a0b98759ca3b1c884db642` |
 
 The J6, A6 and J7 Prime variants are the concrete storage-size differences:
 the J6 (`J600GF`) has 240 MiB ODM + 100 MiB HIDDEN, the A6 (`A600GN`) 80 MiB
 OMR, the J7 Prime (`G610M`) 200 MiB HIDDEN — using the wrong one leaves
 `odm.img` / `omr.img` / `hidden.img` mismatched.
 
-**`J5Y17LTE_EUR_OPEN_HIDDEN250M.pit` (SM-J530G / J530GM, the 250 MiB HIDDEN
-J5 Pro) was the last missing variant.** It ships in the **SM-J530GM TCE**
-firmware (`J530GMTCE9CUC1`) — the other J530G/J530GM CSCs (ZTO, XSP, XNZ, XTC,
-TTT, BVO, PEO, TPA, ZVV, CHO) ship `J5Y17LTE_LTN_OPEN.pit` or
-`J5Y17LTE_LTN_OPENM.pit`, and the 2018 EU build that also carried it
-(`J530FXXU3BRL1`) is no longer served. Every J530F/J530FM EU CSC ships the
-plain `J5Y17LTE_EUR_OPEN.pit`.
+`J5Y17LTE_EUR_OPEN_HIDDEN250M.pit` (SM-J530G / J530GM, the 250 MiB HIDDEN
+J5 Pro) ships in the **SM-J530GM TCE** firmware (`J530GMTCE9CUC1`) — the other
+J530G/J530GM CSCs (ZTO, XSP, XNZ, XTC, TTT, BVO, PEO, TPA, ZVV, CHO) ship
+`J5Y17LTE_LTN_OPEN.pit` or `J5Y17LTE_LTN_OPENM.pit`, and the 2018 EU build that
+also carried it (`J530FXXU3BRL1`) is no longer served. Every J530F/J530FM EU
+CSC ships the plain `J5Y17LTE_EUR_OPEN.pit`.
+
+**The five Korean/China PITs (`GTAXLLTE_KOR_OPEN`, `GTAXLLTE_CHN_OPEN`,
+`A6LTE_KOR_SINGLE`, `ON7XELTE_KOR_SKT`, `J7Y17LTE_KOR_OPEN`) were the last
+missing variants of the supported models.** They are not served by FUS for the
+Korean carrier models, so they were taken from the official 4/5-file firmware
+zips mirrored on firmwarefile.com (Google Drive) and unpacked with `gdown`.
+Every one of them differs from its European twin in a real way except
+`ON7XELTE_KOR_SKT`, which is layout-identical to `ON7XELTE_SWA_OPEN`.
 
 ## How the CSC sweep was done
 
@@ -99,10 +121,11 @@ the CSC family representatives were pulled out:
 | SM-A600FN | AMO ATO AUT BGL CAC DBT DPL ITV LUX MET ORX PHE PHN PRT ROM SEB SEK SER SKZ SWC TCL TPH XEF XEH XEU | (same EUR template) |
 | SM-A600G | BNG CAM GLB INS LAO NPL SMA THL XID XME XTC | `A6LTE_EUR_OPEN` (XME) |
 | SM-A600GN | BVO CHO GTO PGU TPA | `A6LTE_LTN_OPEN_OMR80M` (BVO) |
-| SM-A600N | KOO | (no IMEI/serial available) |
+| SM-A600N | KOO | `A6LTE_KOR_SINGLE` (KOR template; firmwarefile.com Google Drive mirror of SM-A600N LUC) |
 | SM-G610F | ACR AFG AFR BNG CAM DKR ECT EGY INS KSA LAO LYS MM1 MYM NPL PAK SIN THL THR TUN XFE XID XME XNZ XSG XSP | `ON7XELTE_SWA_OPEN` |
 | SM-G610M | ANC ARO BVO CHO ICE PEO PGU TCE TGP TPA TTT ZTM ZTO ZVV | `ON7XELTE_LTN_OPEN_HIDDEN200M` (ZTO) |
 | SM-G610Y | GLB SMA XTC | `ON7XELTE_SWA_OPEN` (XTC) |
+| SM-G610K | KTC | `ON7XELTE_KOR_SKT` (firmwarefile.com Google Drive mirror of SM-G610K KTC) |
 | SM-J530F | 35 CSCs (EU + MEA) | `J5Y17LTE_EUR_OPEN` |
 | SM-J530FM | CAC SEK SER SKZ | `J5Y17LTE_EUR_OPEN_J530FM` (SER) |
 | SM-J530G | BVO PEO TPA TTT ZTO ZVV | `J5Y17LTE_LTN_OPEN` (ZTO) |
@@ -127,14 +150,18 @@ the CSC family representatives were pulled out:
 | SM-J730GM | CHO INS MM1 PEO SIN TCE THL XSP | `J7Y17LTE_EUR_OPENM` (XSP) |
 | SM-T580 | 24 CSCs | `GTAXLWIFI_EUR_OPEN` (XAR), `GTAXLWIFI_CHN_OPEN` (CHN) |
 | SM-T585 | 31 CSCs | `GTAXLLTE_EUR_OPEN` |
-| SM-T585C | CHC | (no serial available) |
-| SM-T585N0 | KOO | (no serial available) |
+| SM-T585C | CHC | `GTAXLLTE_CHN_OPEN` (firmwarefile.com Google Drive mirror of SM-T585C CHC) |
+| SM-T585N0 | KOO | `GTAXLLTE_KOR_OPEN` (firmwarefile.com Google Drive mirror of SM-T585N0 KOO) |
 | SM-T587 | — | (no firmware on FUS) |
-| SM-J530K / J530L / J530S / G610K / G610L / J730K / J600GU | — | (no firmware on FUS) |
+| SM-J530K | KTC | **still missing** — no firmware on FUS (408); Drive/AFH/DropBox/OneDrive/mediafire/samfw mirrors all dead |
+| SM-J530L | LUC | **still missing** — same |
+| SM-J530S | SKC | **still missing** — same |
+| SM-J730K | KTC | `J7Y17LTE_KOR_OPEN` (firmwarefile.com Google Drive mirror of SM-J730K KTC) |
+| SM-G610L / J600GU / T587 | — | (no firmware on FUS) |
 
 ## Where the PITs came from
 
-All 21 bundled files are **unmodified `*.pit` extracted from Samsung's official
+All 26 bundled files are **unmodified `*.pit` extracted from Samsung's official
 firmware** — the PIT lives inside the CSC tar of the firmware archive
 (`CSC_<CSC>_<model>...tar.md5` → `*.pit`). Firmware was downloaded with the
 GitHub downloader fork [`ananjaser1211/samloader`](https://github.com/ananjaser1211/samloader)
@@ -142,6 +169,12 @@ GitHub downloader fork [`ananjaser1211/samloader`](https://github.com/ananjaser1
 `neofussvr.sslcs.cdngc.net`; `-s <SERIAL>` for devices without a usable
 IMEI), then the zip was decrypted, the `CSC*` tar unpacked and every `.pit`
 inside copied out. The firmware archives were deleted afterwards.
+
+FUS does not serve the Korean carrier models at all (408 for every TAC of
+`J530K/L/S`, no KTC/LUC/SKC CSCs for the J5, and nothing for `G610K`,
+`J730K`, `A600N`, `T585C`, `T585N0`), so those five PITs came from a second
+route: the official 4/5-file firmware zips mirrored on **firmwarefile.com**
+(Google Drive mirror, downloaded with `gdown`, archives deleted afterwards).
 
 | PIT file | Source firmware | Model | CSC / build | Auth |
 |---|---|---|---|---|
@@ -166,6 +199,11 @@ inside copied out. The firmware archives were deleted afterwards.
 | `J7Y17LTE_LTN_OPEN.pit` | `SM-J730G_1_20220105032600_cybmaw0nt5_fac.zip` (2.19 GB) | SM-J730G | ZTO · `J730GUBUDCUG1` / `J730GZTODCUD1` | TAC 35331709 |
 | `J5Y17LTE_EUR_OPEN_HIDDEN250M.pit` | `SM-J530GM_1_20210806075837_9b1nrpu37h_fac.zip` (2.81 GB) | SM-J530GM | TCE · `J530GMUBS9CUG1` / `J530GMTCE9CUC1` | TAC 35748008 |
 | `GTAXLWIFI_CHN_OPEN.pit` | `SM-T580_2_20200708132133_bfw63luby3_fac.zip` (1.57 GB) | SM-T580 | CHN · `T580ZCU6CTF1` / `T580CHN6CTF1` | serial `R52J70ZF10K` |
+| `GTAXLLTE_KOR_OPEN.pit` | `T585N0KOU1CSC2_T585N0KOO1CSC2_KOO_4file.zip` (2 072 896 820 B) | SM-T585N0 | KOO · `T585N0KOU1CSC2` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
+| `GTAXLLTE_CHN_OPEN.pit` | `T585CZCU5CTA1_T585CCHC5CTA1_CHC_4file.zip` (1 804 189 603 B) | SM-T585C | CHC · `T585CZCU5CTA1` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
+| `A6LTE_KOR_SINGLE.pit` | `A600NKSU3CTD1_A600NOKR3CTD1_LUC_5file.zip` (3 754 814 841 B) | SM-A600N | LUC · `A600NKSU3CTD1` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
+| `ON7XELTE_KOR_SKT.pit` | `G610KKKU1BQL3_G610KKTC1BQL3_KTC_4file.zip` (2 208 874 921 B) | SM-G610K | KTC · `G610KKKU1BQL3` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
+| `J7Y17LTE_KOR_OPEN.pit` | `J730KKKU4CTF3_J730KKTC4CTF3_KTC_4file.zip` (2 924 509 135 B) | SM-J730K | KTC · `J730KKKU4CTF3` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
 
 AndroidFileHost reference: https://androidfilehost.com/?flid=321468&w=files
 (the three original seeds, sizes and `pit-tool info` dumps verified against
@@ -186,7 +224,16 @@ Notes on the auth used:
   download nonce endpoint (403 for ~15 min); pacing the requests avoids it.
 * `J530FM`, `J600GF`, `J600GU`, `J530K/L/S`, `G610K`, `A600N`, `T585C`,
   `T585N0` have no TAC in the public TAC database — they need a real IMEI or
-  serial (none found for the tablets / Korean models so far).
+  serial. None was available, so the five Korean/China PITs
+  (`GTAXLLTE_KOR_OPEN`, `GTAXLLTE_CHN_OPEN`, `A6LTE_KOR_SINGLE`,
+  `ON7XELTE_KOR_SKT`, `J7Y17LTE_KOR_OPEN`) were instead taken from the
+  official 4/5-file firmware zips mirrored on firmwarefile.com and fetched
+  with `gdown` (Google Drive mirror, no account needed).
+* `J530K/L/S`, `G610L`, `J600GU`, `J600GF` and `T587` remain without any
+  downloadable firmware: FUS returns 408 for every TAC of `J530K/L/S`
+  (and never served the Korean carrier CSCs `KTC`/`LUC`/`SKC` at all), and
+  every public mirror (Drive, AFH, Dropbox, OneDrive, mediafire, samfw,
+  samfirm) was dead or gated behind a login / Cloudflare challenge.
 
 ## Scope: Exynos 7870 only
 

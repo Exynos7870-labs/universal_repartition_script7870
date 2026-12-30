@@ -96,6 +96,21 @@ endif;
 if ziptotmp("pitfiles/ON7XELTE_SWA_OPEN.pit","ON7XELTE_SWA_OPEN.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"ON7XELTE_SWA_OPEN.pit ");
 endif;
+if ziptotmp("pitfiles/GTAXLLTE_KOR_OPEN.pit","GTAXLLTE_KOR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTAXLLTE_KOR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/GTAXLLTE_CHN_OPEN.pit","GTAXLLTE_CHN_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTAXLLTE_CHN_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/A6LTE_KOR_SINGLE.pit","A6LTE_KOR_SINGLE.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"A6LTE_KOR_SINGLE.pit ");
+endif;
+if ziptotmp("pitfiles/ON7XELTE_KOR_SKT.pit","ON7XELTE_KOR_SKT.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"ON7XELTE_KOR_SKT.pit ");
+endif;
+if ziptotmp("pitfiles/J7Y17LTE_KOR_OPEN.pit","J7Y17LTE_KOR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J7Y17LTE_KOR_OPEN.pit ");
+endif;
 
 # Probe the eMMC block device and the on-device PIT (read-only).
 exec("/tmp/aroma/pit-tool","probe","--disk","/dev/block/mmcblk0","--out","/tmp/aroma/probe.prop");
