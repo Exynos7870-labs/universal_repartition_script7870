@@ -3,10 +3,11 @@
 #
 # Reads a PIT (from the device PIT area or a .pit file), builds a new GPT
 # partition table with pit-tool, backs up the old PIT/GPT and writes the new
-# table. It does NOT format any partition.
+# GPT. The PIT is only ever read: the on-device PIT area (sectors 34-49) is
+# never written. It does NOT format any partition.
 
-ini_set("rom_name", "Universal7870 PIT Repartition");
-ini_set("rom_version", "1.0");
+ini_set("rom_name", "Universal Exynos7870 PIT-AROMA");
+ini_set("rom_version", "1.1");
 ini_set("rom_author", "Exynos7870-labs");
 ini_set("rom_device", "Samsung Exynos 7870");
 ini_set("rom_date", "2026");
@@ -27,6 +28,20 @@ if ziptotmp("pit-tool","pit-tool")=="" then
   exit();
 endif;
 
+# Extract the stock PIT files bundled with this zip into /tmp/aroma.
+# They are reference layouts only and are never written to the device PIT
+# area: the PIT is read, never written.
+setvar("bundled_pits","");
+if ziptotmp("pitfiles/A3Y17LTE_EUR_OPEN.pit","A3Y17LTE_EUR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"A3Y17LTE_EUR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/J7Y17LTE_EUR_OPEN.pit","J7Y17LTE_EUR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J7Y17LTE_EUR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/J7VELTE_SEA_OPEN.pit","J7VELTE_SEA_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J7VELTE_SEA_OPEN.pit ");
+endif;
+
 # Probe the eMMC block device and the on-device PIT (read-only).
 exec("/tmp/aroma/pit-tool","probe","--disk","/dev/block/mmcblk0","--out","/tmp/aroma/probe.prop");
 setvar("probe_text",getvar("exec_buffer"));
@@ -38,21 +53,32 @@ if prop("probe.prop","gpt_valid")!="1" then
   alert("GPT unreadable","The current GPT cannot be read.\n"+prop("probe.prop","error_gpt"),"@alert");
   exit();
 endif;
-if prop("probe.prop","pit_valid")!="1" then
-  alert("No valid PIT","No usable PIT was found.\n"+prop("probe.prop","error_pit"),"@alert");
-  exit();
+# The on-device PIT is the preferred layout source, but it can be missing
+# or unreadable (wiped, corrupted, or replaced by an earlier repartition).
+# Do not abort in that case: the user can pick a PIT file instead.
+setvar("dev_pit_ok",iif(prop("probe.prop","pit_valid")=="1","1","0"));
+if getvar("dev_pit_ok")=="1" then
+  setvar("pit_warning","");
+else
+  setvar("pit_warning",
+    "No usable PIT was found in the on-device PIT area (sectors 34-49): "+
+    prop("probe.prop","error_pit")+
+    ". Pick a PIT file in the next step; the stock PITs bundled with this installer show up as /tmp/aroma/*.pit.");
 endif;
 
-splash(1500,"sample");
+splash(2000,"pit_aroma_splash");
 
 setvar("info_text",
   getvar("probe_text")+"\n"+
   iif(prop("probe.prop","gpt_dup_names")!="0",
     "WARNING: the current GPT has duplicate partition names.\nThe new GPT will be rebuilt cleanly.\n\n","")+
+  iif(getvar("pit_warning")!="","WARNING: "+getvar("pit_warning")+"\n\n","")+
   "How this installer works:\n"+
   "- Builds a new GPT and PIT from the PIT source you choose next.\n"+
   "- Does NOT format or erase any partition.\n"+
-  "- Backs up the old PIT and GPT before writing.\n\n"+
+  "- Backs up the old PIT and GPT before writing.\n"+
+  "- Never writes to the PIT area stored on the device (sectors 34-49): only the new GPT is written, the on-device PIT stays exactly as it is.\n\n"+
+  "Bundled stock PITs: "+iif(getvar("bundled_pits")=="","none",getvar("bundled_pits"))+"\n"+
   "Preset mode: SYSTEM 4 GiB, VENDOR 512 MiB, CACHE 64 MiB, metadata 64 MiB, MISC 8 MiB, USERDATA gets the rest. HIDDEN is dropped.\n"+
   "PIT layout mode: recreates the selected PIT GPT layout exactly.\n\n"+
   "Press Next to choose the PIT source.");
@@ -62,12 +88,23 @@ textbox("Device layout","Step 1: review the detected device, GPT and PIT informa
 # Scan storage for .pit files and show the PIT source chooser.
 # scan-aroma prints an edify script: a selectbox that saves selected.0 and
 # sets var pitfile to "" (device PIT) or to the chosen .pit path.
-setvar("scan_rc",exec("/tmp/aroma/pit-tool","scan-aroma","--prop","pitlist.prop","--include-device","--dir","/sdcard1","--dir","/sdcard","--dir","/external_sd","--dir","/usb-otg","--dir","/tmp"));
+# The device PIT is only offered when it is readable; otherwise the user
+# must pick a .pit file (the stock PITs bundled with this zip were
+# extracted to /tmp/aroma above and are found by the /tmp scan).
+if getvar("dev_pit_ok")=="1" then
+  setvar("scan_rc",exec("/tmp/aroma/pit-tool","scan-aroma","--prop","pitlist.prop","--include-device","--dir","/sdcard1","--dir","/sdcard","--dir","/external_sd","--dir","/usb-otg","--dir","/tmp"));
+else
+  setvar("scan_rc",exec("/tmp/aroma/pit-tool","scan-aroma","--prop","pitlist.prop","--dir","/sdcard1","--dir","/sdcard","--dir","/external_sd","--dir","/usb-otg","--dir","/tmp"));
+endif;
 if getvar("scan_rc")!="0" then
   alert("PIT scan failed",getvar("exec_buffer"),"@alert");
   exit();
 endif;
 eval(getvar("exec_buffer"));
+if getvar("dev_pit_ok")!="1" && prop("pitlist.prop","selected.0")=="" then
+  alert("No PIT source","No usable PIT was found on the device and no .pit file was found on storage.\nCopy a .pit file (the stock PITs bundled with this zip are under /tmp/aroma) and run the installer again.","@alert");
+  exit();
+endif;
 
 selectbox("Repartition mode","Step 2: choose how the new partition layout is calculated.","@customize","mode.prop",
   "Preset layout (recommended)","SYSTEM 4 GiB, VENDOR 512 MiB, CACHE 64 MiB, metadata 64 MiB, MISC 8 MiB, USERDATA gets the rest",1,
@@ -122,9 +159,11 @@ if prop("mode.prop","selected.0")=="3" then
   setvar("mode","pit");
 endif;
 
-checkbox("PIT area update","Also write the new PIT into the device PIT area (sectors 34-49).","@alert","opts.prop",
-  "Write new PIT to device (recommended)","Keeps the on-device PIT in sync with the new GPT so future flashes and tools see the same sizes.",1);
-setvar("write_pit",iif(prop("opts.prop","item.0.1")=="1","1","0"));
+# There is deliberately NO option to write the PIT: this installer only does
+# PIT-aware repartition. The PIT (device PIT area or a .pit file) is read to
+# derive the layout, the old PIT is backed up to pit-old.bin, and only the new
+# GPT is written to the device. The on-device PIT area (sectors 34-49) is
+# never modified.
 
 # Build the repartition plan (read-only).
 setvar("plan_rc",exec("/tmp/aroma/pit-tool","plan","--disk","/dev/block/mmcblk0","--mode",getvar("mode"),"--pit",getvar("pitfile"),"--system-mib",getvar("system_mib"),"--vendor-mib",getvar("vendor_mib"),"--cache-mib",getvar("cache_mib"),"--metadata-mib",getvar("metadata_mib"),"--misc-mib",getvar("misc_mib"),"--odm-mib",getvar("odm_mib")));
@@ -154,7 +193,6 @@ writetmpfile("apply.prop",
   "metadata_mib="+getvar("metadata_mib")+"\n"+
   "misc_mib="+getvar("misc_mib")+"\n"+
   "odm_mib="+getvar("odm_mib")+"\n"+
-  "write_pit="+getvar("write_pit")+"\n"+
   "backup_dir="+getvar("backup_dir")+"\n"+
   "pit_out="+getvar("pit_out")+"\n");
 
@@ -165,10 +203,8 @@ setvar("review_text",
   "Backup folder: "+getvar("backup_dir")+"\n"+
   "New PIT file: "+getvar("pit_out")+"\n"+
   "Backup note: "+getvar("backup_note")+"\n"+
-  "Write PIT to device: "+iif(getvar("write_pit")=="1","YES","NO (GPT only)")+"\n\n"+
-  "Pressing Install Now writes the new GPT"+
-  iif(getvar("write_pit")=="1"," and the PIT area","")+
-  ". No partition is formatted or erased.\n"+
+  "On-device PIT area (sectors 34-49): untouched, only the new GPT is written\n\n"+
+  "Pressing Install Now writes the new GPT. No partition is formatted or erased.\n"+
   "After writing you must reboot to recovery so the kernel reloads the partition table.");
 
 textbox("Review plan","Step 4: check the new partition layout before writing it to the device.","@install",getvar("review_text"));
@@ -178,7 +214,7 @@ ini_set("text_next","Next");
 ini_set("icon_next","@next");
 
 # Run updater-script through update-binary-installer.
-setvar("tmp_ret",install("Writing PIT and GPT","Writing the new PIT and GPT to the device. Do not power off or unplug the device.","@install","The update script has finished."));
+setvar("tmp_ret",install("Writing the new partition table","Writing the new partition table to the device. Do not power off or unplug the device.","@install","The update script has finished."));
 if getvar("tmp_ret")!="" then
   setvar("retstatus",getvar("tmp_ret"));
 endif;
@@ -188,13 +224,14 @@ if getvar("retstatus")=="0" then
     "The new partition table was written successfully.\n\n"+
     "New PIT file: "+getvar("pit_out")+"\n"+
     "Old PIT/GPT backup: "+getvar("backup_dir")+"\n"+
+    "On-device PIT area (sectors 34-49): untouched (GPT only)\n"+
     "Backup note: "+getvar("backup_note")+"\n\n"+
     "Next steps:\n"+
     "1. Reboot to recovery to reload the partition table.\n"+
     "2. Format CACHE, SYSTEM, VENDOR, ODM/OMR (if present) and DATA in TWRP before flashing a ROM.\n"+
     "3. Do not restore old data over the new layout.\n\n"+
     "No partition was formatted by this installer.");
-  textbox("Repartition complete","The PIT and GPT were updated successfully.","@finish",getvar("result_text"));
+  textbox("Repartition complete","The partition table was updated successfully.","@finish",getvar("result_text"));
 else
   setvar("result_text",
     "pit-tool apply did not finish successfully.\n\n"+

@@ -17,7 +17,7 @@ ifelse(is_mounted("/cache"), unmount("/cache"));
 ifelse(is_mounted("/odm"), unmount("/odm"));
 ifelse(is_mounted("/metadata"), unmount("/metadata"));
 
-ui_print("@Writing new PIT and GPT...");
+ui_print("@Writing new partition table...");
 set_progress(0.1);
 
 # run_program returns the raw wait status as a string: "0" only on success.
@@ -32,18 +32,18 @@ ifelse(
     "--metadata-mib",file_getprop("/tmp/aroma/apply.prop","metadata_mib"),
     "--misc-mib",file_getprop("/tmp/aroma/apply.prop","misc_mib"),
     "--odm-mib",file_getprop("/tmp/aroma/apply.prop","odm_mib"),
-    "--write-pit",file_getprop("/tmp/aroma/apply.prop","write_pit"),
     "--backup-dir",file_getprop("/tmp/aroma/apply.prop","backup_dir"),
     "--pit-out",file_getprop("/tmp/aroma/apply.prop","pit_out"),
     "--result","/tmp/aroma/pit-tool-result"
   ) == "0",
-  ui_print("@PIT and GPT updated successfully"),
+  ui_print("@Partition table updated successfully"),
   abort(concat("PIT/GPT update failed: ", file_getprop("/tmp/aroma/pit-tool-result","error")))
 );
 
 ui_print(" ");
 ui_print(concat("New PIT file: ", file_getprop("/tmp/aroma/apply.prop","pit_out")));
 ui_print(concat("Old PIT/GPT backup: ", file_getprop("/tmp/aroma/apply.prop","backup_dir")));
+ui_print("On-device PIT area (sectors 34-49): untouched, only the new GPT was written");
 ui_print("@Reboot to recovery to reload the partition table.");
 ui_print("Format CACHE, SYSTEM, VENDOR, ODM/OMR and DATA in TWRP before flashing a ROM.");
 ui_print("No partition was formatted by this script.");

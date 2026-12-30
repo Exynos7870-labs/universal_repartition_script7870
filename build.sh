@@ -24,10 +24,18 @@ fi
 
 cp -a "$HERE/META-INF" "$STAGE/"
 cp -a "$HERE/pit-tool" "$STAGE/pit-tool"
+# Stock PIT seeds (reference layouts, never written to the device PIT by
+# default). aroma-config pulls them out to /tmp/aroma with ziptotmp.
+cp -a "$HERE/pitfiles" "$STAGE/pitfiles"
 
-# Strip the arm64 binaries (debug info) before packaging.
-"$STRIP" "$STAGE/META-INF/com/google/android/update-binary"
-"$STRIP" "$STAGE/pit-tool"
+# Strip the arm64 binaries (debug info) before packaging. A cross llvm-strip
+# handles the aarch64 objects; a host x86 strip cannot, so never fail the
+# build over it (the checked-in binaries are already stripped anyway).
+try_strip() {
+  "$STRIP" "$1" 2>/dev/null || echo "warning: could not strip $1 (kept as-is)"
+}
+try_strip "$STAGE/META-INF/com/google/android/update-binary"
+try_strip "$STAGE/pit-tool"
 
 chmod 755 "$STAGE/META-INF/com/google/android/update-binary" \
           "$STAGE/META-INF/com/google/android/update-binary-installer" \
@@ -35,8 +43,9 @@ chmod 755 "$STAGE/META-INF/com/google/android/update-binary" \
 chmod 644 "$STAGE/META-INF/com/google/android/updater-script" \
           "$STAGE/META-INF/com/google/android/aroma-config"
 find "$STAGE/META-INF/com/google/android/aroma" -type f -exec chmod 644 {} +
+find "$STAGE/pitfiles" -type f -exec chmod 644 {} +
 
 rm -f "$OUT"
-(cd "$STAGE" && zip -X -q -r "$OUT" META-INF pit-tool)
+(cd "$STAGE" && zip -X -q -r "$OUT" META-INF pit-tool pitfiles)
 echo "Built: $OUT"
 ls -l "$OUT"
