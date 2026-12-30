@@ -4,7 +4,7 @@ These are Samsung **stock PIT images** pulled out of the official firmware
 (CSC archive) of the supported devices, shipped inside the installer zip
 (`pitfiles/`) as **reference layouts**.
 
-At install time the Aroma script extracts all 19 of them to `/tmp/aroma/` and
+At install time the Aroma script extracts all 20 of them to `/tmp/aroma/` and
 the `.pit` scan finds them next to any `.pit` files already on your storage
 (`/sdcard`, `/sdcard1`, `/external_sd`, `/usb-otg`). The preferred layout
 source is always the PIT area stored on the device (sectors 34-49); a bundled
@@ -31,7 +31,7 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
 | `T580` | Galaxy Tab A (2016) 10.1", Wi-Fi | SM-T580 | `GTAXLWIFI_EUR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `925b33164cbdbbdc72f18185bdb186f51abd4e252bc1095694460c273bb372cb` |
 | `T585` | Galaxy Tab A (2016) 10.1", LTE | SM-T585 | `GTAXLLTE_EUR_OPEN.pit` | 3996 B | 28 | `LSI7870` | `e6daa1cfe46f57c516ba998cb648da0586a500ac21083cbdaf325764d6b3f83d` |
 
-* **PIT tag** – eighteen of the nineteen stock PITs are tagged `LSI7870`.
+* **PIT tag** – nineteen of the twenty stock PITs are tagged `LSI7870`.
   The exception is the Galaxy A3 (2017) (`a3y17lte`): Samsung built the A3/A5/A7
   2017 on the same `universal7870` board but reused the 7880 PIT template,
   so its stock PIT is tagged `LSI7880`. `pit-tool` accepts both tags, reports
@@ -58,6 +58,7 @@ the matching model, one per CSC family:
 
 | PIT | Models | Layout difference | Source firmware | sha256 |
 |---|---|---|---|---|
+| `J5Y17LTE_EUR_OPEN_HIDDEN250M.pit` | SM-J530G / J530GM (J5 Pro, dual-SIM) | **different**: HIDDEN 512 000 (250 MiB) instead of 204 800 (100 MiB); USERDATA starts at sector 7 757 824 instead of 7 450 624 | SM-J530GM TCE `J530GMTCE9CUC1` | `470d25c8bd7bbde2b814738d332c3283c4655cb773d29a486529c45e458fb1e3` |
 | `J7Y17LTE_EUR_OPENM.pit` | SM-J730FM / J730GM (J7 Pro, dual-SIM) | identical partition table to `J7Y17LTE_EUR_OPEN.pit`; only the trailing PIT signature differs | SM-J730FM SER `J730FMXXU7CUE2` | `a18c6109b0784a2c5f6e859e83f0c77137766551e4e3b384fe76bca8a967e21f` |
 | `J5Y17LTE_EUR_OPEN_J530FM.pit` | SM-J530FM (J5 Pro, dual-SIM, EU) | identical partition table to `J5Y17LTE_EUR_OPEN.pit`; only the trailing PIT signature differs | SM-J530FM SER `J530FMXXSBCUD1` | `7bf8b03b81205ca42d49a4c61848777df7a60f2dd4e43ca46155711c792fa4aa` |
 | `J5Y17LTE_LTN_OPEN.pit` | SM-J530G (J5 Pro, dual-SIM, LATAM) | identical partition table to `J5Y17LTE_EUR_OPEN.pit` | SM-J530G ZTO `J530GUBS9CUG3` | `922f9b917c63adc794ea72963f7f1f71ea582882aa8d00751bf29a0f52229eda` |
@@ -73,13 +74,13 @@ the J6 (`J600GF`) has 240 MiB ODM + 100 MiB HIDDEN, the A6 (`A600GN`) 80 MiB
 OMR, the J7 Prime (`G610M`) 200 MiB HIDDEN — using the wrong one leaves
 `odm.img` / `omr.img` / `hidden.img` mismatched.
 
-**Still missing: `J5Y17LTE_EUR_OPEN_HIDDEN250M.pit`** (SM-J530G / J530GM,
-the J5 Pro variant with a 250 MiB HIDDEN partition). Every J530G/J530GM CSC
-that FUS serves (ZTO, XSP, XNZ, XTC, TCE, TTT, BVO, PEO, TPA, ZVV, CHO) ships
-`J5Y17LTE_LTN_OPEN.pit` or `J5Y17LTE_LTN_OPENM.pit` — no HIDDEN250M template.
-The 2018 ITV build that carried it (`J530FXXU3BRL1`) is no longer served
-(FUS binary-inform status 400), and the current SM-J530F / SM-J530FM firmware
-(EU CSCs) ships `J5Y17LTE_EUR_OPEN.pit`.
+**`J5Y17LTE_EUR_OPEN_HIDDEN250M.pit` (SM-J530G / J530GM, the 250 MiB HIDDEN
+J5 Pro) was the last missing variant.** It ships in the **SM-J530GM TCE**
+firmware (`J530GMTCE9CUC1`) — the other J530G/J530GM CSCs (ZTO, XSP, XNZ, XTC,
+TTT, BVO, PEO, TPA, ZVV, CHO) ship `J5Y17LTE_LTN_OPEN.pit` or
+`J5Y17LTE_LTN_OPENM.pit`, and the 2018 EU build that also carried it
+(`J530FXXU3BRL1`) is no longer served. Every J530F/J530FM EU CSC ships the
+plain `J5Y17LTE_EUR_OPEN.pit`.
 
 ## How the CSC sweep was done
 
@@ -90,8 +91,8 @@ the CSC family representatives were pulled out:
 
 | Model | CSCs FUS serves | Bundled PITs found |
 |---|---|---|
-| SM-A320F | ACR AFG AFR CAC DKR ECT KSA LYS PAK SEK SER SKZ THR TUN XFE XSG | `A3Y17LTE_EUR_OPEN` (from the AFH seed; A320FL DBT / A320F XSG repeat it) |
-| SM-A320FL | AMO ATO AUT BGL DBT DPL ITV LUX MET ORX PHE PHN ROM SEB SWC TCL TPH XEF XEH XEU | (same EUR template) |
+| SM-A320F | ACR AFG AFR CAC DKR ECT KSA LYS PAK SEK SER SKZ THR TUN XFE XSG | `A3Y17LTE_EUR_OPEN` (AFH seed; A320F XSG repeats the same template) |
+| SM-A320FL | AMO ATO AUT BGL DBT DPL ITV LUX MET ORX PHE PHN ROM SEB SWC TCL TPH XEF XEH XEU | (EUR template, same as A320F) |
 | SM-A320Y | BVO CAM CHO LAO TCE THL XID | (no stock PIT yet — see below) |
 | SM-A600F | AFG EGY KSA LYS PAK THR TUN XSG | `A6LTE_EUR_OPEN` |
 | SM-A600FN | AMO ATO AUT BGL CAC DBT DPL ITV LUX MET ORX PHE PHN PRT ROM SEB SEK SER SKZ SWC TCL TPH XEF XEH XEU | (same EUR template) |
@@ -100,12 +101,12 @@ the CSC family representatives were pulled out:
 | SM-A600N | KOO | (no IMEI/serial available) |
 | SM-G610F | ACR AFG AFR BNG CAM DKR ECT EGY INS KSA LAO LYS MM1 MYM NPL PAK SIN THL THR TUN XFE XID XME XNZ XSG XSP | `ON7XELTE_SWA_OPEN` |
 | SM-G610M | ANC ARO BVO CHO ICE PEO PGU TCE TGP TPA TTT ZTM ZTO ZVV | `ON7XELTE_LTN_OPEN_HIDDEN200M` (ZTO) |
-| SM-G610Y | GLB SMA XTC | (pending sweep) |
+| SM-G610Y | GLB SMA XTC | `ON7XELTE_SWA_OPEN` (XTC) |
 | SM-J530F | 35 CSCs (EU + MEA) | `J5Y17LTE_EUR_OPEN` |
 | SM-J530FM | CAC SEK SER SKZ | `J5Y17LTE_EUR_OPEN_J530FM` (SER) |
 | SM-J530G | BVO PEO TPA TTT ZTO ZVV | `J5Y17LTE_LTN_OPEN` (ZTO) |
-| SM-J530GM | CHO TCE | `J5Y17LTE_LTN_OPENM` (CHO) |
-| SM-J530Y | CAM LAO MYM XID XME XNZ | (pending sweep) |
+| SM-J530GM | CHO TCE | `J5Y17LTE_LTN_OPENM` (CHO), `J5Y17LTE_EUR_OPEN_HIDDEN250M` (TCE) |
+| SM-J530Y | CAM LAO MYM XID XME XNZ | `J5Y17LTE_EUR_OPEN` (XME) |
 | SM-J530YM | THL | (pending sweep) |
 | SM-J600F | 17 CSCs | `J6LTE_CIS_SER` |
 | SM-J600FN | 19 CSCs | (same CIS/SER template) |
@@ -113,16 +114,16 @@ the CSC family representatives were pulled out:
 | SM-J600GT | ZTM ZTO ZVV | `J6LTE_CIS_SER_OMR50M` (ZTO) |
 | SM-J600GF | INS | (same ODM240M_HIDDEN100M, pending) |
 | SM-J701F | 25 CSCs | `J7VELTE_SEA_OPEN` |
-| SM-J701M | ARO BVO CHO PGU TCE TPA TTT | (pending sweep) |
+| SM-J701M | ARO BVO CHO PGU TCE TPA TTT | `J7VELTE_SEA_OPEN` (ARO) |
 | SM-J701MT | ICE PEO TPA ZTO | (pending sweep) |
 | SM-J710F | 37 CSCs | `J7XELTE_EUR_OPEN` |
 | SM-J710FN | INS | (pending sweep) |
 | SM-J710GN | GLB SMA XME XTC | (pending sweep) |
-| SM-J710MN | ANC ARO BVO CHO ICE PGU TCE TGP TPA TTT ZTO ZVV | (pending sweep) |
+| SM-J710MN | ANC ARO BVO CHO ICE PGU TCE TGP TPA TTT ZTO ZVV | `J7XELTE_EUR_OPEN` (ZTO) |
 | SM-J730F | 32 CSCs | `J7Y17LTE_EUR_OPEN` |
 | SM-J730FM | CAC SEK SER SKZ | `J7Y17LTE_EUR_OPENM` (SER) |
 | SM-J730G | BVO CAM GLB ICE LAO MYM SMA TPA TTT XID XME XNZ XTC ZTM ZTO | `J7Y17LTE_LTN_OPEN` (ZTO) |
-| SM-J730GM | CHO INS MM1 PEO SIN TCE THL XSP | (pending sweep) |
+| SM-J730GM | CHO INS MM1 PEO SIN TCE THL XSP | `J7Y17LTE_EUR_OPENM` (XSP) |
 | SM-T580 | 24 CSCs | `GTAXLWIFI_EUR_OPEN` |
 | SM-T585 | 31 CSCs | `GTAXLLTE_EUR_OPEN` |
 | SM-T585C | CHC | (no serial available) |
@@ -132,7 +133,7 @@ the CSC family representatives were pulled out:
 
 ## Where the PITs came from
 
-All 19 bundled files are **unmodified `*.pit` extracted from Samsung's official
+All 20 bundled files are **unmodified `*.pit` extracted from Samsung's official
 firmware** — the PIT lives inside the CSC tar of the firmware archive
 (`CSC_<CSC>_<model>...tar.md5` → `*.pit`). Firmware was downloaded with the
 GitHub downloader fork [`ananjaser1211/samloader`](https://github.com/ananjaser1211/samloader)
@@ -162,6 +163,7 @@ inside copied out. The firmware archives were deleted afterwards.
 | `A6LTE_LTN_OPEN_OMR80M.pit` | `SM-A600GN_2_20220513111641_kgfk3t5azp_fac.zip` (2.91 GB) | SM-A600GN | BVO · `A600GNUBUACVE2` / `A600GNOWOACVE1` | TAC 35793309 |
 | `ON7XELTE_LTN_OPEN_HIDDEN200M.pit` | `SM-G610M_1_20200721011803_412hpeo1c8_fac.zip` (2.25 GB) | SM-G610M | ZTO · `G610MUBS8CTG1` / `G610MZTO8CTG1` | TAC 35260709 |
 | `J7Y17LTE_LTN_OPEN.pit` | `SM-J730G_1_20220105032600_cybmaw0nt5_fac.zip` (2.19 GB) | SM-J730G | ZTO · `J730GUBUDCUG1` / `J730GZTODCUD1` | TAC 35331709 |
+| `J5Y17LTE_EUR_OPEN_HIDDEN250M.pit` | `SM-J530GM_1_20210806075837_9b1nrpu37h_fac.zip` (2.81 GB) | SM-J530GM | TCE · `J530GMUBS9CUG1` / `J530GMTCE9CUC1` | TAC 35748008 |
 
 AndroidFileHost reference: https://androidfilehost.com/?flid=321468&w=files
 (the three original seeds, sizes and `pit-tool info` dumps verified against
