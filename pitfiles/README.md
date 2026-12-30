@@ -49,12 +49,12 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
   `LSI7570`, i.e. Samsung's `a2corelte` board template, not 7870 — it is in
   `pitfiles/not_bundled/` for reference and is not shipped in the installer.
 
-## CSC variants: dual-SIM and different storage size
+## CSC variants: dual-SIM, storage size and regional
 
 Same devices, different PIT templates — Samsung ships a separate PIT when the
-partition layout differs (dual-SIM models, different HIDDEN/ODM sizes for
-different storage sizes). All eight are stock files from the firmware CSC of
-the matching model, one per CSC family:
+partition layout or signature differs (dual-SIM models, different HIDDEN/ODM
+sizes for different storage sizes, regional templates). All eleven are stock
+files from the firmware CSC of the matching model, one per CSC family:
 
 | PIT | Models | Layout difference | Source firmware | sha256 |
 |---|---|---|---|---|
