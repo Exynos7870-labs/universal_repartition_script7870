@@ -1735,13 +1735,15 @@ static void usage(FILE *out) {
         "  pit-tool probe --disk PATH [--pit FILE] [--out PROPFILE]\n"
         "  pit-tool plan --disk PATH [--pit FILE] [--mode preset|pit] [size options]\n"
         "  pit-tool apply --disk PATH [--pit FILE] [--mode preset|pit] [size options]\n"
-        "                 [--write-pit [0|1]] [--pit-out FILE] [--backup-dir DIR] [--result FILE]\n"
+        "                 [--pit-out FILE] [--backup-dir DIR] [--result FILE]\n"
         "  pit-tool scan-aroma [--prop NAME] [--include-device] --dir DIR [--dir DIR ...]\n"
         "  pit-tool choose-backup\n"
         "Size options (MiB): --system-mib N --vendor-mib N --cache-mib N\n"
         "                    --metadata-mib N --misc-mib N --odm-mib N\n"
         "If --pit is omitted or empty, the PIT is read from disk sectors 34-49.\n"
-        "In pit mode the selected PIT's GPT layout is applied exactly.\n");
+        "In pit mode the selected PIT's GPT layout is applied exactly.\n"
+        "The on-device PIT area (sectors 34-49) is only ever READ: apply writes the\n"
+        "new GPT and never the PIT area.\n");
 }
 
 static int cmd_info(int argc, char **argv) {
@@ -1810,7 +1812,6 @@ typedef struct {
     const char *result;
     const char *out_prop;
     int mode_pit;
-    int write_pit;
     Sizes sizes;
 } ApplyOpts;
 
@@ -1845,11 +1846,6 @@ static int parse_apply_opts(int argc, char **argv, ApplyOpts *o, int allow_write
         } else if (strcmp(a, "--odm-mib") == 0 && v) {
             if (parse_size_arg(v, &o->sizes.odm_mib, a) != 0) return -1;
             i++;
-        } else if (allow_write_opts && strcmp(a, "--write-pit") == 0) {
-            o->write_pit = 1;
-            if (i + 1 < argc &&
-                (strcmp(argv[i + 1], "0") == 0 || strcmp(argv[i + 1], "1") == 0))
-                o->write_pit = (argv[++i][0] == '1');
         } else if (allow_write_opts && strcmp(a, "--pit-out") == 0 && v) {
             o->pit_out = v; i++;
         } else if (allow_write_opts && strcmp(a, "--backup-dir") == 0 && v) {
@@ -2147,24 +2143,15 @@ static int cmd_apply(int argc, char **argv, int dry_run) {
         fprintf(stdout, "Saved new PIT: %s (%zu bytes)\n", o.pit_out, new_pit_len);
     }
 
-    // Write new PIT to the device PIT area.
-    if (o.write_pit) {
-        uint8_t zeros[PIT_AREA_BYTES];
-        memset(zeros, 0, sizeof(zeros));
-        if (disk_pwrite(&d, PIT_AREA_LBA * SECTOR_SIZE, zeros, PIT_AREA_BYTES, err, sizeof(err)) != 0 ||
-            disk_pwrite(&d, PIT_AREA_LBA * SECTOR_SIZE, new_pit, new_pit_len, err, sizeof(err)) != 0) {
-            free(new_pit);
-            goto out;
-        }
-        wrote_anything = 1;
-        fprintf(stdout, "Wrote new PIT to device sectors 34-49 (%zu bytes)\n", new_pit_len);
-    }
-    free(new_pit);
-
-    // Write new GPT.
+    // This tool is PIT-aware, not PIT-writing: the PIT is only ever read.
+    // The PIT area on the device (sectors 34-49) is never written here, so
+    // the stock PIT stays exactly as it is (it was backed up above if a
+    // backup directory was given). Only the new GPT is written.
     if (write_gpt(&d, &pl, err, sizeof(err)) != 0) goto out;
     wrote_anything = 1;
     fprintf(stdout, "Wrote new GPT (primary + backup)\n");
+    fprintf(stdout, "On-device PIT left untouched (GPT only)\n");
+    free(new_pit);
 
     // Zero metadata/MISC first sectors when their location/size changed.
     for (int i = 0; i < pl.ngpt; i++) {
