@@ -501,7 +501,19 @@ static int pit_read_device(Disk *d, Pit *pit, uint8_t raw_out[PIT_AREA_BYTES],
 }
 
 static int pit_tag_ok(const Pit *pit) {
-    return memcmp(pit->hdr + 16, "LSI7870", 7) == 0;
+    return memcmp(pit->hdr + 16, "LSI7870", 7) == 0 ||
+           memcmp(pit->hdr + 16, "LSI7880", 7) == 0;
+}
+
+// The 12-byte PIT tag at header offset 16 identifies the platform family.
+// Exynos 7870 devices use "LSI7870", but the genuine stock PIT of the
+// Galaxy A3 2017 (a3y17lte) is tagged "LSI7880" (Samsung shipped the
+// A3/A5 2017 family with the 7880 PIT template), so both tags are valid
+// for the universal7870 installer. Anything else is still refused.
+static const char *pit_tag_name(const Pit *pit) {
+    if (memcmp(pit->hdr + 16, "LSI7870", 7) == 0) return "LSI7870";
+    if (memcmp(pit->hdr + 16, "LSI7880", 7) == 0) return "LSI7880";
+    return "";
 }
 
 static int pit_build(const Pit *src_hdr_from, const PitEntry *entries, uint32_t n,
@@ -1871,7 +1883,7 @@ static int load_pit_for_opts(Disk *d, const ApplyOpts *o, Pit *pit, uint8_t raw_
         if (pit_read_device(d, pit, raw_device, err, errlen) != 0) return -1;
     }
     if (!pit_tag_ok(pit)) {
-        err_set(err, errlen, "PIT tag is not LSI7870; refusing to use it on this device");
+        err_set(err, errlen, "PIT tag is not LSI7870/LSI7880; refusing to use it on this device");
         pit_free(pit);
         return -1;
     }
@@ -1966,8 +1978,8 @@ static int cmd_probe(int argc, char **argv) {
             if (pit.e[i].off >= FIRST_PART_LBA) ngpt_pit++;
             else nraw_pit++;
         }
-        PROP("pit_entries=%u\npit_gpt_entries=%u\npit_raw_entries=%u\npit_tag_ok=1\n",
-             pit.n, ngpt_pit, nraw_pit);
+        PROP("pit_entries=%u\npit_gpt_entries=%u\npit_raw_entries=%u\npit_tag_ok=1\npit_tag=%s\n",
+             pit.n, ngpt_pit, nraw_pit, pit_tag_name(&pit));
         const char *pkeys[] = {"SYSTEM", "VENDOR", "CACHE", "ODM", "OMR", "HIDDEN",
                                "CP_DEBUG", "NAD_FW", "NAD_REFER", "MISC", "METADATA", "USERDATA"};
         const char *pk[] = {"has_system", "has_vendor", "has_cache", "has_odm", "has_omr",
@@ -1996,8 +2008,8 @@ static int cmd_probe(int argc, char **argv) {
         char src_disp[512];
         safe_display(pit_opt_is_file(&o) ? o.pit : "device raw area (sectors 34-49)",
                      src_disp, sizeof(src_disp));
-        fprintf(stdout, "PIT: valid, %u entries (%s), source: %s\n", pit.n,
-                pit_tag_ok(&pit) ? "tag LSI7870" : "unexpected tag", src_disp);
+        fprintf(stdout, "PIT: valid, %u entries (tag %s), source: %s\n", pit.n,
+                pit_tag_name(&pit), src_disp);
         pit_free(&pit);
     } else {
         PROP("pit_valid=0\nerror_pit=%s\n", err);
