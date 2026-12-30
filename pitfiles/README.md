@@ -4,7 +4,7 @@ These are Samsung **stock PIT images** pulled out of the official firmware
 (CSC archive) of the supported devices, shipped inside the installer zip
 (`pitfiles/`) as **reference layouts**.
 
-At install time the Aroma script extracts all 18 of them to `/tmp/aroma/` and
+At install time the Aroma script extracts all 19 of them to `/tmp/aroma/` and
 the `.pit` scan finds them next to any `.pit` files already on your storage
 (`/sdcard`, `/sdcard1`, `/external_sd`, `/usb-otg`). The preferred layout
 source is always the PIT area stored on the device (sectors 34-49); a bundled
@@ -31,7 +31,7 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
 | `T580` | Galaxy Tab A (2016) 10.1", Wi-Fi | SM-T580 | `GTAXLWIFI_EUR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `925b33164cbdbbdc72f18185bdb186f51abd4e252bc1095694460c273bb372cb` |
 | `T585` | Galaxy Tab A (2016) 10.1", LTE | SM-T585 | `GTAXLLTE_EUR_OPEN.pit` | 3996 B | 28 | `LSI7870` | `e6daa1cfe46f57c516ba998cb648da0586a500ac21083cbdaf325764d6b3f83d` |
 
-* **PIT tag** – seventeen of the eighteen stock PITs are tagged `LSI7870`.
+* **PIT tag** – eighteen of the nineteen stock PITs are tagged `LSI7870`.
   The exception is the Galaxy A3 (2017) (`a3y17lte`): Samsung built the A3/A5/A7
   2017 on the same `universal7870` board but reused the 7880 PIT template,
   so its stock PIT is tagged `LSI7880`. `pit-tool` accepts both tags, reports
@@ -66,6 +66,7 @@ the matching model, one per CSC family:
 | `J6LTE_CIS_SER_ODM240M_HIDDEN100M.pit` | SM-J600GF (J6, ODM 240 MiB + HIDDEN 100 MiB) | **different**: ODM 491 520 (240 MiB) instead of 901 120 (440 MiB), HIDDEN 204 800 (100 MiB) instead of 20 480 (10 MiB), USERDATA starts at sector 10 479 616 instead of 10 704 896 | SM-J600G INS `J600GDXSACVB1` | `88208b8841a054262b312af6ae8ccd55423bb4a1927d43b6287f0e8c5cb7b8a3` |
 | `A6LTE_LTN_OPEN_OMR80M.pit` | SM-A600GN (A6, dual-SIM, LATAM) | **different**: OMR 163 840 (80 MiB) instead of 40 960 (20 MiB); USERDATA starts at sector 12 056 576 instead of 11 933 696 | SM-A600GN BVO `A600GNUBUACVE2` | `72f3bc892ea57ecc9eae5a597284cbfce975a96a215307db7fe9294ef2fd5b40` |
 | `ON7XELTE_LTN_OPEN_HIDDEN200M.pit` | SM-G610M (J7 Prime, dual-SIM, LATAM) | **different**: HIDDEN 409 600 (200 MiB) instead of 122 880 (60 MiB); USERDATA starts at sector 7 481 344 instead of 7 194 624 | SM-G610M ZTO `G610MUBS8CTG1` | `e13b1b0314f58698bd7bda2fe5def8aa15b4f4adde7573cb4502bf65f550ca24` |
+| `J7Y17LTE_LTN_OPEN.pit` | SM-J730G / J730GM (J7 2017, dual-SIM, LATAM) | identical partition table to `J7Y17LTE_EUR_OPEN.pit` | SM-J730G ZTO `J730GUBUDCUG1` | `ec42246f4c3a30784f42b4f35fc1deb4af92901367c1e6e9e75b86bbf32acac0` |
 
 The J6, A6 and J7 Prime variants are the concrete storage-size differences:
 the J6 (`J600GF`) has 240 MiB ODM + 100 MiB HIDDEN, the A6 (`A600GN`) 80 MiB
@@ -120,7 +121,7 @@ the CSC family representatives were pulled out:
 | SM-J710MN | ANC ARO BVO CHO ICE PGU TCE TGP TPA TTT ZTO ZVV | (pending sweep) |
 | SM-J730F | 32 CSCs | `J7Y17LTE_EUR_OPEN` |
 | SM-J730FM | CAC SEK SER SKZ | `J7Y17LTE_EUR_OPENM` (SER) |
-| SM-J730G | BVO CAM GLB ICE LAO MYM SMA TPA TTT XID XME XNZ XTC ZTM ZTO | (pending sweep) |
+| SM-J730G | BVO CAM GLB ICE LAO MYM SMA TPA TTT XID XME XNZ XTC ZTM ZTO | `J7Y17LTE_LTN_OPEN` (ZTO) |
 | SM-J730GM | CHO INS MM1 PEO SIN TCE THL XSP | (pending sweep) |
 | SM-T580 | 24 CSCs | `GTAXLWIFI_EUR_OPEN` |
 | SM-T585 | 31 CSCs | `GTAXLLTE_EUR_OPEN` |
@@ -131,7 +132,7 @@ the CSC family representatives were pulled out:
 
 ## Where the PITs came from
 
-All 18 bundled files are **unmodified `*.pit` extracted from Samsung's official
+All 19 bundled files are **unmodified `*.pit` extracted from Samsung's official
 firmware** — the PIT lives inside the CSC tar of the firmware archive
 (`CSC_<CSC>_<model>...tar.md5` → `*.pit`). Firmware was downloaded with the
 GitHub downloader fork [`ananjaser1211/samloader`](https://github.com/ananjaser1211/samloader)
@@ -160,6 +161,7 @@ inside copied out. The firmware archives were deleted afterwards.
 | `J6LTE_CIS_SER_ODM240M_HIDDEN100M.pit` | `SM-J600G_2_20220305154730_686jup50up_fac.zip` (3.36 GB) | SM-J600G | INS · `J600GDXSACVB1` / `J600GODMACUE1` | serial `R28K60KPL9R` |
 | `A6LTE_LTN_OPEN_OMR80M.pit` | `SM-A600GN_2_20220513111641_kgfk3t5azp_fac.zip` (2.91 GB) | SM-A600GN | BVO · `A600GNUBUACVE2` / `A600GNOWOACVE1` | TAC 35793309 |
 | `ON7XELTE_LTN_OPEN_HIDDEN200M.pit` | `SM-G610M_1_20200721011803_412hpeo1c8_fac.zip` (2.25 GB) | SM-G610M | ZTO · `G610MUBS8CTG1` / `G610MZTO8CTG1` | TAC 35260709 |
+| `J7Y17LTE_LTN_OPEN.pit` | `SM-J730G_1_20220105032600_cybmaw0nt5_fac.zip` (2.19 GB) | SM-J730G | ZTO · `J730GUBUDCUG1` / `J730GZTODCUD1` | TAC 35331709 |
 
 AndroidFileHost reference: https://androidfilehost.com/?flid=321468&w=files
 (the three original seeds, sizes and `pit-tool info` dumps verified against
