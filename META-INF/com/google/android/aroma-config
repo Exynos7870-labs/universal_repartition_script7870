@@ -32,14 +32,41 @@ endif;
 # They are reference layouts only and are never written to the device PIT
 # area: the PIT is read, never written.
 setvar("bundled_pits","");
+if ziptotmp("pitfiles/A3XELTE_EUR_OPEN.pit","A3XELTE_EUR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"A3XELTE_EUR_OPEN.pit ");
+endif;
 if ziptotmp("pitfiles/A3Y17LTE_EUR_OPEN.pit","A3Y17LTE_EUR_OPEN.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"A3Y17LTE_EUR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/A5Y17LTE_EUR_OPEN.pit","A5Y17LTE_EUR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"A5Y17LTE_EUR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/A6LTE_EUR_OPEN.pit","A6LTE_EUR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"A6LTE_EUR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/A7Y17LTE_EUR_OPEN_HIDDEN200M.pit","A7Y17LTE_EUR_OPEN_HIDDEN200M.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"A7Y17LTE_EUR_OPEN_HIDDEN200M.pit ");
+endif;
+if ziptotmp("pitfiles/J5XNLTE_EUR_OPEN.pit","J5XNLTE_EUR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J5XNLTE_EUR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/J5Y17LTE_EUR_OPEN.pit","J5Y17LTE_EUR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J5Y17LTE_EUR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/J6LTE_CIS_SER.pit","J6LTE_CIS_SER.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J6LTE_CIS_SER.pit ");
+endif;
+if ziptotmp("pitfiles/J7VELTE_SEA_OPEN.pit","J7VELTE_SEA_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J7VELTE_SEA_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/J7XELTE_EUR_OPEN.pit","J7XELTE_EUR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J7XELTE_EUR_OPEN.pit ");
 endif;
 if ziptotmp("pitfiles/J7Y17LTE_EUR_OPEN.pit","J7Y17LTE_EUR_OPEN.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"J7Y17LTE_EUR_OPEN.pit ");
 endif;
-if ziptotmp("pitfiles/J7VELTE_SEA_OPEN.pit","J7VELTE_SEA_OPEN.pit")=="1" then
-  setvar("bundled_pits",getvar("bundled_pits")+"J7VELTE_SEA_OPEN.pit ");
+if ziptotmp("pitfiles/ON7XELTE_SWA_OPEN.pit","ON7XELTE_SWA_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"ON7XELTE_SWA_OPEN.pit ");
 endif;
 
 # Probe the eMMC block device and the on-device PIT (read-only).
