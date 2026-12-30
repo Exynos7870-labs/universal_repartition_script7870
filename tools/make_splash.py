@@ -76,9 +76,8 @@ center("pit-aroma", BOLD, 62, 96, WHITE, spacing=2)
 # rule under the wordmark
 d.line([W / 2 - 110, 186, W / 2 + 110, 186], fill=(0x1F, 0x4A, 0x5C), width=1)
 
-# tagline
+# tagline (single line, matches the shipped asset)
 center("PIT-aware repartition for Exynos 7870 devices", REG, 14, 200, GREY)
-center("the on-device PIT is never overwritten by default", REG, 12, 222, DIM)
 
 out = sys.argv[1] if len(sys.argv) > 1 else "pit_aroma_splash.png"
 img.save(out, "PNG", optimize=True)

@@ -502,23 +502,19 @@ static int pit_read_device(Disk *d, Pit *pit, uint8_t raw_out[PIT_AREA_BYTES],
 
 static int pit_tag_ok(const Pit *pit) {
     return memcmp(pit->hdr + 16, "LSI7870", 7) == 0 ||
-           memcmp(pit->hdr + 16, "LSI7880", 7) == 0 ||
-           memcmp(pit->hdr + 16, "LSI7580", 7) == 0 ||
-           memcmp(pit->hdr + 16, "MSM8916", 7) == 0;
+           memcmp(pit->hdr + 16, "LSI7880", 7) == 0;
 }
 
 // The 12-byte PIT tag at header offset 16 identifies the platform family.
-// The stock PITs shipped inside the CSC of the supported models carry
-// "LSI7870" (most of them), "LSI7880" (A3/A5/A7 2017 - Samsung reused the
-// 7880 PIT template), "LSI7580" (A3 2016, Galaxy A5 2016 in part) and
-// "MSM8916" (J5 2016). All four are genuine stock PITs of models this
-// installer supports, so all four tags are accepted; anything else is
-// still refused.
+// This installer only targets the universal7870 (Exynos 7870) family, whose
+// stock PITs are tagged "LSI7870". The 2017 A-series devices (a3y17lte,
+// a5y17lte, a7y17lte) are built on the same universal7870 board but their
+// stock PITs are tagged "LSI7880" (Samsung reused the 7880 PIT template),
+// so that tag is accepted as well. Anything else (a PIT from another SoC
+// family, e.g. LSI7580 or MSM8916) is refused.
 static const char *pit_tag_name(const Pit *pit) {
     if (memcmp(pit->hdr + 16, "LSI7870", 7) == 0) return "LSI7870";
     if (memcmp(pit->hdr + 16, "LSI7880", 7) == 0) return "LSI7880";
-    if (memcmp(pit->hdr + 16, "LSI7580", 7) == 0) return "LSI7580";
-    if (memcmp(pit->hdr + 16, "MSM8916", 7) == 0) return "MSM8916";
     return "";
 }
 
@@ -1700,7 +1696,7 @@ static void print_pit_info(FILE *out, const Pit *pit) {
     tag[12] = '\0';
     for (int i = 11; i >= 0 && (tag[i] == '\0' || tag[i] == ' '); i--) tag[i] = '\0';
     fprintf(out, "PIT: %u entries, tag=%s%s\n", pit->n, tag,
-            pit_tag_ok(pit) ? "" : " (WARNING: not a supported PIT tag)");
+            pit_tag_ok(pit) ? "" : " (WARNING: not LSI7870)");
     fprintf(out, "%3s %4s %-14s %10s %10s %5s %5s %-12s %s\n",
             "#", "ID", "NAME", "OFFSET", "COUNT", "ATTR", "UATTR", "FLASH", "FOTA");
     for (uint32_t i = 0; i < pit->n; i++) {
@@ -1885,7 +1881,7 @@ static int load_pit_for_opts(Disk *d, const ApplyOpts *o, Pit *pit, uint8_t raw_
         if (pit_read_device(d, pit, raw_device, err, errlen) != 0) return -1;
     }
     if (!pit_tag_ok(pit)) {
-        err_set(err, errlen, "PIT tag is not one of the supported stock tags (LSI7870/LSI7880/LSI7580/MSM8916); refusing to use it on this device");
+        err_set(err, errlen, "PIT tag is not LSI7870/LSI7880 (universal7870 family); refusing to use it on this device");
         pit_free(pit);
         return -1;
     }
