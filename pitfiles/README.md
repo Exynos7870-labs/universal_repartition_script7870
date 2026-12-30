@@ -1,10 +1,10 @@
 # Bundled stock PIT files — the 10 supported Exynos 7870 devices
 
 These are Samsung **stock PIT images** pulled out of the official firmware
-(CSC archive) of the ten supported devices, shipped inside the installer zip
+(CSC archive) of the supported devices, shipped inside the installer zip
 (`pitfiles/`) as **reference layouts**.
 
-At install time the Aroma script extracts all 10 of them to `/tmp/aroma/` and
+At install time the Aroma script extracts all 14 of them to `/tmp/aroma/` and
 the `.pit` scan finds them next to any `.pit` files already on your storage
 (`/sdcard`, `/sdcard1`, `/external_sd`, `/usb-otg`). The preferred layout
 source is always the PIT area stored on the device (sectors 34-49); a bundled
@@ -31,29 +31,58 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
 | `T580` | Galaxy Tab A (2016) 10.1", Wi-Fi | SM-T580 | `GTAXLWIFI_EUR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `925b33164cbdbbdc72f18185bdb186f51abd4e252bc1095694460c273bb372cb` |
 | `T585` | Galaxy Tab A (2016) 10.1", LTE | SM-T585 | `GTAXLLTE_EUR_OPEN.pit` | 3996 B | 28 | `LSI7870` | `e6daa1cfe46f57c516ba998cb648da0586a500ac21083cbdaf325764d6b3f83d` |
 
-Every one of the ten devices on the list now has its own stock PIT bundled —
-no device is left out.
-
-* **PIT tag** – nine of the ten stock PITs are tagged `LSI7870`. The one
+* **PIT tag** – thirteen of the fourteen stock PITs are tagged `LSI7870`. The
   exception is the Galaxy A3 (2017) (`a3y17lte`): Samsung built the A3/A5/A7
   2017 on the same `universal7870` board but reused the 7880 PIT template,
   so its stock PIT is tagged `LSI7880`. `pit-tool` accepts both tags, reports
   the real tag in `probe` (`pit_tag`), and refuses any other tag.
-* The A3 (2017) PIT is the only one from the AndroidFileHost collection
-  (see provenance below); the other nine were extracted from the official
-  firmware CSC archives of the models above.
+* **European PITs** – every device on the list has its European stock PIT
+  bundled, i.e. the `*_EUR_OPEN.pit` template Samsung ships in the European
+  CSC for that model. Three of the ten models do not use an `EUR` template at
+  all: the J7 Prime (`G610`) is shipped with `ON7XELTE_SWA_OPEN.pit`, the
+  J6 (`J600`) with `J6LTE_CIS_SER.pit` and the J7 Core (`J701`) with
+  `J7VELTE_SEA_OPEN.pit` — those are the official stock PITs of those exact
+  models (see the tables on full-repair-firmware.com / mymobitips.com), not
+  leftovers of another region.
 
-## Where the 10 PITs came from
+## Variants: dual-SIM and different storage size
 
-All 10 files are **unmodified `*.pit` extracted from Samsung's official
+Same devices, different PIT templates — Samsung ships a separate PIT when the
+partition layout differs (dual-SIM models, different HIDDEN/ODM sizes for
+different storage sizes). All four are stock files from the firmware CSC of
+the matching model:
+
+| PIT | Models | Layout difference | Source firmware | sha256 |
+|---|---|---|---|---|
+| `J7Y17LTE_EUR_OPENM.pit` | SM-J730FM / J730GM (J7 Pro, dual-SIM) | identical partition table to `J7Y17LTE_EUR_OPEN.pit`; only the trailing PIT signature differs | SM-J730FM SER `J730FMXXU7CUE2` | `a18c6109b0784a2c5f6e859e83f0c77137766551e4e3b384fe76bca8a967e21f` |
+| `J5Y17LTE_EUR_OPEN_J530FM.pit` | SM-J530FM (J5 Pro, dual-SIM, EU) | identical partition table to `J5Y17LTE_EUR_OPEN.pit`; only the trailing PIT signature differs | SM-J530FM SER `J530FMXXSBCUD1` (serial `RF8J70PDA2D`) | `7bf8b03b81205ca42d49a4c61848777df7a60f2dd4e43ca46155711c792fa4aa` |
+| `J5Y17LTE_LTN_OPEN.pit` | SM-J530G (J5 Pro, dual-SIM, Latin America) | identical partition table to `J5Y17LTE_EUR_OPEN.pit` | SM-J530G ZTO `J530GUBS9CUG3` (TAC 35292709) | `922f9b917c63adc794ea72963f7f1f71ea582882aa8d00751bf29a0f52229eda` |
+| `J6LTE_CIS_SER_ODM240M_HIDDEN100M.pit` | SM-J600GF (J6, ODM 240 MiB + HIDDEN 100 MiB) | **different layout**: ODM 491 520 sectors (240 MiB) instead of 901 120 (440 MiB), HIDDEN 204 800 (100 MiB) instead of 20 480 (10 MiB), USERDATA starts at sector 10 479 616 instead of 10 704 896 | SM-J600G INS `J600GDXSACVB1` (serial `R28K60KPL9R`) | `88208b8841a054262b312af6ae8ccd55423bb4a1927d43b6287f0e8c5cb7b8a3` |
+
+The J6 variant is the concrete example of the storage-size difference: the
+J6 (`J600GF`) has a 240 MiB ODM and a 100 MiB HIDDEN partition where the
+regular J6 (`J600F/FN`) has 440 MiB ODM and 10 MiB HIDDEN — using the wrong
+one leaves `hidden.img`/`odm.img` mismatched.
+
+**Still missing: `J5Y17LTE_EUR_OPEN_HIDDEN250M.pit`** (SM-J530G / J530GM,
+the J5 Pro variant with a 250 MiB HIDDEN partition). It could not be fetched:
+Samsung's FUS only serves SM-J530G for CSC ZTO (whose CSC ships
+`J5Y17LTE_LTN_OPEN.pit`), SM-J530GM has no firmware in any region (403), and
+the old ITV build that carried the HIDDEN250M template
+(`J530FXXU3BRL1`, 2018) is no longer served (binary-inform status 400).
+The current ITV/BTU/XEU firmware of SM-J530F and the SER firmware of
+SM-J530FM all ship `J5Y17LTE_EUR_OPEN.pit` instead.
+
+## Where the PITs came from
+
+All 14 files are **unmodified `*.pit` extracted from Samsung's official
 firmware** — the PIT lives inside the CSC tar of the firmware archive
 (`CSC_<CSC>_<model>...tar.md5` → `*.pit`). Firmware was downloaded with the
 GitHub downloader fork [`ananjaser1211/samloader`](https://github.com/ananjaser1211/samloader)
 (`python -m samloader -m <MODEL> -r <CSC> -i <TAC> download`, FUS
-`neofussvr.sslcs.cdngc.net`; `-s <SERIAL>` for the Wi-Fi-only tablet, which
-has no IMEI), then the zip was decrypted, the `CSC*` tar unpacked and the
-`.pit` copied out. The firmware archives were deleted afterwards, so only the
-PIT files remain.
+`neofussvr.sslcs.cdngc.net`; `-s <SERIAL>` for devices without a usable
+IMEI), then the zip was decrypted, the `CSC*` tar unpacked and every `.pit`
+inside copied out. The firmware archives were deleted afterwards.
 
 | PIT file | Source firmware | Model | CSC / build | Auth |
 |---|---|---|---|---|
@@ -67,21 +96,28 @@ PIT files remain.
 | `J7Y17LTE_EUR_OPEN.pit` | AndroidFileHost `GonicTEAM PIT files` (flid 321468, file id 17248734326145705440) | SM-J730F/G/GM | collection PIT | — |
 | `GTAXLWIFI_EUR_OPEN.pit` | `SM-T580_1_20201221153234_x23q2jerhi_fac.zip` (2.15 GB) | SM-T580 | XAR · `T580UES5CTL1` / `T580XAR5CTL1` | serial `R52J70ZF10K` |
 | `GTAXLLTE_EUR_OPEN.pit` | `SM-T585_1_20201020144804_uogg5zqemt_fac.zip` (2.25 GB) | SM-T585 | XSG · `T585XXS6CTJ1` / `T585OJV6CTA2` | serial `R52K90PE3FY` |
+| `J7Y17LTE_EUR_OPENM.pit` | `SM-J730FM_1_20210526171039_pipcgnxko6_fac.zip` (2.15 GB) | SM-J730FM | SER · `J730FMXXU7CUE2` | TAC 35638908 |
+| `J5Y17LTE_EUR_OPEN_J530FM.pit` | `SM-J530FM_1_20210429224807_aigue20rlr_fac.zip` (2.13 GB) | SM-J530FM | SER · `J530FMXXSBCUD1` | serial `RF8J70PDA2D` |
+| `J5Y17LTE_LTN_OPEN.pit` | `SM-J530G_1_20210806064334_5n6uh51f70_fac.zip` (1.94 GB) | SM-J530G | ZTO · `J530GUBS9CUG3` | TAC 35292709 |
+| `J6LTE_CIS_SER_ODM240M_HIDDEN100M.pit` | `SM-J600G_2_20220305154730_686jup50up_fac.zip` (3.36 GB) | SM-J600G | INS · `J600GDXSACVB1` / `J600GODMACUE1` | serial `R28K60KPL9R` |
 
 AndroidFileHost reference: https://androidfilehost.com/?flid=321468&w=files
 (the three original seeds, sizes and `pit-tool info` dumps verified against
 the expected SYSTEM/RADIO/HIDDEN layouts of their models).
 
-Notes on the two tablets (the last gap in the list):
+Notes on the auth used:
 
-* SM-T580 is **Wi-Fi only** — it has no IMEI. Samsung's FUS accepts the
-  device serial number instead (`-s`), so the firmware was fetched with the
-  serial of a real SM-T580; the archive contains the stock
-  `GTAXLWIFI_EUR_OPEN.pit`.
-* SM-T585 is the LTE variant; the stock PIT is `GTAXLLTE_EUR_OPEN.pit`.
-  Its firmware was fetched by serial as well (random IMEIs derived from a TAC
-  return FUS 408 for the tablets — the tablet IMEI database is far sparser
-  than the phone one, so the serial route is the reliable one).
+* **Phones** – `samloader -i <TAC>` builds a random IMEI from a TAC; FUS
+  accepts it when the IMEI exists in its database (mostly true for phone
+  models). Random IMEIs can return FUS 408 ("IMEI not found") — then another
+  TAC or a real serial (`-s`) is used.
+* **Tablets (T580/T585)** – no IMEI at all; FUS accepts the device serial
+  number, so `-s` is the reliable route.
+* **Dual-SIM / secondary models (J530FM, J600G)** – random IMEIs failed
+  (408), the serial from a public service log worked (`RF8J70PDA2D`,
+  `R28K60KPL9R`).
+* A burst of FUS `checkupdate` calls can trip an Incapsula WAF block on the
+  download nonce endpoint (403 for ~15 min); pacing the requests avoids it.
 
 ## Scope: Exynos 7870 only
 

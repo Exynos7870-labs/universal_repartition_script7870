@@ -59,6 +59,19 @@ endif;
 if ziptotmp("pitfiles/GTAXLLTE_EUR_OPEN.pit","GTAXLLTE_EUR_OPEN.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"GTAXLLTE_EUR_OPEN.pit ");
 endif;
+# dual-SIM / storage variants (same devices, different PIT template)
+if ziptotmp("pitfiles/J7Y17LTE_EUR_OPENM.pit","J7Y17LTE_EUR_OPENM.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J7Y17LTE_EUR_OPENM.pit ");
+endif;
+if ziptotmp("pitfiles/J5Y17LTE_EUR_OPEN_J530FM.pit","J5Y17LTE_EUR_OPEN_J530FM.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J5Y17LTE_EUR_OPEN_J530FM.pit ");
+endif;
+if ziptotmp("pitfiles/J5Y17LTE_LTN_OPEN.pit","J5Y17LTE_LTN_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J5Y17LTE_LTN_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/J6LTE_CIS_SER_ODM240M_HIDDEN100M.pit","J6LTE_CIS_SER_ODM240M_HIDDEN100M.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J6LTE_CIS_SER_ODM240M_HIDDEN100M.pit ");
+endif;
 if ziptotmp("pitfiles/ON7XELTE_SWA_OPEN.pit","ON7XELTE_SWA_OPEN.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"ON7XELTE_SWA_OPEN.pit ");
 endif;
