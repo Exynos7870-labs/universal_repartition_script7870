@@ -111,6 +111,9 @@ endif;
 if ziptotmp("pitfiles/J7Y17LTE_KOR_OPEN.pit","J7Y17LTE_KOR_OPEN.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"J7Y17LTE_KOR_OPEN.pit ");
 endif;
+if ziptotmp("pitfiles/J5Y17LTE_KOR_OPEN.pit","J5Y17LTE_KOR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J5Y17LTE_KOR_OPEN.pit ");
+endif;
 
 # Probe the eMMC block device and the on-device PIT (read-only).
 exec("/tmp/aroma/pit-tool","probe","--disk","/dev/block/mmcblk0","--out","/tmp/aroma/probe.prop");
