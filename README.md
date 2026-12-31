@@ -104,23 +104,27 @@ needs Pillow), which reproduces the shipped PNG pixel-for-pixel.
 
 ## Bundled PIT files
 
-See `pitfiles/README.md`: the 10 stock PITs of the supported devices
-(A320, A600, G610, J530, J600, J701, J710, J730, T580, T585), the twenty-one
-CSC PIT variants (J7Y17LTE_EUR_OPENM, J5Y17LTE_EUR_OPEN_J530FM,
+See `pitfiles/README.md`: the 11 stock PITs of the supported devices
+(A320, A600, G610, J530, J600, J701, J710, J730, T580, T585 and the S-Pen Tab A
+10.1 2016 family P580/P583/P585/P585M/P585Y/P585N0/P587/P588C, `GTANOTEX*`),
+the twenty-six CSC PIT variants (the twenty-one of the original families:
+J7Y17LTE_EUR_OPENM, J5Y17LTE_EUR_OPEN_J530FM,
 J5Y17LTE_LTN_OPEN, J5Y17LTE_LTN_OPENM, J6LTE_CIS_SER_OMR50M,
 J6LTE_CIS_SER_ODM240M_HIDDEN100M, A6LTE_LTN_OPEN_OMR80M,
 ON7XELTE_LTN_OPEN_HIDDEN200M, J7Y17LTE_LTN_OPEN,
 J5Y17LTE_EUR_OPEN_HIDDEN250M, GTAXLWIFI_CHN_OPEN, GTAXLLTE_KOR_OPEN,
 GTAXLLTE_CHN_OPEN, A6LTE_KOR_SINGLE, ON7XELTE_KOR_SKT,
 J7Y17LTE_KOR_OPEN, J5Y17LTE_KOR_OPEN, J6LTE_KOR_LGT, J6LTE_KOR_OPEN,
-J6LTE_LTN_OPEN, ON7XELTE_LTN_OPEN), the CSC sweep results per model, their
-sha256 sums, the source firmware/CSC/build for each and the bootloader-prefix
-table.
+J6LTE_LTN_OPEN, ON7XELTE_LTN_OPEN; plus the five extra S-Pen templates:
+GTANOTEXLLTE_KOR_OPEN_HIDDEN200M, GTANOTEXLLTE_KOR_OPEN_HIDDEN60M,
+GTANOTEXLWIFI_KOR_OPEN, GTANOTEXLLTE_CHN_OPEN, GTANOTEXLWIFI_CHN_OPEN), the
+CSC sweep results per model, their sha256 sums, the source
+firmware/CSC/build for each and the bootloader-prefix table.
 PIT files are reference layouts only; the layout used for repartitioning is the
 PIT area stored on your device unless you deliberately pick a `.pit` file.
 
-Thirty of the thirty-one stock PITs are tagged `LSI7870`. The exception is the
-Galaxy A3 (2017) (`a3y17lte`): Samsung reused the 7880 PIT template, so its
+Thirty-six of the thirty-seven stock PITs are tagged `LSI7870`. The exception is
+the Galaxy A3 (2017) (`a3y17lte`): Samsung reused the 7880 PIT template, so its
 stock PIT is tagged `LSI7880`. `pit-tool` accepts `LSI7870` and `LSI7880`,
 refuses any other tag, and reports the real tag in `probe` as the `pit_tag`
 property.

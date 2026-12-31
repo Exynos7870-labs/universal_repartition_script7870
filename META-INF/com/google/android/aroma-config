@@ -126,6 +126,24 @@ endif;
 if ziptotmp("pitfiles/ON7XELTE_LTN_OPEN.pit","ON7XELTE_LTN_OPEN.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"ON7XELTE_LTN_OPEN.pit ");
 endif;
+if ziptotmp("pitfiles/GTANOTEXLLTE_KOR_OPEN.pit","GTANOTEXLLTE_KOR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTANOTEXLLTE_KOR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/GTANOTEXLLTE_KOR_OPEN_HIDDEN200M.pit","GTANOTEXLLTE_KOR_OPEN_HIDDEN200M.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTANOTEXLLTE_KOR_OPEN_HIDDEN200M.pit ");
+endif;
+if ziptotmp("pitfiles/GTANOTEXLLTE_KOR_OPEN_HIDDEN60M.pit","GTANOTEXLLTE_KOR_OPEN_HIDDEN60M.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTANOTEXLLTE_KOR_OPEN_HIDDEN60M.pit ");
+endif;
+if ziptotmp("pitfiles/GTANOTEXLWIFI_KOR_OPEN.pit","GTANOTEXLWIFI_KOR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTANOTEXLWIFI_KOR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/GTANOTEXLLTE_CHN_OPEN.pit","GTANOTEXLLTE_CHN_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTANOTEXLLTE_CHN_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/GTANOTEXLWIFI_CHN_OPEN.pit","GTANOTEXLWIFI_CHN_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTANOTEXLWIFI_CHN_OPEN.pit ");
+endif;
 
 # Probe the eMMC block device and the on-device PIT (read-only).
 exec("/tmp/aroma/pit-tool","probe","--disk","/dev/block/mmcblk0","--out","/tmp/aroma/probe.prop");

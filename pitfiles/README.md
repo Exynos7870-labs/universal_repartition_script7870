@@ -4,7 +4,7 @@ These are Samsung **stock PIT images** pulled out of the official firmware
 (CSC archive) of the supported devices, shipped inside the installer zip
 (`pitfiles/`) as **reference layouts**.
 
-At install time the Aroma script extracts all 31 of them to `/tmp/aroma/` and
+At install time the Aroma script extracts all 37 of them to `/tmp/aroma/` and
 the `.pit` scan finds them next to any `.pit` files already on your storage
 (`/sdcard`, `/sdcard1`, `/external_sd`, `/usb-otg`). The preferred layout
 source is always the PIT area stored on the device (sectors 34-49); a bundled
@@ -30,8 +30,9 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
 | `J730X` | Galaxy J7 (2017) / J7 Pro | SM-J730F / J730G / J730GM / J730K | `J7Y17LTE_EUR_OPEN.pit` | 4128 B | 29 | `LSI7870` | `9749a6850bd8f8fe82c891a4f3e4403dc00dcbe421ec56b237b0b4c698d03427` |
 | `T580` | Galaxy Tab A (2016) 10.1", Wi-Fi | SM-T580 | `GTAXLWIFI_EUR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `925b33164cbdbbdc72f18185bdb186f51abd4e252bc1095694460c273bb372cb` |
 | `T585` | Galaxy Tab A (2016) 10.1", LTE | SM-T585 / T585C / T585N0 | `GTAXLLTE_EUR_OPEN.pit` | 3996 B | 28 | `LSI7870` | `e6daa1cfe46f57c516ba998cb648da0586a500ac21083cbdaf325764d6b3f83d` |
+| `GTANOTEX` | Galaxy Tab A 10.1 (2016) with S-Pen | SM-P580 / P583 / P585 / SM-P585M / P585Y / P585N0 / P587 / P588C | `GTANOTEXLLTE_KOR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `1da8da8bfa55b68bfa2ec694be39bf7a42a162e78d13acf09a7192771c8e6d14` |
 
-* **PIT tag** – thirty of the thirty-one stock PITs are tagged `LSI7870`.
+* **PIT tag** – thirty-six of the thirty-seven stock PITs are tagged `LSI7870`.
   The exception is the Galaxy A3 (2017) (`a3y17lte`): Samsung reused the
   7880 PIT template, so its stock PIT is tagged `LSI7880`. `pit-tool` accepts
   both tags, reports the real tag in `probe` (`pit_tag`), and refuses any
@@ -43,7 +44,9 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
   J6 (`J600`) with `J6LTE_CIS_SER.pit` and the J7 Core (`J701`) with
   `J7VELTE_SEA_OPEN.pit` — those are the official stock PITs of those exact
   models (see the tables on full-repair-firmware.com / mymobitips.com), not
-  leftovers of another region.
+  leftovers of another region. The S-Pen family (`GTANOTEX*`) has no European
+  template at all — only Korean and Chinese ones — so its row above uses the
+  Korean LTE non-HIDDEN template.
 * **Korean / China variants** – the Korean and Chinese models do **not** use
   the European template: the Korean J5/J5 Pro (`J530K/L/S`) use
   `J5Y17LTE_KOR_OPEN.pit`, the Korean J7 (`J730K`) `J7Y17LTE_KOR_OPEN.pit`, the
@@ -51,10 +54,17 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
   `A6LTE_KOR_SINGLE.pit`, the Korean J6 (`J600N`) `J6LTE_KOR_OPEN.pit`, the
   LG Uplus J6 (`J600L`) `J6LTE_KOR_LGT.pit`, the Tab A 10.1 LTE KOR/CHN
   (`T585N0` / `T585C`) `GTAXLLTE_KOR_OPEN.pit` / `GTAXLLTE_CHN_OPEN.pit` and
-  the Tab A 10.1 CHN (`T580`) `GTAXLWIFI_CHN_OPEN.pit`. Five came from the
-  official firmware mirrors, the rest from the full-repair-firmware.com PIT
-  collection (mega.nz); see the table below for their real layout differences
-  against the EUR templates.
+  the Tab A 10.1 CHN (`T580`) `GTAXLWIFI_CHN_OPEN.pit`. The S-Pen Tab A 10.1
+  (2016) family (`GTANOTEX*`) is Korean/Chinese only as well: the Wi-Fi models
+  ship `GTANOTEXLWIFI_KOR_OPEN.pit` (P580) / `GTANOTEXLWIFI_CHN_OPEN.pit`
+  (P583), the LTE models `GTANOTEXLLTE_KOR_OPEN.pit` (P585N0),
+  `GTANOTEXLLTE_KOR_OPEN_HIDDEN200M.pit` (P585/P587),
+  `GTANOTEXLLTE_KOR_OPEN_HIDDEN60M.pit` (P585M/P585Y) and
+  `GTANOTEXLLTE_CHN_OPEN.pit` (P588C). Ten of them came from the official
+  firmware mirrors (five for the original families, five for the S-Pen
+  family), the rest from the full-repair-firmware.com PIT collection (mega.nz);
+  see the table below for their real layout differences against the EUR
+  templates.
 
 ## CSC variants: dual-SIM, storage size and regional
 
@@ -88,6 +98,11 @@ Korean/China ones came from the firmwarefile.com Google Drive mirrors; see
 | `J6LTE_KOR_LGT.pit` | SM-J600L (J6, LG Uplus) | identical partition table to `J6LTE_KOR_OPEN.pit`; only the trailing PIT signature differs | PIT collection (mega.nz), `J6LTE_KOR_LGT.pit`, 4 648 B | `b935466a4a6f838466736596f6ca45afccc245a06faf3282c8e6f80e45e53645` |
 | `J6LTE_LTN_OPEN.pit` | SM-J600GU (J6, dual-SIM, LATAM) | **different**: HIDDEN 10 240 (5 MiB) instead of 20 480 (10 MiB); OMR 61 440 (30 MiB) instead of 40 960 (20 MiB); USERDATA starts at 10 715 136 instead of 10 704 896 | PIT collection (mega.nz), `J6LTE_LTN_OPEN.pit`, 4 648 B | `e7b643b406f21214be37abcff0b764cc18850a391dbed27d4b85c7cf76165edd` |
 | `ON7XELTE_LTN_OPEN.pit` | SM-G610M (J7 Prime, dual-SIM, LATAM) | identical partition table to `ON7XELTE_SWA_OPEN.pit`; only the trailing PIT signature differs (the later ZTO build ships `ON7XELTE_LTN_OPEN_HIDDEN200M.pit` instead) | PIT collection (mega.nz), `ON7XELTE_LTN_OPEN.pit`, 4 260 B | `b02425f0b206a6389a2a4972ffa5d8af8b341ba7af7aeda36b7c717c3535f5e6` |
+| `GTANOTEXLLTE_KOR_OPEN_HIDDEN200M.pit` | SM-P585 / SM-P587 (Tab A 10.1 S-Pen, LTE, Korea) | **different**: HIDDEN 409 600 (200 MiB) instead of 20 480 (10 MiB); CP_DEBUG moves to 8 536 064, USERDATA to 8 546 304 (base: 8 146 944 / 8 157 184) | SM-P585 ACR `P585JXU2AQC2` / `P585OJV2AQC1` | `dbbbbb47198dac3575855b66bc6f003b86c0704ee20c8f22720a4d4dccd11b59` |
+| `GTANOTEXLLTE_KOR_OPEN_HIDDEN60M.pit` | SM-P585M / P585Y (Tab A 10.1 S-Pen, LTE, Korea) | **different**: HIDDEN 122 880 (60 MiB) instead of 20 480 (10 MiB); CP_DEBUG at 8 249 344, USERDATA at 8 259 584 | SM-P585M BVO `P585MUBU2CTA1` / `P585MUUB2CTA1` | `f4f7b2ac2585c31658d36c4e4b42086e19c91f31d0cfbbd6d48cf1652865b644` |
+| `GTANOTEXLWIFI_KOR_OPEN.pit` | SM-P580 (Tab A 10.1 S-Pen, Wi-Fi, Korea) | identical partition table to `GTANOTEXLLTE_KOR_OPEN.pit` (27 entries, HIDDEN 10 MiB); only the trailing PIT signature differs | PIT collection (mega.nz), `GTANOTEXLWIFI_KOR_OPEN.pit`, 3 864 B | `c510d5d4a01dbfddb3068c76a13d473390707ef170d9aa367dc650cb62825d6e` |
+| `GTANOTEXLLTE_CHN_OPEN.pit` | SM-P588C (Tab A 10.1 S-Pen, LTE, China) | **different**: 28 entries instead of 27 — adds CDMA-RADIO 8 192 at 282 624 and PERSDATA 24 576 at 476 160; RADIO 180 224 at 290 816, RESERVED2 5 120 at 502 784, SYSTEM 5 947 392 at 507 904 (instead of 7 323 648 at 393 216), no HIDDEN, CP_DEBUG at 6 864 896, USERDATA at 6 875 136 | SM-P588C CHC `P588CZCU3CSI1` / `P588CCHC3CSI1` | `f5f2b8ee8a6d2372e1739c4c120b0b98334f90160dfde40e0db92e590929d63c` |
+| `GTANOTEXLWIFI_CHN_OPEN.pit` | SM-P583 (Tab A 10.1 S-Pen, Wi-Fi, China) | identical partition table to `GTANOTEXLLTE_CHN_OPEN.pit` (28 entries); only the trailing PIT signature differs | SM-P583 CHN `P583ZCU3CSI1` / `P583CHN3CSI1` | `7899a701396500b126e4b7eea5d04794016a2a7f8183581f56a876081d01eb48` |
 
 The J6, A6 and J7 Prime variants are the concrete storage-size differences:
 the J6 (`J600GF`) has 240 MiB ODM + 100 MiB HIDDEN, the A6 (`A600GN`) 80 MiB
@@ -112,19 +127,20 @@ from the full-repair-firmware.com PIT collection on mega.nz. Every one of them
 differs from its European twin in a real way except `ON7XELTE_KOR_SKT`, which
 is layout-identical to `ON7XELTE_SWA_OPEN`.
 
-**The ten families are now complete**: every stock PIT variant that
+**The eleven families are now complete**: every stock PIT variant that
 full-repair-firmware.com's PIT collection lists for the supported Exynos 7870
-models (A320X, A600X, G610X, J530X, J701X, J710X, J730X, J600X, T580 and T585)
-is bundled (31 files), plus the FUS-sourced LTN/HIDDEN250M variants that the
-collection does not list.
+models (A320X, A600X, G610X, J530X, J701X, J710X, J730X, J600X, T580, T585 and
+the S-Pen Tab A 10.1 2016 family SM-P580/P583/P585/P585M/P585Y/P585N0/P587/
+P588C, `GTANOTEX*`) is bundled (37 files), plus the FUS-sourced
+LTN/HIDDEN250M variants that the collection does not list.
 
 ## Bundle size and the scan cap
 
-The bundled set is 31 PITs. `pit-tool scan-aroma` used to keep at most 32
+The bundled set is 37 PITs. `pit-tool scan-aroma` used to keep at most 32
 PITs in its selectbox and silently dropped the rest, so the cap was raised
 to 96 (`SCAN_MAX_PITS` in `src/pit-tool/pit_tool.c`) and the arm64
 `pit-tool` was rebuilt; `scan-aroma --dir pitfiles` now reports
-`pitcount=31`.
+`pitcount=37`.
 
 ## How the CSC sweep was done
 
@@ -177,6 +193,14 @@ the CSC family representatives were pulled out:
 | SM-T585 | 31 CSCs | `GTAXLLTE_EUR_OPEN` |
 | SM-T585C | CHC | `GTAXLLTE_CHN_OPEN` (firmwarefile.com Google Drive mirror of SM-T585C CHC) |
 | SM-T585N0 | KOO | `GTAXLLTE_KOR_OPEN` (firmwarefile.com Google Drive mirror of SM-T585N0 KOO) |
+| SM-P580 | — | `GTANOTEXLWIFI_KOR_OPEN` (PIT collection, mega.nz — the only SM-P580 firmware mirror is mediafire) |
+| SM-P583 | CHN | `GTANOTEXLWIFI_CHN_OPEN` (firmwarefile.com Google Drive mirror of SM-P583 CHN) |
+| SM-P585 | ACR | `GTANOTEXLLTE_KOR_OPEN_HIDDEN200M` (firmwarefile.com Google Drive mirror of SM-P585 ACR) |
+| SM-P585M | BVO | `GTANOTEXLLTE_KOR_OPEN_HIDDEN60M` (firmwarefile.com Google Drive mirror of SM-P585M BVO) |
+| SM-P585N0 | KOO | `GTANOTEXLLTE_KOR_OPEN` (firmwarefile.com Google Drive mirror of SM-P585N0 KOO) |
+| SM-P585Y | — | same `GTANOTEXLLTE_KOR_OPEN_HIDDEN60M` template (not separately sourced) |
+| SM-P587 | — | same `GTANOTEXLLTE_KOR_OPEN_HIDDEN200M` template (not separately sourced) |
+| SM-P588C | CHC | `GTANOTEXLLTE_CHN_OPEN` (firmwarefile.com Google Drive mirror of SM-P588C CHC) |
 | SM-J530K | KTC | `J5Y17LTE_KOR_OPEN` (PIT collection, mega.nz) — firmware still not downloadable (FUS 408; Drive/AFH/DropBox/OneDrive/mediafire/samfw dead or gated) |
 | SM-J530L | LUC | `J5Y17LTE_KOR_OPEN` (same PIT) |
 | SM-J530S | SKC | `J5Y17LTE_KOR_OPEN` (same PIT) |
@@ -184,7 +208,7 @@ the CSC family representatives were pulled out:
 
 ## Where the PITs came from
 
-All 31 bundled files are **unmodified `*.pit` extracted from Samsung's official
+All 37 bundled files are **unmodified `*.pit` extracted from Samsung's official
 firmware** — the PIT lives inside the CSC tar of the firmware archive
 (`CSC_<CSC>_<model>...tar.md5` → `*.pit`). Firmware was downloaded with the
 GitHub downloader fork [`ananjaser1211/samloader`](https://github.com/ananjaser1211/samloader)
@@ -205,6 +229,23 @@ links, no account). Every file was downloaded with an anonymous mega session,
 checked with `pit-tool info` and diffed against its European twin before it
 was bundled: `J6LTE_KOR_OPEN.pit` (J600N), `J6LTE_KOR_LGT.pit` (J600L),
 `J6LTE_LTN_OPEN.pit` (J600GU) and `ON7XELTE_LTN_OPEN.pit` (G610M).
+
+**The S-Pen family (SM-P580/P583/P585/P585M/P585N0/P585Y/P587/P588C,
+`GTANOTEX*`)** is the other `universal7870` tablet family (`gtanotexllte` /
+`gtanotexlwifi` bootloaders). Five of its six PIT templates were pulled out of
+the official firmware CSC archives mirrored on firmwarefile.com (Google Drive,
+`gdown`, archives deleted afterwards): `GTANOTEXLLTE_KOR_OPEN.pit` (SM-P585N0
+KOO), `GTANOTEXLLTE_KOR_OPEN_HIDDEN200M.pit` (SM-P585 ACR),
+`GTANOTEXLLTE_KOR_OPEN_HIDDEN60M.pit` (SM-P585M BVO),
+`GTANOTEXLLTE_CHN_OPEN.pit` (SM-P588C CHC) and `GTANOTEXLWIFI_CHN_OPEN.pit`
+(SM-P583 CHN). The sixth, `GTANOTEXLWIFI_KOR_OPEN.pit` (SM-P580), has no
+reachable firmware (the only SM-P580 mirror is mediafire) and comes from the
+collection's S-Pen page (mega.nz). The collection's copies of `HIDDEN200M`,
+`HIDDEN60M` and `WIFI_CHN` have the same partition tables as the firmware
+copies and differ only in the trailing 256-byte build signature (plus a 4-byte
+revision field at offset 3 592 for the 27-entry templates: 2 vs 3), so the
+firmware copies are bundled; the collection's `GTANOTEXLLTE_CHN_OPEN.pit` is
+byte-identical to the firmware copy. All six are tagged `LSI7870`.
 
 | PIT file | Source firmware | Model | CSC / build | Auth |
 |---|---|---|---|---|
@@ -239,6 +280,12 @@ was bundled: `J6LTE_KOR_OPEN.pit` (J600N), `J6LTE_KOR_LGT.pit` (J600L),
 | `J6LTE_KOR_LGT.pit` | PIT collection (mega.nz `OR13EK5S!wr8aCxoCiHXtRTnuLuO6kjT4H0uXPSO3OKnUQe4P5G0`, 4 648 B) | SM-J600L | LGT template | mega.nz anonymous session |
 | `J6LTE_LTN_OPEN.pit` | PIT collection (mega.nz `3EsXWIAK!iA-EkkaQwGs9u08YHkMvuI5GoRGlvoq5r3NV2EuBdHc`, 4 648 B) | SM-J600GU | LTN template | mega.nz anonymous session |
 | `ON7XELTE_LTN_OPEN.pit` | PIT collection (mega.nz `iIMDXQiT!ta57TRVqHBvYlM7O1pO29DN-5ul-RQqhIktTcyN_Cns`, 4 260 B) | SM-G610M | LTN template | mega.nz anonymous session |
+| `GTANOTEXLLTE_KOR_OPEN.pit` | `SM-P585N0_P585N0KOU1CSH2_P585N0KOO1CSH2_KOO_4file.zip` (2 128 959 778 B) | SM-P585N0 | KOO · `P585N0KOU1CSH2` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
+| `GTANOTEXLLTE_KOR_OPEN_HIDDEN200M.pit` | `P585JXU2AQC2_P585OJV2AQC1_ACR_4file.zip` (1 944 517 821 B) | SM-P585 | ACR · `P585JXU2AQC2` / `P585OJV2AQC1` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
+| `GTANOTEXLLTE_KOR_OPEN_HIDDEN60M.pit` | `SM-P585M_P585MUBU2CTA1_P585MUUB2CTA1_BVO_4file.zip` (2 228 279 812 B) | SM-P585M | BVO · `P585MUBU2CTA1` / `P585MUUB2CTA1` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
+| `GTANOTEXLWIFI_KOR_OPEN.pit` | PIT collection, S-Pen page (mega.nz `PAVWgQZA!lF0eagRj1Jx6SnoUjO_qcnPfYs2B2WJkizmVVBWxwqw`, 3 864 B) | SM-P580 | KOR template (firmware only on mediafire) | mega.nz anonymous session |
+| `GTANOTEXLLTE_CHN_OPEN.pit` | `SM-P588C_P588CZCU3CSI1_P588CCHC3CSI1_CHC_4file.zip` (1 821 033 387 B) | SM-P588C | CHC · `P588CZCU3CSI1` / `P588CCHC3CSI1` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
+| `GTANOTEXLWIFI_CHN_OPEN.pit` | `SM-P583_P583ZCU3CSI1_P583CHN3CSI1_CHN_4file.zip` (1 536 633 935 B) | SM-P583 | CHN · `P583ZCU3CSI1` / `P583CHN3CSI1` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
 
 AndroidFileHost reference: https://androidfilehost.com/?flid=321468&w=files
 (the three original seeds, sizes and `pit-tool info` dumps verified against
@@ -275,6 +322,13 @@ Notes on the auth used:
   sfirmware, full-repair-firmware, sammobile, addrom) but every download
   needs a login, a premium plan or a paid order; the PIT itself was recovered
   from the PIT collection instead.
+* FUS has stopped answering altogether: `fota-cloud-dn.ospserver.net/firmware/<CSC>/<MODEL>/version.xml`
+  returns HTTP 403 `AccessDenied` for every CSC tried (KOO/KTC/SKC/CHC/XSP for
+  P580/P585, and even the previously working T580 XAR), so the five S-Pen
+  firmware PITs came from the firmwarefile.com Google Drive mirrors — the only
+  free route left. `mega.py` downloads needed a flush-before-move workaround
+  (`shutil.move` was copying an empty buffer, giving 0-byte files on this
+  tmpfs → JuiceFS sandbox).
 
 ## Scope: Exynos 7870 only
 
