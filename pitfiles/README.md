@@ -4,7 +4,7 @@ These are Samsung **stock PIT images** pulled out of the official firmware
 (CSC archive) of the supported devices, shipped inside the installer zip
 (`pitfiles/`) as **reference layouts**.
 
-At install time the Aroma script extracts all 37 of them to `/tmp/aroma/` and
+At install time the Aroma script extracts all 53 of them to `/tmp/aroma/` and
 the `.pit` scan finds them next to any `.pit` files already on your storage
 (`/sdcard`, `/sdcard1`, `/external_sd`, `/usb-otg`). The preferred layout
 source is always the PIT area stored on the device (sectors 34-49); a bundled
@@ -31,22 +31,35 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
 | `T580` | Galaxy Tab A (2016) 10.1", Wi-Fi | SM-T580 | `GTAXLWIFI_EUR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `925b33164cbdbbdc72f18185bdb186f51abd4e252bc1095694460c273bb372cb` |
 | `T585` | Galaxy Tab A (2016) 10.1", LTE | SM-T585 / T585C / T585N0 | `GTAXLLTE_EUR_OPEN.pit` | 3996 B | 28 | `LSI7870` | `e6daa1cfe46f57c516ba998cb648da0586a500ac21083cbdaf325764d6b3f83d` |
 | `GTANOTEX` | Galaxy Tab A 10.1 (2016) with S-Pen | SM-P580 / P583 / P585 / P585M / P585Y / P585N0 / P587 / P588C | `GTANOTEXLLTE_KOR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `1da8da8bfa55b68bfa2ec694be39bf7a42a162e78d13acf09a7192771c8e6d14` |
+| `GTACTIVE2` | Galaxy Tab Active 2 (Wi-Fi / LTE) | SM-T390 / T395 / T395C / T395N / T397U | `GTACTIVE2LTE_EUR_OPEN.pit` | 4128 B | 29 | `LSI7870` | `db01477bad50c7de5660e3d5504b7cb42fc84347cd40494963d2b851024c341f` |
+| `GTAXLAD` | Galaxy Tab Advanced 2 | SM-T583 | `GTAXLADWIFI_KOR_OPEN.pit` | 4648 B | 31 | `LSI7870` | `4a2e3cab6740ac5a78a89f93b3d6cbacfb877c0d3cbe079e35db17c736e212ca` |
+| `DEGAS` | Galaxy Tab A 7.0 (2018) / BMW ConnectedDrive | SM-T230NZ / SM-T230NW | `DEGASY18WIFI_CIS_SER.pit` | 4648 B | 31 | `LSI7870` | `30a72256006efaf69313822705f18faadbd7c13ec01357c347b728782499b0e6` |
+| `ON7XREF` | Galaxy J7 Prime 2 / On7 Prime (2018) | SM-G611F / G611FF / G611K / G611L / G611M / G611MT / G611S | `ON7XREFLTE_SWA_OPEN_HIDDEN100M.pit` | 3864 B | 27 | `LSI7870` | `eae4d53eeb911e0630dbcb52657978932a49a47248d6a67a4f45d253929f185c` |
+| `M10LTE` | Galaxy M10 | SM-M105F / M105G / M105M / M105Y | `M10LTE_SWA_OPEN.pit` | 4648 B | 31 | `LSI7870` | `08f3774a7ab01b58134f2f0014933f7842777cb3b3b2b4ad2c23154771971244` |
+| `J7TOP` | Galaxy J7 2018 / J7 Top / J7 Star | SM-J737A / J737T / J737T1 / J737U / J737S / SM-S757BL | `J7TOPLTE_USA_TMO.pit` | 4516 B | 30 | `LSI7870` | `cbab49c98c6ecff2133e538eadde737ae718d7f1579ab4e0c9e0939aa5ce0b63` |
 
-* **PIT tag** – thirty-six of the thirty-seven stock PITs are tagged `LSI7870`.
+* **PIT tag** – fifty-two of the fifty-three stock PITs are tagged `LSI7870`.
   The exception is the Galaxy A3 (2017) (`a3y17lte`): Samsung reused the
   7880 PIT template, so its stock PIT is tagged `LSI7880`. `pit-tool` accepts
   both tags, reports the real tag in `probe` (`pit_tag`), and refuses any
-  other tag.
-* **European PITs** – every device on the list has its European stock PIT
+  other tag. Only `LSI7870` PITs are bundled for the added families: the
+  templates of the same families that carry another tag (`LSI7880`, `LSI5410`,
+  `MSM8916`, `MSM8x26`) are listed in the table further down and are **not**
+  shipped.
+* **European PITs** – most devices on the list have their European stock PIT
   bundled, i.e. the `*_EUR_OPEN.pit` template Samsung ships in the European
-  CSC for that model. Three of the ten models do not use an `EUR` template at
-  all: the J7 Prime (`G610`) is shipped with `ON7XELTE_SWA_OPEN.pit`, the
-  J6 (`J600`) with `J6LTE_CIS_SER.pit` and the J7 Core (`J701`) with
-  `J7VELTE_SEA_OPEN.pit` — those are the official stock PITs of those exact
-  models (see the tables on full-repair-firmware.com / mymobitips.com), not
-  leftovers of another region. The S-Pen family (`GTANOTEX*`) has no European
-  template at all — only Korean and Chinese ones — so its row above uses the
-  Korean LTE non-HIDDEN template.
+  CSC for that model. Several models do not use an `EUR` template at all: the
+  J7 Prime (`G610`) is shipped with `ON7XELTE_SWA_OPEN.pit`, the J6 (`J600`)
+  with `J6LTE_CIS_SER.pit`, the J7 Core (`J701`) with `J7VELTE_SEA_OPEN.pit`,
+  the J7 Prime 2 (`G611`) with `ON7XREFLTE_SWA_OPEN_HIDDEN100M.pit`, the M10
+  (`M105`) with `M10LTE_SWA_OPEN.pit`, the Tab Advanced 2 (`T583`) with
+  `GTAXLADWIFI_KOR_OPEN.pit`, the T230 family (`SM-T230NW/NZ`) with
+  `DEGAS2WIFI_CHN_BMW.pit` / `DEGASY18WIFI_CIS_SER.pit`, the J7 2018 (`J737`)
+  with `J7TOPLTE_USA_TMO.pit`, and the S-Pen family (`GTANOTEX*`) is
+  Korean/Chinese only — those are the official stock PITs of those exact models
+  (see the tables on full-repair-firmware.com), not leftovers of another
+  region. The Tab Active 2 (`T390/T395`) is the one added family that does use
+  an `EUR` template (`GTACTIVE2LTE_EUR_OPEN` / `GTACTIVE2WIFI_EUR_OPEN`).
 * **Korean / China variants** – the Korean and Chinese models do **not** use
   the European template: the Korean J5/J5 Pro (`J530K/L/S`) use
   `J5Y17LTE_KOR_OPEN.pit`, the Korean J7 (`J730K`) `J7Y17LTE_KOR_OPEN.pit`, the
@@ -62,9 +75,20 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
   `GTANOTEXLLTE_KOR_OPEN_HIDDEN60M.pit` (P585M/P585Y) and
   `GTANOTEXLLTE_CHN_OPEN.pit` (P588C). Ten of them came from the official
   firmware mirrors (five for the original families, five for the S-Pen
-  family), the rest from the full-repair-firmware.com PIT collection (mega.nz);
-  see the table below for their real layout differences against the EUR
-  templates.
+  family), the rest from the full-repair-firmware.com PIT collection (mega.nz).
+  The remaining added families are regional too: the Tab Active 2
+  (`T390/T395/T395C`) has `GTACTIVE2WIFI_EUR_OPEN.pit` /
+  `GTACTIVE2LTE_EUR_OPEN.pit` (plus `GTACTIVE2LTE_KOR_OPEN.pit` for `T395N` and
+  `GTACTIVE2LTE_USA_OPEN.pit` for `T397U`), the Tab Advanced 2 (`T583`) only
+  `GTAXLADWIFI_KOR_OPEN.pit`, the T230 pair `DEGAS2WIFI_CHN_BMW.pit` (BMW,
+  CHN) / `DEGASY18WIFI_CIS_SER.pit` (CIS), the J7 Prime 2 (`G611F/FF/MT`,
+  `G611K/L/S`, `G611M`) `ON7XREFLTE_SWA_OPEN_HIDDEN100M.pit` /
+  `ON7XREFLTE_KOR_OPEN.pit` / `ON7XREFLTE_LTN_OPEN_HIDDEN150M.pit`, the M10
+  (`M105F/M/Y`, `M105G`) `M10LTE_SWA_OPEN.pit` / `M10LTE_MEA_OPEN.pit`, and the
+  J7 2018 (`J737A`, `J737T/T1`, `J737U`, `J737S`, `S757BL`) `J7TOPLTE_USA_ATT`,
+  `J7TOPLTE_USA_TMO`, `J7TOPLTE_USA_OPEN`, `J7TOPLTE_KOR_SKT`. All sixteen of
+  these come from the PIT collection on mega.nz; see the table below for their
+  real layout differences.
 
 ## CSC variants: dual-SIM, storage size and regional
 
@@ -103,6 +127,16 @@ Korean/China ones came from the firmwarefile.com Google Drive mirrors; see
 | `GTANOTEXLWIFI_KOR_OPEN.pit` | SM-P580 (Tab A 10.1 S-Pen, Wi-Fi, Korea) | identical partition table to `GTANOTEXLLTE_KOR_OPEN.pit` (27 entries, HIDDEN 10 MiB); only the trailing PIT signature differs | PIT collection (mega.nz), `GTANOTEXLWIFI_KOR_OPEN.pit`, 3 864 B | `c510d5d4a01dbfddb3068c76a13d473390707ef170d9aa367dc650cb62825d6e` |
 | `GTANOTEXLLTE_CHN_OPEN.pit` | SM-P588C (Tab A 10.1 S-Pen, LTE, China) | **different**: 28 entries instead of 27 — adds CDMA-RADIO 8 192 at 282 624 and PERSDATA 24 576 at 476 160; RADIO 180 224 at 290 816, RESERVED2 5 120 at 502 784, SYSTEM 5 947 392 at 507 904 (instead of 7 323 648 at 393 216), no HIDDEN, CP_DEBUG at 6 864 896, USERDATA at 6 875 136 | SM-P588C CHC `P588CZCU3CSI1` / `P588CCHC3CSI1` | `f5f2b8ee8a6d2372e1739c4c120b0b98334f90160dfde40e0db92e590929d63c` |
 | `GTANOTEXLWIFI_CHN_OPEN.pit` | SM-P583 (Tab A 10.1 S-Pen, Wi-Fi, China) | identical partition table to `GTANOTEXLLTE_CHN_OPEN.pit` (28 entries); only the trailing PIT signature differs | SM-P583 CHN `P583ZCU3CSI1` / `P583CHN3CSI1` | `7899a701396500b126e4b7eea5d04794016a2a7f8183581f56a876081d01eb48` |
+| `GTACTIVE2WIFI_EUR_OPEN.pit` | SM-T390 (Tab Active 2, Wi-Fi) | **different**: 27 entries instead of 29 — no CARRIER (2 048 at 106 496); SYSTEM at 475 136 (instead of 491 520), CACHE 409 600 at 6 766 592, HIDDEN 204 800 at 7 176 192, CP_DEBUG at 7 380 992, USERDATA at 7 432 192 | PIT collection (mega.nz), 3 864 B | `a1004661c46f7b4b8f9a32c747258ad00909cf727227aa456e88b0939c6275ab` |
+| `GTACTIVE2LTE_KOR_OPEN.pit` | SM-T395N (Tab Active 2, Korea) | identical partition table to `GTACTIVE2WIFI_EUR_OPEN.pit` (27 entries); only the trailing PIT signature differs | PIT collection (mega.nz), 3 864 B | `d41b6ca2a1dd85c6cce5fd46b01c5e89c6018e6d7ed5a540e054657a8a58b89f` |
+| `GTACTIVE2LTE_USA_OPEN.pit` | SM-T397U (Tab Active 2, USA) | **different**: 27 entries — no CARRIER at 106 496; CACHE 1 228 800 (600 MiB) instead of 409 600 at 6 766 592, CARRIER 30 720 at 7 995 392, CP_DEBUG at 8 026 112, USERDATA at 8 077 312 | PIT collection (mega.nz), 3 864 B | `ca4cbffb1dac1830b850dccfada06eaf773da0731502af3c096eaa4e097729fd` |
+| `DEGAS2WIFI_CHN_BMW.pit` | SM-T230NW (BMW ConnectedDrive) | **different**: 29 entries instead of 31 — adds CARRIER 2 048 at 106 496 and CDMA-RADIO 8 192 at 284 672, no VENDOR/ODM/OMR; SYSTEM 7 372 800 at 507 904, CACHE 819 200 at 7 880 704, HIDDEN 122 880 at 8 699 904, USERDATA at 8 822 784 | PIT collection (mega.nz), 4 128 B | `165041246daa6d5818eeb2e2c6a151f765fe5e4629ed17961ebc05935843fc0a` |
+| `ON7XREFLTE_KOR_OPEN.pit` | SM-G611K / G611L / G611S (J7 Prime 2, Korea) | **different**: HIDDEN 122 880 (60 MiB) instead of 204 800 (100 MiB); CP_DEBUG at 7 151 616, USERDATA at 7 204 864 | PIT collection (mega.nz), 3 864 B | `79f84e47b1d8a8fd319f6c5daaf91644e6a1aadac6ce635c16486753266b9656` |
+| `ON7XREFLTE_LTN_OPEN_HIDDEN150M.pit` | SM-G611M (J7 Prime 2, LATAM) | **different**: HIDDEN 307 200 (150 MiB) instead of 204 800 (100 MiB); CP_DEBUG at 7 335 936, USERDATA at 7 389 184 | PIT collection (mega.nz), 3 864 B | `ce201edf3c42fd5b6ec65d3ac758dc6e7952c9cb14aaf8ac79a3d9719e3e7d19` |
+| `M10LTE_MEA_OPEN.pit` | SM-M105G (M10, MEA) | **different**: ODM 344 064 instead of 425 984, HIDDEN 20 480 (10 MiB) instead of 104 448; CACHE at 6 324 224, CP_DEBUG at 6 565 888, USERDATA at 6 617 088 | PIT collection (mega.nz), 4 648 B | `d53267e2929b82b70b407e177ff16cabaaa97ed9958a68e66b3cbf2473b0498f` |
+| `J7TOPLTE_USA_ATT.pit` | SM-J737A (J7 2018, AT&T) | **different**: SYSTEM 5 734 400 instead of 6 144 000, VENDOR 622 592 instead of 819 200; ODM at 6 832 128, CACHE at 7 241 728, OMR at 7 856 128, CP_DEBUG at 7 897 088, USERDATA at 7 948 288 | PIT collection (mega.nz), 4 516 B | `3ec2378c3c471c8141d1f6fec906eeca021bb27fd587a947493df509860cdf51` |
+| `J7TOPLTE_USA_OPEN.pit` | SM-J737U (J7 2018, US unlocked) | identical partition table to `J7TOPLTE_USA_TMO.pit`; only the trailing PIT signature differs | PIT collection (mega.nz), 4 516 B | `7013cc9c3b283efed5d6d9c13e65064d9e24717637c80f65f46537f3a72ca112` |
+| `J7TOPLTE_KOR_SKT.pit` | SM-J737S (J7 2018, Korea SKT) | **different**: 31 entries instead of 30 — adds HIDDEN 20 480 at 8 478 720; SYSTEM 5 947 392, VENDOR 1 032 192, ODM 409 600 at 7 454 720, CACHE 614 400 at 7 864 320, OMR 40 960 at 8 499 200, CP_DEBUG at 8 540 160, USERDATA at 8 591 360 | PIT collection (mega.nz), 4 648 B | `121962c5935e1cd9825e019efb3dbd2fed52d02010593ffe98d8e9fc06b2b74a` |
 
 The J6, A6 and J7 Prime variants are the concrete storage-size differences:
 the J6 (`J600GF`) has 240 MiB ODM + 100 MiB HIDDEN, the A6 (`A600GN`) 80 MiB
@@ -127,20 +161,45 @@ from the full-repair-firmware.com PIT collection on mega.nz. Every one of them
 differs from its European twin in a real way except `ON7XELTE_KOR_SKT`, which
 is layout-identical to `ON7XELTE_SWA_OPEN`.
 
-**The eleven families are now complete**: every stock PIT variant that
+**The seventeen families are now complete**: every `LSI7870` stock PIT that
 full-repair-firmware.com's PIT collection lists for the supported Exynos 7870
-models (A320X, A600X, G610X, J530X, J701X, J710X, J730X, J600X, T580, T585 and
-the S-Pen Tab A 10.1 2016 family SM-P580/P583/P585/P585M/P585Y/P585N0/P587/
-P588C, `GTANOTEX*`) is bundled (37 files), plus the FUS-sourced
-LTN/HIDDEN250M variants that the collection does not list.
+devices (A320X, A600X, G610X, J530X, J701X, J710X, J730X, J600X, T580, T585,
+the S-Pen Tab A 10.1 2016 family P580/P583/P585/P585M/P585Y/P585N0/P587/P588C
+(`GTANOTEX*`), Tab Active 2 `T390/T395/T395C/T395N/T397U` (`GTACTIVE2*`), Tab
+Advanced 2 `T583` (`GTAXLAD*`), the T230 pair `SM-T230NW/NZ` (`DEGAS*`), J7
+Prime 2 / On7 Prime 2018 `G611F/FF/K/L/M/MT/S` (`ON7XREF*`), M10 `M105F/G/M/Y`
+(`M10LTE*`) and J7 2018 / J7 Top / J7 Star `J737A/T/T1/U/S` + `S757BL`
+(`J7TOP*`) is bundled (53 files), plus the FUS-sourced LTN/HIDDEN250M variants
+that the collection does not list.
+
+### Templates of these families that are NOT bundled (not `LSI7870`)
+
+The added families also have stock PIT templates that are **not** Exynos 7870
+(`LSI7870`) and are therefore not part of this installer (only `LSI7870`
+PITs are bundled):
+
+| PIT | Model(s) | PIT tag | Why it is not bundled |
+|---|---|---|---|
+| `A3XPREMIUMLTE_JPN_DCM.pit` | SC-04J (Galaxy Feel) | `LSI7880` | A3 (2017) board template |
+| `J7DUOLTE_SWA_OPEN.pit` | SM-J720F (J7 Duo) | `LSI7880` | Exynos 7885 board |
+| `J7DUOLTE_SWA_OPEN_OMR80M.pit` | SM-J720M (J7 Duo / Wide 2) | `LSI7880` | Exynos 7885 board |
+| `J7TOPELTE_USA_SPR.pit` | SM-J737P (J7 2018, Sprint) | `LSI7880` | 7880 board |
+| `J7TOPELTE_USA_USC.pit` | SM-J737R4 (J7 2018, US Cellular) | `LSI7880` | 7880 board |
+| `J7TOPELTE_USA_VZW.pit` | SM-J737V / J737VPP (J7 2018, Verizon) | `LSI7880` | 7880 board |
+| `GT58LTE_EUR_OPEN.pit` | SM-T355 / T355C (Galaxy Tab Advanced) | `MSM8916` | Snapdragon 410 |
+| `GT58LTE_SEA_XSA.pit` | SM-T355Y (Galaxy Tab Advanced) | `MSM8916` | Snapdragon 410 |
+| `DEGASWIFI_HIDDEN_100M.pit` | SM-T230 (Tab A 7.0) | `LSI5410` | not 7870 |
+| `DEGASWIFI_USA.pit` | SM-T230NU (Tab A 7.0, USA) | `LSI5410` | not 7870 |
+| `DEGASWIFIDTV_LTN_OPEN.pit` | SM-T230NT (Tab A 7.0, DTV) | `MSM8x26` | Snapdragon 400 |
+| `A2CORELTE_MEA_OPEN.pit` | SM-A260F (Galaxy A2 Core) | `LSI7570` | a2corelte board, excluded by request |
 
 ## Bundle size and the scan cap
 
-The bundled set is 37 PITs. `pit-tool scan-aroma` used to keep at most 32
+The bundled set is 53 PITs. `pit-tool scan-aroma` used to keep at most 32
 PITs in its selectbox and silently dropped the rest, so the cap was raised
 to 96 (`SCAN_MAX_PITS` in `src/pit-tool/pit_tool.c`) and the arm64
 `pit-tool` was rebuilt; `scan-aroma --dir pitfiles` now reports
-`pitcount=37`.
+`pitcount=53`.
 
 ## How the CSC sweep was done
 
@@ -193,6 +252,22 @@ the CSC family representatives were pulled out:
 | SM-T585 | 31 CSCs | `GTAXLLTE_EUR_OPEN` |
 | SM-T585C | CHC | `GTAXLLTE_CHN_OPEN` (firmwarefile.com Google Drive mirror of SM-T585C CHC) |
 | SM-T585N0 | KOO | `GTAXLLTE_KOR_OPEN` (firmwarefile.com Google Drive mirror of SM-T585N0 KOO) |
+| SM-T390 | — | `GTACTIVE2WIFI_EUR_OPEN` (PIT collection) |
+| SM-T395 / T395C | — | `GTACTIVE2LTE_EUR_OPEN` (PIT collection) |
+| SM-T395N | — | `GTACTIVE2LTE_KOR_OPEN` (PIT collection) |
+| SM-T397U | — | `GTACTIVE2LTE_USA_OPEN` (PIT collection) |
+| SM-T583 | — | `GTAXLADWIFI_KOR_OPEN` (PIT collection) |
+| SM-T230NW | CHN (BMW) | `DEGAS2WIFI_CHN_BMW` (PIT collection) |
+| SM-T230NZ | CIS | `DEGASY18WIFI_CIS_SER` (PIT collection) |
+| SM-G611F / G611FF / G611MT | — | `ON7XREFLTE_SWA_OPEN_HIDDEN100M` (PIT collection) |
+| SM-G611K / G611L / G611S | — | `ON7XREFLTE_KOR_OPEN` (PIT collection) |
+| SM-G611M | — | `ON7XREFLTE_LTN_OPEN_HIDDEN150M` (PIT collection) |
+| SM-M105F / M105M / M105Y | — | `M10LTE_SWA_OPEN` (PIT collection) |
+| SM-M105G | — | `M10LTE_MEA_OPEN` (PIT collection) |
+| SM-J737A | — | `J7TOPLTE_USA_ATT` (PIT collection) |
+| SM-J737T / J737T1 / SM-S757BL | — | `J7TOPLTE_USA_TMO` (PIT collection) |
+| SM-J737U | — | `J7TOPLTE_USA_OPEN` (PIT collection) |
+| SM-J737S | — | `J7TOPLTE_KOR_SKT` (PIT collection) |
 | SM-P580 | — | `GTANOTEXLWIFI_KOR_OPEN` (PIT collection, mega.nz — the only SM-P580 firmware mirror is mediafire) |
 | SM-P583 | CHN | `GTANOTEXLWIFI_CHN_OPEN` (firmwarefile.com Google Drive mirror of SM-P583 CHN) |
 | SM-P585 | ACR | `GTANOTEXLLTE_KOR_OPEN_HIDDEN200M` (firmwarefile.com Google Drive mirror of SM-P585 ACR) |
@@ -208,7 +283,7 @@ the CSC family representatives were pulled out:
 
 ## Where the PITs came from
 
-All 37 bundled files are **unmodified `*.pit` extracted from Samsung's official
+All 53 bundled files are **unmodified `*.pit` extracted from Samsung's official
 firmware** — the PIT lives inside the CSC tar of the firmware archive
 (`CSC_<CSC>_<model>...tar.md5` → `*.pit`). Firmware was downloaded with the
 GitHub downloader fork [`ananjaser1211/samloader`](https://github.com/ananjaser1211/samloader)
@@ -229,6 +304,20 @@ links, no account). Every file was downloaded with an anonymous mega session,
 checked with `pit-tool info` and diffed against its European twin before it
 was bundled: `J6LTE_KOR_OPEN.pit` (J600N), `J6LTE_KOR_LGT.pit` (J600L),
 `J6LTE_LTN_OPEN.pit` (J600GU) and `ON7XELTE_LTN_OPEN.pit` (G610M).
+
+**Sixteen more PITs (the remaining `LSI7870` devices of the user's list) came
+from the same PIT collection**, on the per-model pages of
+full-repair-firmware.com: Tab Active 2 (`GTACTIVE2WIFI_EUR_OPEN`,
+`GTACTIVE2LTE_EUR_OPEN`, `GTACTIVE2LTE_KOR_OPEN`, `GTACTIVE2LTE_USA_OPEN`),
+Tab Advanced 2 (`GTAXLADWIFI_KOR_OPEN`), the T230 pair (`DEGASY18WIFI_CIS_SER`,
+`DEGAS2WIFI_CHN_BMW`), J7 Prime 2 / On7 Prime 2018
+(`ON7XREFLTE_SWA_OPEN_HIDDEN100M`, `ON7XREFLTE_KOR_OPEN`,
+`ON7XREFLTE_LTN_OPEN_HIDDEN150M`), M10 (`M10LTE_SWA_OPEN`, `M10LTE_MEA_OPEN`)
+and J7 2018 / J7 Top / J7 Star (`J7TOPLTE_USA_TMO`, `J7TOPLTE_USA_ATT`,
+`J7TOPLTE_USA_OPEN`, `J7TOPLTE_KOR_SKT`). Every one was checked with
+`pit-tool info` and is tagged `LSI7870`; the templates of the same families
+that are tagged `LSI7880`, `LSI5410`, `MSM8916` or `MSM8x26` were **not**
+bundled (see the "NOT bundled" table above).
 
 **The S-Pen family (SM-P580/P583/P585/P585M/P585N0/P585Y/P587/P588C,
 `GTANOTEX*`)** is the other `universal7870` tablet family (`gtanotexllte` /
@@ -280,6 +369,22 @@ byte-identical to the firmware copy. All six are tagged `LSI7870`.
 | `J6LTE_KOR_LGT.pit` | PIT collection (mega.nz `OR13EK5S!wr8aCxoCiHXtRTnuLuO6kjT4H0uXPSO3OKnUQe4P5G0`, 4 648 B) | SM-J600L | LGT template | mega.nz anonymous session |
 | `J6LTE_LTN_OPEN.pit` | PIT collection (mega.nz `3EsXWIAK!iA-EkkaQwGs9u08YHkMvuI5GoRGlvoq5r3NV2EuBdHc`, 4 648 B) | SM-J600GU | LTN template | mega.nz anonymous session |
 | `ON7XELTE_LTN_OPEN.pit` | PIT collection (mega.nz `iIMDXQiT!ta57TRVqHBvYlM7O1pO29DN-5ul-RQqhIktTcyN_Cns`, 4 260 B) | SM-G610M | LTN template | mega.nz anonymous session |
+| `GTACTIVE2WIFI_EUR_OPEN.pit` | PIT collection (mega.nz `fBMlWIyJ!Sk09cQmmomXsJe2twT5Kl-pBe3MLV5mfFNVXMKNPUtw`, 3 864 B) | SM-T390 | EUR template | mega.nz anonymous session |
+| `GTACTIVE2LTE_EUR_OPEN.pit` | PIT collection (mega.nz `CEcTXYSS!YuJeWtiHzGTZSkL2MTEn5Hzyvje8Lb9X7cKDVw0PYGA`, 4 128 B) | SM-T395 / T395C | EUR template | mega.nz anonymous session |
+| `GTACTIVE2LTE_KOR_OPEN.pit` | PIT collection (mega.nz `7YNDnQqQ!IkfcoWx4n0QeIc-M2dnCvjUaAPDhisyj6QibJrOleUY`, 3 864 B) | SM-T395N | KOR template | mega.nz anonymous session |
+| `GTACTIVE2LTE_USA_OPEN.pit` | PIT collection (mega.nz `WU0B2KYR#gKZpms5ZpoJBwka2MBeMQK18QbnOfW9mU_p9kELR_50`, 3 864 B) | SM-T397U | USA template | mega.nz anonymous session |
+| `GTAXLADWIFI_KOR_OPEN.pit` | PIT collection (mega.nz `SE8jSboA!o7d_zayAa6-EqsquhJXGfQ8y-6yxqzt8RiAayuDvyVk`, 4 648 B) | SM-T583 | KOR template | mega.nz anonymous session |
+| `DEGASY18WIFI_CIS_SER.pit` | PIT collection (mega.nz `rVkQFKBC!qYUwmSlAXdsi04CxSvsKOMCw85YQruMrVJn1J23KJMo`, 4 648 B) | SM-T230NZ | CIS template | mega.nz anonymous session |
+| `DEGAS2WIFI_CHN_BMW.pit` | PIT collection (mega.nz `OB0iFICJ!QDRzJ-2WTO9-6YkrFLGBXuGfdUGekutkWcvR3BTc2us`, 4 128 B) | SM-T230NW | CHN / BMW template | mega.nz anonymous session |
+| `ON7XREFLTE_SWA_OPEN_HIDDEN100M.pit` | PIT collection (mega.nz `fUkUUYwa!N0Ps-XQqLva7x0Uag-jMom9qlfqMPadZk7ufNYlJV40`, 3 864 B) | SM-G611F / FF / MT | SWA template | mega.nz anonymous session |
+| `ON7XREFLTE_KOR_OPEN.pit` | PIT collection (mega.nz `eBtw2I6T!qALiHjtB0tRI-ik_msYmxvlWIrx0MqNQToIDIBRRES4`, 3 864 B) | SM-G611K / L / S | KOR template | mega.nz anonymous session |
+| `ON7XREFLTE_LTN_OPEN_HIDDEN150M.pit` | PIT collection (mega.nz `bAtWRCgJ!oeL_SMoLBXGEcJ05VpOL3eQmhAItl-n_S7SeOuatTWU`, 3 864 B) | SM-G611M | LTN template | mega.nz anonymous session |
+| `M10LTE_SWA_OPEN.pit` | PIT collection (mega.nz `HIsARSAZ!x001ealI8WTc_U5i5T9UH2slTnEDRQ8O-a3DNgMhlYY`, 4 648 B) | SM-M105F / M105M / M105Y | SWA template | mega.nz anonymous session |
+| `M10LTE_MEA_OPEN.pit` | PIT collection (mega.nz `iBtCgaLD!7gC8652agnbIb9rfBH1Wt2s-uy12RtFyK-bpDN2e8PA`, 4 648 B) | SM-M105G | MEA template | mega.nz anonymous session |
+| `J7TOPLTE_USA_TMO.pit` | PIT collection (mega.nz `vRtHlSSJ!hQFBnOqFOdheEtgmZo_XXsNKlt0G5j6PAuj4CQ5eQ8E`, 4 516 B) | SM-J737T / J737T1, SM-S757BL | USA T-Mobile template | mega.nz anonymous session |
+| `J7TOPLTE_USA_ATT.pit` | PIT collection (mega.nz `uN83XY4S!n8K34OvoOR7PSkN_YwemZAQSdJ4w4QndWKwqsiSoQU8`, 4 516 B) | SM-J737A | USA AT&T template | mega.nz anonymous session |
+| `J7TOPLTE_USA_OPEN.pit` | PIT collection (mega.nz `eBtRlIZa!Un3i2LiVP2oc8YzyoyPpZMjhG13nXa5LZVXdqKJUuPE`, 4 516 B) | SM-J737U | USA open template | mega.nz anonymous session |
+| `J7TOPLTE_KOR_SKT.pit` | PIT collection (mega.nz `OZ8z0IBa!8Fbdc0VeCTxW6twJRL5Xr7GgaFivTwlNphBTcZjxj6E`, 4 648 B) | SM-J737S | KOR SKT template | mega.nz anonymous session |
 | `GTANOTEXLLTE_KOR_OPEN.pit` | `SM-P585N0_P585N0KOU1CSH2_P585N0KOO1CSH2_KOO_4file.zip` (2 128 959 778 B) | SM-P585N0 | KOO · `P585N0KOU1CSH2` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
 | `GTANOTEXLLTE_KOR_OPEN_HIDDEN200M.pit` | `P585JXU2AQC2_P585OJV2AQC1_ACR_4file.zip` (1 944 517 821 B) | SM-P585 | ACR · `P585JXU2AQC2` / `P585OJV2AQC1` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
 | `GTANOTEXLLTE_KOR_OPEN_HIDDEN60M.pit` | `SM-P585M_P585MUBU2CTA1_P585MUUB2CTA1_BVO_4file.zip` (2 228 279 812 B) | SM-P585M | BVO · `P585MUBU2CTA1` / `P585MUUB2CTA1` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
@@ -333,8 +438,8 @@ Notes on the auth used:
 ## Scope: Exynos 7870 only
 
 This installer targets the **Exynos 7870 (`universal7870`) family** and the
-eleven device families listed above. PIT files for any other device family are
-not supported and are not documented here.
+seventeen device families listed above (53 stock PITs). PIT files for any
+other device family are not supported and are not documented here.
 
 If you have a genuine stock `.pit` for a dual-SIM / Korean variant of the
 supported models, drop it into this folder (or onto your storage before

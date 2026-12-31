@@ -144,6 +144,54 @@ endif;
 if ziptotmp("pitfiles/GTANOTEXLWIFI_CHN_OPEN.pit","GTANOTEXLWIFI_CHN_OPEN.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"GTANOTEXLWIFI_CHN_OPEN.pit ");
 endif;
+if ziptotmp("pitfiles/GTACTIVE2WIFI_EUR_OPEN.pit","GTACTIVE2WIFI_EUR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTACTIVE2WIFI_EUR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/GTACTIVE2LTE_EUR_OPEN.pit","GTACTIVE2LTE_EUR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTACTIVE2LTE_EUR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/GTACTIVE2LTE_KOR_OPEN.pit","GTACTIVE2LTE_KOR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTACTIVE2LTE_KOR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/GTACTIVE2LTE_USA_OPEN.pit","GTACTIVE2LTE_USA_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTACTIVE2LTE_USA_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/GTAXLADWIFI_KOR_OPEN.pit","GTAXLADWIFI_KOR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"GTAXLADWIFI_KOR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/DEGASY18WIFI_CIS_SER.pit","DEGASY18WIFI_CIS_SER.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"DEGASY18WIFI_CIS_SER.pit ");
+endif;
+if ziptotmp("pitfiles/DEGAS2WIFI_CHN_BMW.pit","DEGAS2WIFI_CHN_BMW.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"DEGAS2WIFI_CHN_BMW.pit ");
+endif;
+if ziptotmp("pitfiles/ON7XREFLTE_SWA_OPEN_HIDDEN100M.pit","ON7XREFLTE_SWA_OPEN_HIDDEN100M.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"ON7XREFLTE_SWA_OPEN_HIDDEN100M.pit ");
+endif;
+if ziptotmp("pitfiles/ON7XREFLTE_KOR_OPEN.pit","ON7XREFLTE_KOR_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"ON7XREFLTE_KOR_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/ON7XREFLTE_LTN_OPEN_HIDDEN150M.pit","ON7XREFLTE_LTN_OPEN_HIDDEN150M.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"ON7XREFLTE_LTN_OPEN_HIDDEN150M.pit ");
+endif;
+if ziptotmp("pitfiles/M10LTE_SWA_OPEN.pit","M10LTE_SWA_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"M10LTE_SWA_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/M10LTE_MEA_OPEN.pit","M10LTE_MEA_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"M10LTE_MEA_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/J7TOPLTE_USA_TMO.pit","J7TOPLTE_USA_TMO.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J7TOPLTE_USA_TMO.pit ");
+endif;
+if ziptotmp("pitfiles/J7TOPLTE_USA_ATT.pit","J7TOPLTE_USA_ATT.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J7TOPLTE_USA_ATT.pit ");
+endif;
+if ziptotmp("pitfiles/J7TOPLTE_USA_OPEN.pit","J7TOPLTE_USA_OPEN.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J7TOPLTE_USA_OPEN.pit ");
+endif;
+if ziptotmp("pitfiles/J7TOPLTE_KOR_SKT.pit","J7TOPLTE_KOR_SKT.pit")=="1" then
+  setvar("bundled_pits",getvar("bundled_pits")+"J7TOPLTE_KOR_SKT.pit ");
+endif;
 
 # Probe the eMMC block device and the on-device PIT (read-only).
 exec("/tmp/aroma/pit-tool","probe","--disk","/dev/block/mmcblk0","--out","/tmp/aroma/probe.prop");
