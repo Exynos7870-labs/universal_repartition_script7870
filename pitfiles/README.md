@@ -103,8 +103,8 @@ Same devices, different PIT templates — Samsung ships a separate PIT when the
 partition layout or signature differs (dual-SIM models, different HIDDEN/ODM
 sizes for different storage sizes, regional templates). All of them are stock
 files from the firmware CSC of the matching model, one per CSC family (the
-Korean/China ones came from the firmwarefile.com Google Drive mirrors; see
-"Where the PITs came from"):
+sources are FUS, the firmwarefile.com Google Drive mirrors or the PIT collection
+on mega.nz; see "Where the PITs came from"):
 
 | PIT | Models | Layout difference | Source firmware | sha256 |
 |---|---|---|---|---|
