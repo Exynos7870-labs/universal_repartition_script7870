@@ -17,9 +17,9 @@
 // The default ("preset") plan treats the PIT as the authoritative device
 // layout: raw (pre-GPT) entries and GPT partitions before SYSTEM are kept in
 // place; the partitions from SYSTEM onwards are reflowed (SYSTEM, VENDOR,
-// CACHE, ODM/OMR, CP_DEBUG, NAD_FW, NAD_REFER, metadata, MISC, USERDATA),
-// HIDDEN is dropped, and a matching new PIT is generated with GPT partition
-// numbers equal to the PIT identifiers.
+// CACHE, ODM/OMR, CARRIER, CP_DEBUG, NAD_FW, NAD_REFER, metadata, MISC,
+// USERDATA), HIDDEN is dropped, and a matching new PIT is generated with GPT
+// partition numbers equal to the PIT identifiers.
 //
 // The "pit" plan applies an exact PIT file layout to the GPT.
 
@@ -1106,6 +1106,7 @@ static int plan_preset(const Pit *pit, const GptInfo *gpt, const Sizes *sz,
     int nanch = 0;
     uint64_t max_end = 0;
     int have_anchor = 0;
+    const PitEntry *e_carrier_late = NULL;
 
     for (uint32_t i = 0; i < pit->n; i++) {
         PitEntry *pe = &pit->e[i];
@@ -1141,7 +1142,24 @@ static int plan_preset(const Pit *pit, const GptInfo *gpt, const Sizes *sz,
             err_set(err, errlen, "fixed partition %s starts before sector 8192", pe->name);
             return -1;
         }
-        if (off + cnt > gpt->total_sectors || off + cnt > sys_off) {
+        if (off + cnt > gpt->total_sectors) {
+            err_set(err, errlen,
+                    "fixed partition %s (offset %llu count %llu) does not fit on disk",
+                    pe->name, (unsigned long long)off, (unsigned long long)cnt);
+            return -1;
+        }
+        if (off + cnt > sys_off) {
+            // Carrier-config partitions on several US models live after CACHE
+            // instead of before SYSTEM. They are not fixed anchors, but their
+            // original size is carried into the reflowed layout (after ODM).
+            if (strcasecmp(pe->name, "CARRIER") == 0 && off >= sys_off) {
+                if (e_carrier_late != NULL) {
+                    err_set(err, errlen, "duplicate CARRIER partition in PIT");
+                    return -1;
+                }
+                e_carrier_late = pe;
+                continue;
+            }
             err_set(err, errlen,
                     "unsupported fixed partition %s (offset %llu count %llu) after SYSTEM",
                     pe->name, (unsigned long long)off, (unsigned long long)cnt);
@@ -1204,6 +1222,8 @@ static int plan_preset(const Pit *pit, const GptInfo *gpt, const Sizes *sz,
     ADD_RF(e_vendor ? e_vendor->name : "VENDOR", sz->vendor_mib * 2048ull, 0, e_vendor);
     ADD_RF(e_cache ? e_cache->name : "CACHE", sz->cache_mib * 2048ull, 0, e_cache);
     if (e_odm) ADD_RF(e_odm->name, sz->odm_mib * 2048ull, 0, e_odm);
+    if (e_carrier_late != NULL)
+        ADD_RF(e_carrier_late->name, e_carrier_late->cnt, 0, e_carrier_late);
     if (e_omr) {
         if (e_omr->cnt == 0) {
             err_set(err, errlen, "PIT OMR partition has zero block count");
