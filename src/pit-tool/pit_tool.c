@@ -2316,11 +2316,14 @@ static int cmd_scan_aroma(int argc, char **argv) {
             return 2;
         }
     }
-    PitFile found[32];
+    // The bundled set now holds 34 PITs; the scan array must not truncate
+    // them (it used to cap at 32 and silently dropped the last files).
+    enum { SCAN_MAX_PITS = 96 };
+    PitFile found[SCAN_MAX_PITS];
     int nfound = 0;
     int visited = 0;
-    for (int i = 0; i < ndirs && nfound < 32; i++)
-        scan_dir_rec(dirs[i], 2, found, &nfound, 32, &visited);
+    for (int i = 0; i < ndirs && nfound < SCAN_MAX_PITS; i++)
+        scan_dir_rec(dirs[i], 2, found, &nfound, SCAN_MAX_PITS, &visited);
     qsort(found, (size_t)nfound, sizeof(PitFile), cmp_pitfile);
 
     int total = nfound + (include_device ? 1 : 0);
