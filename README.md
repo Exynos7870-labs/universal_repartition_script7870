@@ -84,12 +84,14 @@ META-INF/com/google/android/aroma-config             Aroma UI script
 META-INF/com/google/android/aroma/...                theme, icons, fonts,
                                                      pit_aroma_splash.png (splash)
 pit-tool                                             arm64 static helper
-pitfiles/*.pit (31 files)                            stock PITs of the 10
-                                                     supported devices
+pitfiles/*.pit (37 files)                            stock PITs of the 11
+                                                     supported device
+                                                     families
                                                      (A320/A600/G610/J530/
                                                      J600/J701/J710/J730/
-                                                     T580/T585) plus the
-                                                     twenty-one CSC PIT variants
+                                                     T580/T585/GTANOTEX) plus
+                                                     the twenty-six CSC PIT
+                                                     variants
 pitfiles/README.md                                   PIT provenance + device table
 ```
 

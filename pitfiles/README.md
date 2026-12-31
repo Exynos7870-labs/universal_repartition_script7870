@@ -30,7 +30,7 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
 | `J730X` | Galaxy J7 (2017) / J7 Pro | SM-J730F / J730G / J730GM / J730K | `J7Y17LTE_EUR_OPEN.pit` | 4128 B | 29 | `LSI7870` | `9749a6850bd8f8fe82c891a4f3e4403dc00dcbe421ec56b237b0b4c698d03427` |
 | `T580` | Galaxy Tab A (2016) 10.1", Wi-Fi | SM-T580 | `GTAXLWIFI_EUR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `925b33164cbdbbdc72f18185bdb186f51abd4e252bc1095694460c273bb372cb` |
 | `T585` | Galaxy Tab A (2016) 10.1", LTE | SM-T585 / T585C / T585N0 | `GTAXLLTE_EUR_OPEN.pit` | 3996 B | 28 | `LSI7870` | `e6daa1cfe46f57c516ba998cb648da0586a500ac21083cbdaf325764d6b3f83d` |
-| `GTANOTEX` | Galaxy Tab A 10.1 (2016) with S-Pen | SM-P580 / P583 / P585 / SM-P585M / P585Y / P585N0 / P587 / P588C | `GTANOTEXLLTE_KOR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `1da8da8bfa55b68bfa2ec694be39bf7a42a162e78d13acf09a7192771c8e6d14` |
+| `GTANOTEX` | Galaxy Tab A 10.1 (2016) with S-Pen | SM-P580 / P583 / P585 / P585M / P585Y / P585N0 / P587 / P588C | `GTANOTEXLLTE_KOR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `1da8da8bfa55b68bfa2ec694be39bf7a42a162e78d13acf09a7192771c8e6d14` |
 
 * **PIT tag** – thirty-six of the thirty-seven stock PITs are tagged `LSI7870`.
   The exception is the Galaxy A3 (2017) (`a3y17lte`): Samsung reused the
@@ -83,7 +83,7 @@ Korean/China ones came from the firmwarefile.com Google Drive mirrors; see
 | `J5Y17LTE_EUR_OPEN_J530FM.pit` | SM-J530FM (J5 Pro, dual-SIM, EU) | identical partition table to `J5Y17LTE_EUR_OPEN.pit`; only the trailing PIT signature differs | SM-J530FM SER `J530FMXXSBCUD1` | `7bf8b03b81205ca42d49a4c61848777df7a60f2dd4e43ca46155711c792fa4aa` |
 | `J5Y17LTE_LTN_OPEN.pit` | SM-J530G (J5 Pro, dual-SIM, LATAM) | identical partition table to `J5Y17LTE_EUR_OPEN.pit` | SM-J530G ZTO `J530GUBS9CUG3` | `922f9b917c63adc794ea72963f7f1f71ea582882aa8d00751bf29a0f52229eda` |
 | `J5Y17LTE_LTN_OPENM.pit` | SM-J530GM (J5 Pro, dual-SIM, LATAM) | identical partition table to `J5Y17LTE_EUR_OPEN.pit`; different trailing signature from `J5Y17LTE_LTN_OPEN.pit` | SM-J530GM CHO `J530GMUBS9CUG1` | `ded94a8f6f848bce0149690eac1ba94477454a650286e0f56089403b6ae29672` |
-| `J6LTE_CIS_SER_OMR50M.pit` | SM-J600G / J600GT (J6, dual-SIM, LATAM) | **different**: OMR 102 400 sectors (50 MiB) instead of 40 960 (20 MiB); USERDATA starts at sector 10 766 336 instead of 10 704 896 | SM-J600GT ZTO `J600GTVJSACVD1` (also in SM-J600G XSP) | `a9604ce48acb1e2f810e391f02208ec966d382e0db3e213a5101ef8068210b61` |
+| `J6LTE_CIS_SER_OMR50M.pit` | SM-J600G / J600GT (J6, dual-SIM, LATAM) | **different**: OMR 102 400 sectors (50 MiB) instead of 40 960 (20 MiB); USERDATA starts at sector 10 766 336 instead of 10 704 896 | SM-J600GT ZTO `J600GTVJSACVD1` (also in SM-J600G XSP) | `e49abe97190f10ceddad1f16ada88d9a2a9ea3b7be13570fb01ad89ca64dca79` |
 | `J6LTE_CIS_SER_ODM240M_HIDDEN100M.pit` | SM-J600GF (J6, ODM 240 MiB + HIDDEN 100 MiB) | **different**: ODM 491 520 (240 MiB) instead of 901 120 (440 MiB), HIDDEN 204 800 (100 MiB) instead of 20 480 (10 MiB), USERDATA starts at sector 10 479 616 instead of 10 704 896 | SM-J600G INS `J600GDXSACVB1` | `88208b8841a054262b312af6ae8ccd55423bb4a1927d43b6287f0e8c5cb7b8a3` |
 | `A6LTE_LTN_OPEN_OMR80M.pit` | SM-A600GN (A6, dual-SIM, LATAM) | **different**: OMR 163 840 (80 MiB) instead of 40 960 (20 MiB); USERDATA starts at sector 12 056 576 instead of 11 933 696 | SM-A600GN BVO `A600GNUBUACVE2` | `72f3bc892ea57ecc9eae5a597284cbfce975a96a215307db7fe9294ef2fd5b40` |
 | `ON7XELTE_LTN_OPEN_HIDDEN200M.pit` | SM-G610M (J7 Prime, dual-SIM, LATAM) | **different**: HIDDEN 409 600 (200 MiB) instead of 122 880 (60 MiB); USERDATA starts at sector 7 481 344 instead of 7 194 624 | SM-G610M ZTO `G610MUBS8CTG1` | `e13b1b0314f58698bd7bda2fe5def8aa15b4f4adde7573cb4502bf65f550ca24` |
@@ -98,7 +98,7 @@ Korean/China ones came from the firmwarefile.com Google Drive mirrors; see
 | `J6LTE_KOR_LGT.pit` | SM-J600L (J6, LG Uplus) | identical partition table to `J6LTE_KOR_OPEN.pit`; only the trailing PIT signature differs | PIT collection (mega.nz), `J6LTE_KOR_LGT.pit`, 4 648 B | `b935466a4a6f838466736596f6ca45afccc245a06faf3282c8e6f80e45e53645` |
 | `J6LTE_LTN_OPEN.pit` | SM-J600GU (J6, dual-SIM, LATAM) | **different**: HIDDEN 10 240 (5 MiB) instead of 20 480 (10 MiB); OMR 61 440 (30 MiB) instead of 40 960 (20 MiB); USERDATA starts at 10 715 136 instead of 10 704 896 | PIT collection (mega.nz), `J6LTE_LTN_OPEN.pit`, 4 648 B | `e7b643b406f21214be37abcff0b764cc18850a391dbed27d4b85c7cf76165edd` |
 | `ON7XELTE_LTN_OPEN.pit` | SM-G610M (J7 Prime, dual-SIM, LATAM) | identical partition table to `ON7XELTE_SWA_OPEN.pit`; only the trailing PIT signature differs (the later ZTO build ships `ON7XELTE_LTN_OPEN_HIDDEN200M.pit` instead) | PIT collection (mega.nz), `ON7XELTE_LTN_OPEN.pit`, 4 260 B | `b02425f0b206a6389a2a4972ffa5d8af8b341ba7af7aeda36b7c717c3535f5e6` |
-| `GTANOTEXLLTE_KOR_OPEN_HIDDEN200M.pit` | SM-P585 / SM-P587 (Tab A 10.1 S-Pen, LTE, Korea) | **different**: HIDDEN 409 600 (200 MiB) instead of 20 480 (10 MiB); CP_DEBUG moves to 8 536 064, USERDATA to 8 546 304 (base: 8 146 944 / 8 157 184) | SM-P585 ACR `P585JXU2AQC2` / `P585OJV2AQC1` | `dbbbbb47198dac3575855b66bc6f003b86c0704ee20c8f22720a4d4dccd11b59` |
+| `GTANOTEXLLTE_KOR_OPEN_HIDDEN200M.pit` | SM-P585 / SM-P587 (Tab A 10.1 S-Pen, LTE, Korea) | **different**: HIDDEN 409 600 (200 MiB) instead of 20 480 (10 MiB); CP_DEBUG moves to 8 536 064, USERDATA to 8 546 304 (base: 8 146 944 / 8 157 184) | SM-P585 ACR `P585JXU2AQC2` / `P585OJV2AQC1` | `dbbbbf47198dac3575855b66bc6f003b86c0704ee20c8f22720a4d4dccd11b59` |
 | `GTANOTEXLLTE_KOR_OPEN_HIDDEN60M.pit` | SM-P585M / P585Y (Tab A 10.1 S-Pen, LTE, Korea) | **different**: HIDDEN 122 880 (60 MiB) instead of 20 480 (10 MiB); CP_DEBUG at 8 249 344, USERDATA at 8 259 584 | SM-P585M BVO `P585MUBU2CTA1` / `P585MUUB2CTA1` | `f4f7b2ac2585c31658d36c4e4b42086e19c91f31d0cfbbd6d48cf1652865b644` |
 | `GTANOTEXLWIFI_KOR_OPEN.pit` | SM-P580 (Tab A 10.1 S-Pen, Wi-Fi, Korea) | identical partition table to `GTANOTEXLLTE_KOR_OPEN.pit` (27 entries, HIDDEN 10 MiB); only the trailing PIT signature differs | PIT collection (mega.nz), `GTANOTEXLWIFI_KOR_OPEN.pit`, 3 864 B | `c510d5d4a01dbfddb3068c76a13d473390707ef170d9aa367dc650cb62825d6e` |
 | `GTANOTEXLLTE_CHN_OPEN.pit` | SM-P588C (Tab A 10.1 S-Pen, LTE, China) | **different**: 28 entries instead of 27 — adds CDMA-RADIO 8 192 at 282 624 and PERSDATA 24 576 at 476 160; RADIO 180 224 at 290 816, RESERVED2 5 120 at 502 784, SYSTEM 5 947 392 at 507 904 (instead of 7 323 648 at 393 216), no HIDDEN, CP_DEBUG at 6 864 896, USERDATA at 6 875 136 | SM-P588C CHC `P588CZCU3CSI1` / `P588CCHC3CSI1` | `f5f2b8ee8a6d2372e1739c4c120b0b98334f90160dfde40e0db92e590929d63c` |
@@ -146,7 +146,7 @@ to 96 (`SCAN_MAX_PITS` in `src/pit-tool/pit_tool.c`) and the arm64
 
 FUS serves one firmware per (model, CSC) pair. The full pair list was probed
 against `fota-cloud-dn.ospserver.net/firmware/<CSC>/<model>/version.xml`
-(478 pairs across the 45 model variants of the 10 devices) and the PITs of
+(478 pairs across the 45 model variants of the original 10 families) and the PITs of
 the CSC family representatives were pulled out:
 
 | Model | CSCs FUS serves | Bundled PITs found |
@@ -333,8 +333,8 @@ Notes on the auth used:
 ## Scope: Exynos 7870 only
 
 This installer targets the **Exynos 7870 (`universal7870`) family** and the
-ten devices listed above. PIT files for any other device family are not
-supported and are not documented here.
+eleven device families listed above. PIT files for any other device family are
+not supported and are not documented here.
 
 If you have a genuine stock `.pit` for a dual-SIM / Korean variant of the
 supported models, drop it into this folder (or onto your storage before
