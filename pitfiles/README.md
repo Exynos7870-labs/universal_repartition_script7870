@@ -4,7 +4,7 @@ These are Samsung **stock PIT images** pulled out of the official firmware
 (CSC archive) of the supported devices, shipped inside the installer zip
 (`pitfiles/`) as **reference layouts**.
 
-At install time the Aroma script extracts all 59 of them to `/tmp/aroma/` and
+At install time the Aroma script extracts all 57 of them to `/tmp/aroma/` and
 the `.pit` scan finds them next to any `.pit` files already on your storage
 (`/sdcard`, `/sdcard1`, `/external_sd`, `/usb-otg`). The preferred layout
 source is always the PIT area stored on the device (sectors 34-49); a bundled
@@ -37,18 +37,18 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
 | `ON7XREF` | Galaxy J7 Prime 2 / On7 Prime (2018) | SM-G611F / G611FF / G611K / G611L / G611M / G611MT / G611S | `ON7XREFLTE_SWA_OPEN_HIDDEN100M.pit` | 3864 B | 27 | `LSI7870` | `eae4d53eeb911e0630dbcb52657978932a49a47248d6a67a4f45d253929f185c` |
 | `M10LTE` | Galaxy M10 | SM-M105F / M105G / M105M / M105Y | `M10LTE_SWA_OPEN.pit` | 4648 B | 31 | `LSI7870` | `08f3774a7ab01b58134f2f0014933f7842777cb3b3b2b4ad2c23154771971244` |
 | `J7TOP` | Galaxy J7 2018 / J7 Top / J7 Star | SM-J737A / J737T / J737T1 / J737U / J737S / SM-S757BL | `J7TOPLTE_USA_TMO.pit` | 4516 B | 30 | `LSI7870` | `cbab49c98c6ecff2133e538eadde737ae718d7f1579ab4e0c9e0939aa5ce0b63` |
-| `J7DUOLTE` | Galaxy J7 Duo / Wide 2 | SM-J720F / SM-J720M | `J7DUOLTE_SWA_OPEN.pit` | 4780 B | 32 | `LSI7880` | `ecffcacc919203e2a8396091843100b9112cb94ecba78a39f3514ae1caa22542` |
 | `A3XPREMIUMLTE` | Galaxy Feel | SC-04J | `A3XPREMIUMLTE_JPN_DCM.pit` | 4128 B | 29 | `LSI7880` | `9614a37dc76a827ee4869662fb36b2d524b0d287da6d2b038616eb2fa4e7a95a` |
 
-* **PIT tag** – fifty-two of the fifty-nine stock PITs are tagged `LSI7870`,
-  the other seven are tagged `LSI7880` (the A3 (2017) board template that
+* **PIT tag** – fifty-two of the fifty-seven stock PITs are tagged `LSI7870`,
+  the other five are tagged `LSI7880` (the A3 (2017) board template that
   Samsung reused for several models: Galaxy A3 (2017) `a3y17lte`, Galaxy Feel
-  `A3XPREMIUMLTE`, Galaxy J7 Duo / Wide 2 `J7DUOLTE` and the US carrier boards
-  of the J7 2018 `J7TOPELTE`). `pit-tool` accepts both tags, reports the real
-  tag in `probe` (`pit_tag`), and refuses any other tag. Both `LSI7870` and
-  `LSI7880` PITs are bundled; the templates of the same families that carry
-  another tag (`LSI5410`, `MSM8916`, `MSM8x26`, `LSI7570`) are listed in the
-  table further down and are **not** shipped.
+  `A3XPREMIUMLTE` and the US carrier boards of the J7 2018 `J7TOPELTE`).
+  `pit-tool` accepts both tags, reports the real tag in `probe` (`pit_tag`),
+  and refuses any other tag. Every bundled `LSI7880` PIT belongs to an Exynos
+  7870 device; the templates of the same families that carry another tag
+  (`LSI5410`, `MSM8916`, `MSM8x26`, `LSI7570`) are listed in the table further
+  down and are **not** shipped, as are the `LSI7880` Galaxy J7 Duo templates
+  (Exynos 7885, not 7870).
 * **European PITs** – most devices on the list have their European stock PIT
   bundled, i.e. the `*_EUR_OPEN.pit` template Samsung ships in the European
   CSC for that model. Several models do not use an `EUR` template at all: the
@@ -64,9 +64,8 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
   region. The Tab Active 2 (`T390/T395`) is the one added family that does use
   an `EUR` template (`GTACTIVE2LTE_EUR_OPEN` / `GTACTIVE2WIFI_EUR_OPEN`).
   The Galaxy Feel (`SC-04J`) is Japanese only (`A3XPREMIUMLTE_JPN_DCM.pit`),
-  the J7 Duo / Wide 2 (`J720F/J720M`) is a SWA model
-  (`J7DUOLTE_SWA_OPEN*.pit`) and the US carrier J7 2018 models
-  (`J737P/R4/V/VPP`) use `J7TOPELTE_USA_SPR/USC/VZW.pit`.
+  and the US carrier J7 2018 models (`J737P/R4/V/VPP`) use
+  `J7TOPELTE_USA_SPR/USC/VZW.pit`.
 * **Korean / China variants** – the Korean and Chinese models do **not** use
   the European template: the Korean J5/J5 Pro (`J530K/L/S`) use
   `J5Y17LTE_KOR_OPEN.pit`, the Korean J7 (`J730K`) `J7Y17LTE_KOR_OPEN.pit`, the
@@ -147,8 +146,6 @@ on mega.nz; see "Where the PITs came from"):
 | `J7TOPELTE_USA_SPR.pit` | SM-J737P (J7 2018, Sprint) | **different**: 32 entries vs 30 — adds CARRIER 92 160 at 7 643 136, no HIDDEN; SYSTEM 5 537 792, VENDOR 851 968, ODM 212 992, CACHE 614 400, OMR 40 960, USERDATA at 7 827 456 | PIT collection (mega.nz), 4 780 B | `c71697b4df62c550fa8895dd6bffbb7c89764bc8130ec1b9ce7b05e156070719` |
 | `J7TOPELTE_USA_USC.pit` | SM-J737R4 (J7 2018, US Cellular) | **different**: same as `J7TOPELTE_USA_SPR.pit` except ODM 409 600 (instead of 212 992) — CACHE at 7 225 344, CARRIER 92 160 at 7 839 744, USERDATA at 8 024 064 | PIT collection (mega.nz), 4 780 B | `544fde8869512958c1ba23891901d0abe13157210580da145ac1511ea568e651` |
 | `J7TOPELTE_USA_VZW.pit` | SM-J737V / J737VPP (J7 2018, Verizon) | **different**: VENDOR 425 984, ODM 163 840, CACHE 966 656, CARRIER 32 768 at 7 520 256, USERDATA at 7 645 184 | PIT collection (mega.nz), 4 780 B | `f257ae77ee85acaeb190347052bfd217e1f673edbff2a61205a1a3689f9ab1d5` |
-| `J7DUOLTE_SWA_OPEN.pit` | SM-J720F (J7 Duo / Wide 2) | the base layout of this family: 32 entries, SYSTEM 8 192 000, VENDOR 1 032 192, ODM 819 200, CACHE 614 400, HIDDEN 20 480, OMR 40 960, USERDATA at 11 180 032 | PIT collection (mega.nz), 4 780 B | `ecffcacc919203e2a8396091843100b9112cb94ecba78a39f3514ae1caa22542` |
-| `J7DUOLTE_SWA_OPEN_OMR80M.pit` | SM-J720M (J7 Duo / Wide 2) | **different**: OMR 163 840 (80 MiB) instead of 40 960 (20 MiB); CP_DEBUG at 11 251 712, USERDATA at 11 302 912 (base: 11 128 832 / 11 180 032) | PIT collection (mega.nz), 4 780 B | `0d098bce4a57e0bc6ab886a2511732e969c1498eca15e2d896c23eb970f2eaf9` |
 | `A3XPREMIUMLTE_JPN_DCM.pit` | SC-04J (Galaxy Feel, Japan) | the base layout of this family: 29 entries — SYSTEM 6 356 992, CACHE 409 600, HIDDEN 20 480, CP_DEBUG at 7 278 592, USERDATA at 7 331 840; no VENDOR/ODM/OMR/CARRIER (the A3 (2017) board layout, tagged `LSI7880`) | PIT collection (mega.nz), 4 128 B | `9614a37dc76a827ee4869662fb36b2d524b0d287da6d2b038616eb2fa4e7a95a` |
 
 The J6, A6 and J7 Prime variants are the concrete storage-size differences:
@@ -174,7 +171,7 @@ from the full-repair-firmware.com PIT collection on mega.nz. Every one of them
 differs from its European twin in a real way except `ON7XELTE_KOR_SKT`, which
 is layout-identical to `ON7XELTE_SWA_OPEN`.
 
-**The nineteen families are now complete**: every `LSI7870` or `LSI7880` stock
+**The eighteen families are now complete**: every `LSI7870` or `LSI7880` stock
 PIT that full-repair-firmware.com's PIT collection lists for the supported
 Exynos 7870 devices (A320X, A600X, G610X, J530X, J701X, J710X, J730X, J600X,
 T580, T585, the S-Pen Tab A 10.1 2016 family
@@ -183,17 +180,20 @@ P580/P583/P585/P585M/P585Y/P585N0/P587/P588C (`GTANOTEX*`), Tab Active 2
 (`GTAXLAD*`), the T230 pair `SM-T230NW/NZ` (`DEGAS*`), J7 Prime 2 / On7 Prime
 2018 `G611F/FF/K/L/M/MT/S` (`ON7XREF*`), M10 `M105F/G/M/Y` (`M10LTE*`), J7 2018
 / J7 Top / J7 Star `J737A/T/T1/U/V/R4/S/VPP` + `S757BL` (`J7TOP*`,
-`J7TOPELTE*`), Galaxy Feel `SC-04J` (`A3XPREMIUMLTE*`) and Galaxy J7 Duo / Wide 2
-`J720F/J720M` (`J7DUOLTE*`) is bundled (59 files), plus the FUS-sourced
-LTN/HIDDEN250M variants that the collection does not list.
+`J7TOPELTE*`) and Galaxy Feel `SC-04J` (`A3XPREMIUMLTE*`) is bundled (57
+files), plus the FUS-sourced LTN/HIDDEN250M variants that the collection does
+not list.
 
-### Templates of these families that are NOT bundled (other PIT tags)
+### Templates of these families that are NOT bundled
 
-The added families also have stock PIT templates that are **not** `LSI7870` /
-`LSI7880` and are therefore not part of this installer:
+The added families also have stock PIT templates that are not part of this
+installer: either they are tagged for another platform, or the device is not
+an Exynos 7870 (Galaxy J7 Duo):
 
 | PIT | Model(s) | PIT tag | Why it is not bundled |
 |---|---|---|---|
+| `J7DUOLTE_SWA_OPEN.pit` | SM-J720F (Galaxy J7 Duo) | `LSI7880` | Galaxy J7 Duo uses Exynos 7885, not 7870 |
+| `J7DUOLTE_SWA_OPEN_OMR80M.pit` | SM-J720M (Galaxy J7 Duo) | `LSI7880` | Galaxy J7 Duo uses Exynos 7885, not 7870 |
 | `GT58LTE_EUR_OPEN.pit` | SM-T355 / T355C (Galaxy Tab Advanced) | `MSM8916` | Snapdragon 410 |
 | `GT58LTE_SEA_XSA.pit` | SM-T355Y (Galaxy Tab Advanced) | `MSM8916` | Snapdragon 410 |
 | `DEGASWIFI_HIDDEN_100M.pit` | SM-T230 (Tab A 7.0) | `LSI5410` | not 7870 |
@@ -203,11 +203,11 @@ The added families also have stock PIT templates that are **not** `LSI7870` /
 
 ## Bundle size and the scan cap
 
-The bundled set is 59 PITs. `pit-tool scan-aroma` used to keep at most 32
+The bundled set is 57 PITs. `pit-tool scan-aroma` used to keep at most 32
 PITs in its selectbox and silently dropped the rest, so the cap was raised
 to 96 (`SCAN_MAX_PITS` in `src/pit-tool/pit_tool.c`) and the arm64
 `pit-tool` was rebuilt; `scan-aroma --dir pitfiles` now reports
-`pitcount=59`.
+`pitcount=57`.
 
 ## How the CSC sweep was done
 
@@ -279,8 +279,6 @@ the CSC family representatives were pulled out:
 | SM-J737P | — | `J7TOPELTE_USA_SPR` (PIT collection) |
 | SM-J737R4 | — | `J7TOPELTE_USA_USC` (PIT collection) |
 | SM-J737V / J737VPP | — | `J7TOPELTE_USA_VZW` (PIT collection) |
-| SM-J720F | — | `J7DUOLTE_SWA_OPEN` (PIT collection) |
-| SM-J720M | — | `J7DUOLTE_SWA_OPEN_OMR80M` (PIT collection) |
 | SC-04J (Galaxy Feel) | DCM (Japan) | `A3XPREMIUMLTE_JPN_DCM` (PIT collection) |
 | SM-P580 | — | `GTANOTEXLWIFI_KOR_OPEN` (PIT collection, mega.nz — the only SM-P580 firmware mirror is mediafire) |
 | SM-P583 | CHN | `GTANOTEXLWIFI_CHN_OPEN` (firmwarefile.com Google Drive mirror of SM-P583 CHN) |
@@ -297,7 +295,7 @@ the CSC family representatives were pulled out:
 
 ## Where the PITs came from
 
-All 59 bundled files are **unmodified `*.pit` extracted from Samsung's official
+All 57 bundled files are **unmodified `*.pit` extracted from Samsung's official
 firmware** — the PIT lives inside the CSC tar of the firmware archive
 (`CSC_<CSC>_<model>...tar.md5` → `*.pit`). Firmware was downloaded with the
 GitHub downloader fork [`ananjaser1211/samloader`](https://github.com/ananjaser1211/samloader)
@@ -329,18 +327,21 @@ Tab Advanced 2 (`GTAXLADWIFI_KOR_OPEN`), the T230 pair (`DEGASY18WIFI_CIS_SER`,
 `ON7XREFLTE_LTN_OPEN_HIDDEN150M`), M10 (`M10LTE_SWA_OPEN`, `M10LTE_MEA_OPEN`)
 and J7 2018 / J7 Top / J7 Star (`J7TOPLTE_USA_TMO`, `J7TOPLTE_USA_ATT`,
 `J7TOPLTE_USA_OPEN`, `J7TOPLTE_KOR_SKT`). Every one was checked with
-`pit-tool info` and is tagged `LSI7870`. Six further templates of the same
-families — `A3XPREMIUMLTE_JPN_DCM` (Galaxy Feel SC-04J), `J7DUOLTE_SWA_OPEN`
-and `J7DUOLTE_SWA_OPEN_OMR80M` (J7 Duo / Wide 2) and `J7TOPELTE_USA_SPR`,
-`J7TOPELTE_USA_USC`, `J7TOPELTE_USA_VZW` (J7 2018, US carriers) — are tagged
-`LSI7880` and are bundled too (the A3 (2017) board template is accepted next
-to `LSI7870`; 53 -> 59 PITs); the templates tagged `LSI5410`, `MSM8916` or
-`MSM8x26` were **not** bundled (see the "NOT bundled" table above).
+`pit-tool info` and is tagged `LSI7870`. Four further templates of the same
+families — `A3XPREMIUMLTE_JPN_DCM` (Galaxy Feel SC-04J) and
+`J7TOPELTE_USA_SPR`, `J7TOPELTE_USA_USC`, `J7TOPELTE_USA_VZW` (J7 2018, US
+carriers) — are tagged `LSI7880` and are bundled too (the A3 (2017) board
+template is accepted next to `LSI7870`; 53 -> 57 PITs). The two Galaxy J7 Duo
+templates (`J7DUOLTE_SWA_OPEN`, `J7DUOLTE_SWA_OPEN_OMR80M`) are also tagged
+`LSI7880` but are **not** bundled: the Galaxy J7 Duo (SM-J720F/M) uses the
+Exynos 7885 SoC, not Exynos 7870. The templates tagged `LSI5410`, `MSM8916` or
+`MSM8x26` were **not** bundled either (see the "NOT bundled" table above).
 
-Only `LSI7870` and `LSI7880` PITs ship. `pit-tool` reads either tag, so no
-code change was needed for the `LSI7880` templates; the one device on the list
-that is not bundled at all is the Galaxy A2 Core (`A2CORELTE_MEA_OPEN.pit`,
-`LSI7570`), by request.
+Only Exynos 7870 device PITs ship. `pit-tool` reads either the `LSI7870` or
+`LSI7880` tag, so no code change was needed for the `LSI7880` templates; the
+devices on the list that are not bundled are the Galaxy A2 Core
+(`A2CORELTE_MEA_OPEN.pit`, `LSI7570`, by request) and the Exynos 7885 Galaxy
+J7 Duo.
 
 **The S-Pen family (SM-P580/P583/P585/P585M/P585N0/P585Y/P587/P588C,
 `GTANOTEX*`)** is the other `universal7870` tablet family (`gtanotexllte` /
@@ -411,8 +412,6 @@ byte-identical to the firmware copy. All six are tagged `LSI7870`.
 | `J7TOPELTE_USA_SPR.pit` | PIT collection (mega.nz, FRF `galaxy-j7-2018-sm-j737xx` page, 4 780 B) | SM-J737P | USA Sprint template | mega.nz anonymous session |
 | `J7TOPELTE_USA_USC.pit` | PIT collection (mega.nz, FRF `galaxy-j7-2018-sm-j737xx` page, 4 780 B) | SM-J737R4 | USA US Cellular template | mega.nz anonymous session |
 | `J7TOPELTE_USA_VZW.pit` | PIT collection (mega.nz, FRF `galaxy-j7-2018-sm-j737xx` page, 4 780 B) | SM-J737V / J737VPP | USA Verizon template | mega.nz anonymous session |
-| `J7DUOLTE_SWA_OPEN.pit` | PIT collection (mega.nz, FRF `galaxy-j7-duo-sm-j720xx` page, 4 780 B) | SM-J720F | SWA template | mega.nz anonymous session |
-| `J7DUOLTE_SWA_OPEN_OMR80M.pit` | PIT collection (mega.nz, FRF `galaxy-j7-duo-sm-j720xx` page, 4 780 B) | SM-J720M | SWA OMR 80 MiB template | mega.nz anonymous session |
 | `A3XPREMIUMLTE_JPN_DCM.pit` | PIT collection (mega.nz, FRF `galaxy-feel-sc-04j` page, 4 128 B) | SC-04J | JPN DCM template | mega.nz anonymous session |
 | `GTANOTEXLLTE_KOR_OPEN.pit` | `SM-P585N0_P585N0KOU1CSH2_P585N0KOO1CSH2_KOO_4file.zip` (2 128 959 778 B) | SM-P585N0 | KOO · `P585N0KOU1CSH2` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
 | `GTANOTEXLLTE_KOR_OPEN_HIDDEN200M.pit` | `P585JXU2AQC2_P585OJV2AQC1_ACR_4file.zip` (1 944 517 821 B) | SM-P585 | ACR · `P585JXU2AQC2` / `P585OJV2AQC1` | firmwarefile.com Mirror 1 (Google Drive) → `gdown` |
@@ -467,10 +466,10 @@ Notes on the auth used:
 ## Scope: Exynos 7870 family (LSI7870 / LSI7880 PITs)
 
 This installer targets the **Exynos 7870 (`universal7870`) family** and the
-nineteen device families listed above (59 stock PITs: 52 × `LSI7870` + 7 ×
-`LSI7880`, the A3 (2017) board template that the A3 (2017), Feel, J7 Duo /
-Wide 2 and J7 2018 US carrier boards reuse). PIT files for any other device
-family are not supported and are not documented here.
+eighteen device families listed above (57 stock PITs: 52 × `LSI7870` + 5 ×
+`LSI7880`, the A3 (2017) board template that the A3 (2017), Feel and J7 2018
+US carrier boards reuse). PIT files for any other device family are not
+supported and are not documented here.
 
 If you have a genuine stock `.pit` for a dual-SIM / Korean variant of the
 supported models, drop it into this folder (or onto your storage before

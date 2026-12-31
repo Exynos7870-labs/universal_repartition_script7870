@@ -84,7 +84,7 @@ META-INF/com/google/android/aroma-config             Aroma UI script
 META-INF/com/google/android/aroma/...                theme, icons, fonts,
                                                      pit_aroma_splash.png (splash)
 pit-tool                                             arm64 static helper
-pitfiles/*.pit (59 files)                            stock PITs of the 19
+pitfiles/*.pit (57 files)                            stock PITs of the 18
                                                      supported device
                                                      families
                                                      (A320/A600/G610/J530/
@@ -92,8 +92,8 @@ pitfiles/*.pit (59 files)                            stock PITs of the 19
                                                      T580/T585/GTANOTEX/
                                                      GTACTIVE2/GTAXLAD/DEGAS/
                                                      ON7XREF/M10LTE/J7TOP/
-                                                     J7DUOLTE/A3XPREMIUMLTE)
-                                                     plus the forty CSC PIT
+                                                     A3XPREMIUMLTE) plus the
+                                                     thirty-nine CSC PIT
                                                      variants
 pitfiles/README.md                                   PIT provenance + device table
 ```
@@ -109,16 +109,15 @@ needs Pillow), which reproduces the shipped PNG pixel-for-pixel.
 
 ## Bundled PIT files
 
-See `pitfiles/README.md`: the 19 stock PITs of the supported device families
+See `pitfiles/README.md`: the 18 stock PITs of the supported device families
 (A320, A600, G610, J530, J600, J701, J710, J730, T580, T585 and the S-Pen Tab A
 10.1 2016 family P580/P583/P585/P585M/P585Y/P585N0/P587/P588C, `GTANOTEX*`;
 Tab Active 2 T390/T395/T395C/T395N/T397U, `GTACTIVE2*`; Tab Advanced 2 T583,
 `GTAXLAD*`; Tab A 7.0 (2018) T230NZ/T230NW, `DEGAS*`; J7 Prime 2 / On7 Prime
 2018 G611F/FF/K/L/M/MT/S, `ON7XREF*`; Galaxy M10 M105F/G/M/Y, `M10LTE*`;
 Galaxy J7 2018 / J7 Top / J7 Star J737A/T/T1/U/V/R4/S/VPP + S757BL, `J7TOP*`;
-Galaxy J7 Duo / Wide 2 J720F/J720M, `J7DUOLTE*`; Galaxy Feel SC-04J,
-`A3XPREMIUMLTE*`), the forty CSC PIT variants (the twenty-one of the original
-families:
+Galaxy Feel SC-04J, `A3XPREMIUMLTE*`), the thirty-nine CSC PIT variants (the
+twenty-one of the original families:
 J7Y17LTE_EUR_OPENM, J5Y17LTE_EUR_OPEN_J530FM,
 J5Y17LTE_LTN_OPEN, J5Y17LTE_LTN_OPENM, J6LTE_CIS_SER_OMR50M,
 J6LTE_CIS_SER_ODM240M_HIDDEN100M, A6LTE_LTN_OPEN_OMR80M,
@@ -129,22 +128,21 @@ J7Y17LTE_KOR_OPEN, J5Y17LTE_KOR_OPEN, J6LTE_KOR_LGT, J6LTE_KOR_OPEN,
 J6LTE_LTN_OPEN, ON7XELTE_LTN_OPEN; the five extra S-Pen templates:
 GTANOTEXLLTE_KOR_OPEN_HIDDEN200M, GTANOTEXLLTE_KOR_OPEN_HIDDEN60M,
 GTANOTEXLWIFI_KOR_OPEN, GTANOTEXLLTE_CHN_OPEN, GTANOTEXLWIFI_CHN_OPEN; and the
-fourteen variants of the added families: GTACTIVE2WIFI_EUR_OPEN,
+thirteen variants of the added families: GTACTIVE2WIFI_EUR_OPEN,
 GTACTIVE2LTE_KOR_OPEN, GTACTIVE2LTE_USA_OPEN, DEGAS2WIFI_CHN_BMW,
 ON7XREFLTE_KOR_OPEN, ON7XREFLTE_LTN_OPEN_HIDDEN150M, M10LTE_MEA_OPEN,
 J7TOPLTE_USA_ATT, J7TOPLTE_USA_OPEN, J7TOPLTE_KOR_SKT, J7TOPELTE_USA_SPR,
-J7TOPELTE_USA_USC, J7TOPELTE_USA_VZW, J7DUOLTE_SWA_OPEN_OMR80M), the
+J7TOPELTE_USA_USC, J7TOPELTE_USA_VZW), the
 CSC sweep results per model, their sha256 sums, the source
 firmware/CSC/build for each and the bootloader-prefix table.
 PIT files are reference layouts only; the layout used for repartitioning is the
 PIT area stored on your device unless you deliberately pick a `.pit` file.
 
-Fifty-two of the fifty-nine stock PITs are tagged `LSI7870`; the other seven
+Fifty-two of the fifty-seven stock PITs are tagged `LSI7870`; the other five
 are tagged `LSI7880` (the A3 (2017) board template reused by the Galaxy A3
-(2017) `a3y17lte`, Galaxy Feel `A3XPREMIUMLTE`, Galaxy J7 Duo / Wide 2
-`J7DUOLTE`, and the US carrier boards of the J7 2018 `J7TOPELTE`). `pit-tool`
-accepts `LSI7870` and `LSI7880`, refuses any other tag, and reports the real
-tag in `probe` as the `pit_tag` property.
+(2017) `a3y17lte`, Galaxy Feel `A3XPREMIUMLTE`, and the US carrier boards of
+the J7 2018 `J7TOPELTE`). `pit-tool` accepts `LSI7870` and `LSI7880`, refuses
+any other tag, and reports the real tag in `probe` as the `pit_tag` property.
 
 ## Building
 

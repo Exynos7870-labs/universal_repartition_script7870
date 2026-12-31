@@ -193,15 +193,9 @@ if ziptotmp("pitfiles/J7TOPLTE_KOR_SKT.pit","J7TOPLTE_KOR_SKT.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"J7TOPLTE_KOR_SKT.pit ");
 endif;
 # LSI7880-tagged stock PITs (A3 (2017) board template: Galaxy Feel,
-# J7 Duo / Wide 2, US carrier J7 2018)
+# US carrier J7 2018)
 if ziptotmp("pitfiles/A3XPREMIUMLTE_JPN_DCM.pit","A3XPREMIUMLTE_JPN_DCM.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"A3XPREMIUMLTE_JPN_DCM.pit ");
-endif;
-if ziptotmp("pitfiles/J7DUOLTE_SWA_OPEN.pit","J7DUOLTE_SWA_OPEN.pit")=="1" then
-  setvar("bundled_pits",getvar("bundled_pits")+"J7DUOLTE_SWA_OPEN.pit ");
-endif;
-if ziptotmp("pitfiles/J7DUOLTE_SWA_OPEN_OMR80M.pit","J7DUOLTE_SWA_OPEN_OMR80M.pit")=="1" then
-  setvar("bundled_pits",getvar("bundled_pits")+"J7DUOLTE_SWA_OPEN_OMR80M.pit ");
 endif;
 if ziptotmp("pitfiles/J7TOPELTE_USA_SPR.pit","J7TOPELTE_USA_SPR.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"J7TOPELTE_USA_SPR.pit ");
