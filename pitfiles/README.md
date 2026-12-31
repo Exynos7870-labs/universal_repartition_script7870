@@ -46,12 +46,13 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
   leftovers of another region.
 * **Korean / China variants** – the Korean and Chinese models do **not** use
   the European template: the Korean J5/J5 Pro (`J530K/L/S`) use
-  `J5Y17LTE_KOR_OPEN.pit`, the Korean J7 (`J730K`) `J7Y17LTE_KOR_OPEN.pit`, the
-  Korean J7 Prime (`G610K`) `ON7XELTE_KOR_SKT.pit`, the Korean A6 (`A600N`)
+  `J5Y17LTE_KOR_OPEN.pit` (firmware not available, so not bundled — see
+  below), the Korean J7 (`J730K`) `J7Y17LTE_KOR_OPEN.pit`, the Korean J7
+  Prime (`G610K`) `ON7XELTE_KOR_SKT.pit`, the Korean A6 (`A600N`)
   `A6LTE_KOR_SINGLE.pit` and the Tab A 10.1 LTE KOR/CHN (`T585N0` / `T585C`)
-  `GTAXLLTE_KOR_OPEN.pit` / `GTAXLLTE_CHN_OPEN.pit`. These five were added in
-  the second sweep; see the table below for their real layout differences
-  against the EUR templates.
+  `GTAXLLTE_KOR_OPEN.pit` / `GTAXLLTE_CHN_OPEN.pit`. The latter five were
+  added in the second sweep; see the table below for their real layout
+  differences against the EUR templates.
 * **Out of scope: Galaxy A2 Core (SM-A260F / A260G).** Its stock PIT
   `A2CORELTE_MEA_OPEN.pit` (from A260F AFR, `A260FXXU9CVB1`) is tagged
   `LSI7570`, i.e. Samsung's `a2corelte` board template, not 7870 — it is in

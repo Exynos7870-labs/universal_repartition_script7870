@@ -84,12 +84,12 @@ META-INF/com/google/android/aroma-config             Aroma UI script
 META-INF/com/google/android/aroma/...                theme, icons, fonts,
                                                      pit_aroma_splash.png (splash)
 pit-tool                                             arm64 static helper
-pitfiles/*.pit (21 files)                            stock PITs of the 10
+pitfiles/*.pit (26 files)                            stock PITs of the 10
                                                      supported devices
                                                      (A320/A600/G610/J530/
                                                      J600/J701/J710/J730/
                                                      T580/T585) plus the
-                                                     eleven CSC PIT variants
+                                                     sixteen CSC PIT variants
 pitfiles/README.md                                   PIT provenance + device table
 ```
 
@@ -105,14 +105,15 @@ needs Pillow), which reproduces the shipped PNG pixel-for-pixel.
 ## Bundled PIT files
 
 See `pitfiles/README.md`: the 10 stock PITs of the supported devices
-(A320, A600, G610, J530, J600, J701, J710, J730, T580, T585), the eleven
+(A320, A600, G610, J530, J600, J701, J710, J730, T580, T585), the sixteen
 CSC PIT variants (J7Y17LTE_EUR_OPENM, J5Y17LTE_EUR_OPEN_J530FM,
 J5Y17LTE_LTN_OPEN, J5Y17LTE_LTN_OPENM, J6LTE_CIS_SER_OMR50M,
 J6LTE_CIS_SER_ODM240M_HIDDEN100M, A6LTE_LTN_OPEN_OMR80M,
 ON7XELTE_LTN_OPEN_HIDDEN200M, J7Y17LTE_LTN_OPEN,
-J5Y17LTE_EUR_OPEN_HIDDEN250M, GTAXLWIFI_CHN_OPEN), the CSC sweep results per
-model, their sha256
-sums, the source firmware/CSC/build for each and the bootloader-prefix table.
+J5Y17LTE_EUR_OPEN_HIDDEN250M, GTAXLWIFI_CHN_OPEN, GTAXLLTE_KOR_OPEN,
+GTAXLLTE_CHN_OPEN, A6LTE_KOR_SINGLE, ON7XELTE_KOR_SKT,
+J7Y17LTE_KOR_OPEN), the CSC sweep results per model, their sha256 sums, the
+source firmware/CSC/build for each and the bootloader-prefix table.
 PIT files are reference layouts only; the layout used for repartitioning is the
 PIT area stored on your device unless you deliberately pick a `.pit` file.
 
