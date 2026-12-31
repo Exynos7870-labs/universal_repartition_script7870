@@ -126,15 +126,6 @@ endif;
 if ziptotmp("pitfiles/ON7XELTE_LTN_OPEN.pit","ON7XELTE_LTN_OPEN.pit")=="1" then
   setvar("bundled_pits",getvar("bundled_pits")+"ON7XELTE_LTN_OPEN.pit ");
 endif;
-if ziptotmp("pitfiles/A6ELTE_USA_ATT.pit","A6ELTE_USA_ATT.pit")=="1" then
-  setvar("bundled_pits",getvar("bundled_pits")+"A6ELTE_USA_ATT.pit ");
-endif;
-if ziptotmp("pitfiles/A6ELTE_USA_TMO.pit","A6ELTE_USA_TMO.pit")=="1" then
-  setvar("bundled_pits",getvar("bundled_pits")+"A6ELTE_USA_TMO.pit ");
-endif;
-if ziptotmp("pitfiles/A6ELTE_USA_SPR.pit","A6ELTE_USA_SPR.pit")=="1" then
-  setvar("bundled_pits",getvar("bundled_pits")+"A6ELTE_USA_SPR.pit ");
-endif;
 
 # Probe the eMMC block device and the on-device PIT (read-only).
 exec("/tmp/aroma/pit-tool","probe","--disk","/dev/block/mmcblk0","--out","/tmp/aroma/probe.prop");

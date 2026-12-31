@@ -4,7 +4,7 @@ These are Samsung **stock PIT images** pulled out of the official firmware
 (CSC archive) of the supported devices, shipped inside the installer zip
 (`pitfiles/`) as **reference layouts**.
 
-At install time the Aroma script extracts all 34 of them to `/tmp/aroma/` and
+At install time the Aroma script extracts all 31 of them to `/tmp/aroma/` and
 the `.pit` scan finds them next to any `.pit` files already on your storage
 (`/sdcard`, `/sdcard1`, `/external_sd`, `/usb-otg`). The preferred layout
 source is always the PIT area stored on the device (sectors 34-49); a bundled
@@ -21,7 +21,7 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
 | Bootloader prefix | Device | Model(s) | Bundled PIT | Size | Entries | PIT tag | sha256 |
 |---|---|---|---|---|---|---|---|
 | `A320X` | Galaxy A3 (2017) | SM-A320F / A320FL / A320Y | `A3Y17LTE_EUR_OPEN.pit` | 3996 B | 28 | `LSI7880` | `81ae9524ec3f947d4797c9ac04355fc34b254e5264b4755c48237cf42ee0964f` |
-| `A600X` | Galaxy A6 (2018) | SM-A600F / A600FN / A600N / A600A / A600T / A600P | `A6LTE_EUR_OPEN.pit` | 4648 B | 31 | `LSI7870` | `2e5be52f55c5d993019246bd1e02720d6edd71454e5935c3cfdbbeb0642b6998` |
+| `A600X` | Galaxy A6 (2018) | SM-A600F / A600FN / A600G / A600GN / A600N | `A6LTE_EUR_OPEN.pit` | 4648 B | 31 | `LSI7870` | `2e5be52f55c5d993019246bd1e02720d6edd71454e5935c3cfdbbeb0642b6998` |
 | `G610X` | Galaxy J7 Prime | SM-G610F / G610M / G610K / G610L / G610S | `ON7XELTE_SWA_OPEN.pit` | 4260 B | 30 | `LSI7870` | `b26f5fb692adf005191a0f5849e068781dc8a88920a7abe331a1e0322d3e329c` |
 | `J530X` | Galaxy J5 (2017) / J5 Pro | SM-J530F / J530FM / J530Y / J530YM / J530K / J530L / J530S | `J5Y17LTE_EUR_OPEN.pit` | 4128 B | 29 | `LSI7870` | `6a0d12f6b421939337f5c65ac7cf33b7a6d73cf38161283c97385d9094054766` |
 | `J600X` | Galaxy J6 (2018) | SM-J600F / J600FN / J600G / J600GT / J600GF / J600GU / J600L / J600N | `J6LTE_CIS_SER.pit` | 4648 B | 31 | `LSI7870` | `c092c45045bae2eab186758c3110902d2c3d96fc78fc790dabddadd6d6aa9029` |
@@ -31,13 +31,11 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
 | `T580` | Galaxy Tab A (2016) 10.1", Wi-Fi | SM-T580 | `GTAXLWIFI_EUR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `925b33164cbdbbdc72f18185bdb186f51abd4e252bc1095694460c273bb372cb` |
 | `T585` | Galaxy Tab A (2016) 10.1", LTE | SM-T585 / T585C / T585N0 | `GTAXLLTE_EUR_OPEN.pit` | 3996 B | 28 | `LSI7870` | `e6daa1cfe46f57c516ba998cb648da0586a500ac21083cbdaf325764d6b3f83d` |
 
-* **PIT tag** – thirty of the thirty-four stock PITs are tagged `LSI7870`.
-  Four carry `LSI7880`: the Galaxy A3 (2017) (`a3y17lte`) and the three Galaxy
-  A6 USA PITs (`A6ELTE_USA_ATT`, `A6ELTE_USA_TMO`, `A6ELTE_USA_SPR`). Samsung
-  built the A3/A5/A7 2017 on the same `universal7870` board but reused the
-  7880 PIT template, so its stock PIT is tagged `LSI7880`; the A6 USA PITs are
-  tagged `LSI7880` as well (see the A6 USA note below). `pit-tool` accepts both
-  tags, reports the real tag in `probe` (`pit_tag`), and refuses any other tag.
+* **PIT tag** – thirty of the thirty-one stock PITs are tagged `LSI7870`.
+  The exception is the Galaxy A3 (2017) (`a3y17lte`): Samsung reused the
+  7880 PIT template, so its stock PIT is tagged `LSI7880`. `pit-tool` accepts
+  both tags, reports the real tag in `probe` (`pit_tag`), and refuses any
+  other tag.
 * **European PITs** – every device on the list has its European stock PIT
   bundled, i.e. the `*_EUR_OPEN.pit` template Samsung ships in the European
   CSC for that model. Three of the ten models do not use an `EUR` template at
@@ -46,22 +44,17 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
   `J7VELTE_SEA_OPEN.pit` — those are the official stock PITs of those exact
   models (see the tables on full-repair-firmware.com / mymobitips.com), not
   leftovers of another region.
-* **Korean / China / US variants** – the Korean, Chinese and US models do
-  **not** use the European template: the Korean J5/J5 Pro (`J530K/L/S`) use
+* **Korean / China variants** – the Korean and Chinese models do **not** use
+  the European template: the Korean J5/J5 Pro (`J530K/L/S`) use
   `J5Y17LTE_KOR_OPEN.pit`, the Korean J7 (`J730K`) `J7Y17LTE_KOR_OPEN.pit`, the
   Korean J7 Prime (`G610K/L/S`) `ON7XELTE_KOR_SKT.pit`, the Korean A6 (`A600N`)
   `A6LTE_KOR_SINGLE.pit`, the Korean J6 (`J600N`) `J6LTE_KOR_OPEN.pit`, the
   LG Uplus J6 (`J600L`) `J6LTE_KOR_LGT.pit`, the Tab A 10.1 LTE KOR/CHN
-  (`T585N0` / `T585C`) `GTAXLLTE_KOR_OPEN.pit` / `GTAXLLTE_CHN_OPEN.pit`, the
-  US A6 (`A600A/T/P`) `A6ELTE_USA_ATT/TMO/SPR.pit` and the Tab A 10.1 CHN
-  (`T580`) `GTAXLWIFI_CHN_OPEN.pit`. Five came from the official firmware
-  mirrors, the rest from the full-repair-firmware.com PIT collection
-  (mega.nz); see the table below for their real layout differences against
-  the EUR templates.
-* **Out of scope: Galaxy A2 Core (SM-A260F / A260G).** Its stock PIT
-  `A2CORELTE_MEA_OPEN.pit` (from A260F AFR, `A260FXXU9CVB1`) is tagged
-  `LSI7570`, i.e. Samsung's `a2corelte` board template, not 7870 — it is in
-  `pitfiles/not_bundled/` for reference and is not shipped in the installer.
+  (`T585N0` / `T585C`) `GTAXLLTE_KOR_OPEN.pit` / `GTAXLLTE_CHN_OPEN.pit` and
+  the Tab A 10.1 CHN (`T580`) `GTAXLWIFI_CHN_OPEN.pit`. Five came from the
+  official firmware mirrors, the rest from the full-repair-firmware.com PIT
+  collection (mega.nz); see the table below for their real layout differences
+  against the EUR templates.
 
 ## CSC variants: dual-SIM, storage size and regional
 
@@ -95,9 +88,6 @@ Korean/China ones came from the firmwarefile.com Google Drive mirrors; see
 | `J6LTE_KOR_LGT.pit` | SM-J600L (J6, LG Uplus) | identical partition table to `J6LTE_KOR_OPEN.pit`; only the trailing PIT signature differs | PIT collection (mega.nz), `J6LTE_KOR_LGT.pit`, 4 648 B | `b935466a4a6f838466736596f6ca45afccc245a06faf3282c8e6f80e45e53645` |
 | `J6LTE_LTN_OPEN.pit` | SM-J600GU (J6, dual-SIM, LATAM) | **different**: HIDDEN 10 240 (5 MiB) instead of 20 480 (10 MiB); OMR 61 440 (30 MiB) instead of 40 960 (20 MiB); USERDATA starts at 10 715 136 instead of 10 704 896 | PIT collection (mega.nz), `J6LTE_LTN_OPEN.pit`, 4 648 B | `e7b643b406f21214be37abcff0b764cc18850a391dbed27d4b85c7cf76165edd` |
 | `ON7XELTE_LTN_OPEN.pit` | SM-G610M (J7 Prime, dual-SIM, LATAM) | identical partition table to `ON7XELTE_SWA_OPEN.pit`; only the trailing PIT signature differs (the later ZTO build ships `ON7XELTE_LTN_OPEN_HIDDEN200M.pit` instead) | PIT collection (mega.nz), `ON7XELTE_LTN_OPEN.pit`, 4 260 B | `b02425f0b206a6389a2a4972ffa5d8af8b341ba7af7aeda36b7c717c3535f5e6` |
-| `A6ELTE_USA_ATT.pit` | SM-A600A / A600AZ (A6, AT&T) | **different** (tag `LSI7880`): no HIDDEN — has NA 16 384 + 8 192 instead; CM 16 384 at 81 920, DTBO 8 192, BOTA1 16 384 at 292 864, SYSTEM 6 914 048, USERDATA at 10 119 168 | PIT collection (mega.nz), `A6ELTE_USA_ATT.pit`, 4 648 B | `7aa13c1d5ebf7986857b69476e3f28b2fb5b44d01512d48b1a82dad6a4da4df4` |
-| `A6ELTE_USA_TMO.pit` | SM-A600T / A600T1 / A600U (A6, T-Mobile) | **different** (tag `LSI7880`): NA instead of HIDDEN; SYSTEM 6 799 360, USERDATA at 9 988 096 | PIT collection (mega.nz), `A6ELTE_USA_TMO.pit`, 4 648 B | `0c1794636b67f86aaa2b3753658dbbd080b13d9008394d4625e6a4484442a5e5` |
-| `A6ELTE_USA_SPR.pit` | SM-A600P (A6, Sprint) | **different** (tag `LSI7880`): 32 entries instead of 31 — adds CARRIER 9 945 088 + 92 160; NA instead of HIDDEN; USERDATA at 10 129 408 | PIT collection (mega.nz), `A6ELTE_USA_SPR.pit`, 4 780 B | `3b729bddde5d2bb446f0307a71c57ec33fc00475257c45e88fa722df60866c00` |
 
 The J6, A6 and J7 Prime variants are the concrete storage-size differences:
 the J6 (`J600GF`) has 240 MiB ODM + 100 MiB HIDDEN, the A6 (`A600GN`) 80 MiB
@@ -123,22 +113,18 @@ differs from its European twin in a real way except `ON7XELTE_KOR_SKT`, which
 is layout-identical to `ON7XELTE_SWA_OPEN`.
 
 **The ten families are now complete**: every stock PIT variant that
-full-repair-firmware.com's PIT collection lists for A320X, A600X, G610X,
-J530X, J701X, J710X, J730X, J600X, T580 and T585 is bundled (34 files), plus
-the FUS-sourced LTN/HIDDEN250M variants that the collection does not list.
-Out of scope and documented here: `J7XELTE_CHN_CMCC` (SM-J7108) and
-`J7XLTE_CHN_CTC` (SM-J7109) are Snapdragon `MSM8952`, and `ON7XLTE_CHN_OPEN`
-(SM-G6100) is `MSM8953` — not 7870. The S-Pen Tab A 10.1 (2016) family
-(SM-P580/P585, `GTANOTE*`) is a separate bootloader family and is not part of
-this bundle.
+full-repair-firmware.com's PIT collection lists for the supported Exynos 7870
+models (A320X, A600X, G610X, J530X, J701X, J710X, J730X, J600X, T580 and T585)
+is bundled (31 files), plus the FUS-sourced LTN/HIDDEN250M variants that the
+collection does not list.
 
 ## Bundle size and the scan cap
 
-The bundled set is 34 PITs. `pit-tool scan-aroma` used to keep at most 32
+The bundled set is 31 PITs. `pit-tool scan-aroma` used to keep at most 32
 PITs in its selectbox and silently dropped the rest, so the cap was raised
 to 96 (`SCAN_MAX_PITS` in `src/pit-tool/pit_tool.c`) and the arm64
 `pit-tool` was rebuilt; `scan-aroma --dir pitfiles` now reports
-`pitcount=34`.
+`pitcount=31`.
 
 ## How the CSC sweep was done
 
@@ -155,9 +141,6 @@ the CSC family representatives were pulled out:
 | SM-A600F | AFG EGY KSA LYS PAK THR TUN XSG | `A6LTE_EUR_OPEN` |
 | SM-A600FN | AMO ATO AUT BGL CAC DBT DPL ITV LUX MET ORX PHE PHN PRT ROM SEB SEK SER SKZ SWC TCL TPH XEF XEH XEU | (same EUR template) |
 | SM-A600G | BNG CAM GLB INS LAO NPL SMA THL XID XME XTC | `A6LTE_EUR_OPEN` (XME) |
-| SM-A600A / A600AZ | — | `A6ELTE_USA_ATT` (US carrier; PIT collection) |
-| SM-A600T / A600T1 / A600U | — | `A6ELTE_USA_TMO` (US carrier; PIT collection) |
-| SM-A600P | — | `A6ELTE_USA_SPR` (US carrier; PIT collection) |
 | SM-A600GN | BVO CHO GTO PGU TPA | `A6LTE_LTN_OPEN_OMR80M` (BVO) |
 | SM-A600N | KOO | `A6LTE_KOR_SINGLE` (KOR template; firmwarefile.com Google Drive mirror of SM-A600N LUC) |
 | SM-G610F | ACR AFG AFR BNG CAM DKR ECT EGY INS KSA LAO LYS MM1 MYM NPL PAK SIN THL THR TUN XFE XID XME XNZ XSG XSP | `ON7XELTE_SWA_OPEN` |
@@ -194,16 +177,14 @@ the CSC family representatives were pulled out:
 | SM-T585 | 31 CSCs | `GTAXLLTE_EUR_OPEN` |
 | SM-T585C | CHC | `GTAXLLTE_CHN_OPEN` (firmwarefile.com Google Drive mirror of SM-T585C CHC) |
 | SM-T585N0 | KOO | `GTAXLLTE_KOR_OPEN` (firmwarefile.com Google Drive mirror of SM-T585N0 KOO) |
-| SM-T587 | — | (no firmware on FUS) |
 | SM-J530K | KTC | `J5Y17LTE_KOR_OPEN` (PIT collection, mega.nz) — firmware still not downloadable (FUS 408; Drive/AFH/DropBox/OneDrive/mediafire/samfw dead or gated) |
 | SM-J530L | LUC | `J5Y17LTE_KOR_OPEN` (same PIT) |
 | SM-J530S | SKC | `J5Y17LTE_KOR_OPEN` (same PIT) |
 | SM-J730K | KTC | `J7Y17LTE_KOR_OPEN` (firmwarefile.com Google Drive mirror of SM-J730K KTC) |
-| SM-T587 | — | (no firmware on FUS; Tab A 10.1 2019, not 7870) |
 
 ## Where the PITs came from
 
-All 34 bundled files are **unmodified `*.pit` extracted from Samsung's official
+All 31 bundled files are **unmodified `*.pit` extracted from Samsung's official
 firmware** — the PIT lives inside the CSC tar of the firmware archive
 (`CSC_<CSC>_<model>...tar.md5` → `*.pit`). Firmware was downloaded with the
 GitHub downloader fork [`ananjaser1211/samloader`](https://github.com/ananjaser1211/samloader)
@@ -218,24 +199,12 @@ FUS does not serve the Korean carrier models at all (408 for every TAC of
 route: the official 4/5-file firmware zips mirrored on **firmwarefile.com**
 (Google Drive mirror, downloaded with `gdown`, archives deleted afterwards).
 
-**Seven more PITs (J6 KOR/LGT/LTN, G610M LTN, A6 USA ATT/TMO/SPR) came
-from the same PIT collection**: it lists one stock PIT per model family on
-mega.nz (public links, no account). Every file was downloaded with an
-anonymous mega session, checked with `pit-tool info` and diffed against its
-European twin before it was bundled:
-`J6LTE_KOR_OPEN.pit` (J600N), `J6LTE_KOR_LGT.pit` (J600L),
-`J6LTE_LTN_OPEN.pit` (J600GU), `ON7XELTE_LTN_OPEN.pit` (G610M),
-`A6ELTE_USA_ATT.pit` (A600A/AZ), `A6ELTE_USA_TMO.pit` (A600T/T1/U) and
-`A6ELTE_USA_SPR.pit` (A600P). The A6 USA PITs carry the `LSI7880` tag like
-the A3 2017 PIT (accepted by `pit-tool`); their layout uses an `NA`
-partition instead of `HIDDEN`. The collection's `J7XELTE_CHN_CMCC` /
-`J7XLTE_CHN_CTC` (SM-J7108/J7109, `MSM8952`) and `ON7XLTE_CHN_OPEN`
-(SM-G6100, `MSM8953`) are Snapdragon and were left out.
-
-Still on the collection's mega pages, not bundled: `GTACTIVE2LTE_EUR_OPEN.pit`
-(Tab Active 2), `GTAXLADWIFI_KOR_OPEN.pit` (Tab Advanced 2),
-`DEGAS2WIFI_CHN_BMW.pit` / `DEGASY18WIFI_CIS_SER.pit` (T230NW/T230NZ) — other
-7870 devices of the user's list, outside these ten families.
+**Four more PITs (J6 KOR/LGT/LTN, G610M LTN) came from the same PIT
+collection**: it lists one stock PIT per model family on mega.nz (public
+links, no account). Every file was downloaded with an anonymous mega session,
+checked with `pit-tool info` and diffed against its European twin before it
+was bundled: `J6LTE_KOR_OPEN.pit` (J600N), `J6LTE_KOR_LGT.pit` (J600L),
+`J6LTE_LTN_OPEN.pit` (J600GU) and `ON7XELTE_LTN_OPEN.pit` (G610M).
 
 | PIT file | Source firmware | Model | CSC / build | Auth |
 |---|---|---|---|---|
@@ -270,9 +239,6 @@ Still on the collection's mega pages, not bundled: `GTACTIVE2LTE_EUR_OPEN.pit`
 | `J6LTE_KOR_LGT.pit` | PIT collection (mega.nz `OR13EK5S!wr8aCxoCiHXtRTnuLuO6kjT4H0uXPSO3OKnUQe4P5G0`, 4 648 B) | SM-J600L | LGT template | mega.nz anonymous session |
 | `J6LTE_LTN_OPEN.pit` | PIT collection (mega.nz `3EsXWIAK!iA-EkkaQwGs9u08YHkMvuI5GoRGlvoq5r3NV2EuBdHc`, 4 648 B) | SM-J600GU | LTN template | mega.nz anonymous session |
 | `ON7XELTE_LTN_OPEN.pit` | PIT collection (mega.nz `iIMDXQiT!ta57TRVqHBvYlM7O1pO29DN-5ul-RQqhIktTcyN_Cns`, 4 260 B) | SM-G610M | LTN template | mega.nz anonymous session |
-| `A6ELTE_USA_ATT.pit` | PIT collection (mega.nz `zd1XRK7C!7cUBr3QLDwx1_5FEnnlubMBCDulwiegDN3atCBCHvZc`, 4 648 B) | SM-A600A/AZ | ATT template | mega.nz anonymous session |
-| `A6ELTE_USA_TMO.pit` | PIT collection (mega.nz `iUU0UASD!YRbc8DzIIq0Uf_5vocNeGn8ldiR8zqTaKop4u9HENfo`, 4 648 B) | SM-A600T/T1/U | TMO template | mega.nz anonymous session |
-| `A6ELTE_USA_SPR.pit` | PIT collection (mega.nz `PMNSkQCa!ZrZ2u_oc-9qGi-_rPCh9hX5bnf6zlw1Thrcspk7s6EU`, 4 780 B) | SM-A600P | SPR template | mega.nz anonymous session |
 
 AndroidFileHost reference: https://androidfilehost.com/?flid=321468&w=files
 (the three original seeds, sizes and `pit-tool info` dumps verified against
@@ -298,8 +264,8 @@ Notes on the auth used:
   `ON7XELTE_KOR_SKT`, `J7Y17LTE_KOR_OPEN`) were instead taken from the
   official 4/5-file firmware zips mirrored on firmwarefile.com and fetched
   with `gdown` (Google Drive mirror, no account needed).
-* `J530K/L/S`, `G610L`, `J600GU`, `J600GF`, `J600L`, `J600N`, the US
-  `A600A/T/P` and `T587` have no FUS-served firmware, so their PITs come
+* `J530K/L/S`, `G610L`, `J600GU`, `J600GF`, `J600L` and `J600N` have no
+  FUS-served firmware, so their PITs come
   from the full-repair-firmware.com PIT collection (mega.nz). FUS returns 408
   for every TAC of `J530K/L/S` (and never served the Korean carrier CSCs
   `KTC`/`LUC`/`SKC` at all), and every public firmware mirror (Drive, AFH,
@@ -313,18 +279,10 @@ Notes on the auth used:
 ## Scope: Exynos 7870 only
 
 This installer targets the **Exynos 7870 (`universal7870`) family** and the
-ten devices listed above. Earlier builds of this bundle also shipped PITs
-from other SoC families — they were removed:
+ten devices listed above. PIT files for any other device family are not
+supported and are not documented here.
 
-| Removed PIT | Model | Why it was removed |
-|---|---|---|
-| `A3XELTE_EUR_OPEN.pit` | SM-A310F (A3 2016) | Exynos 7580, not 7870 |
-| `J5XNLTE_EUR_OPEN.pit` | SM-J510F (J5 2016) | Snapdragon 415 (MSM8916), not 7870 |
-| `A5Y17LTE_EUR_OPEN.pit` | SM-A520F (A5 2017) | not in the supported device list |
-| `A7Y17LTE_EUR_OPEN_HIDDEN200M.pit` | SM-A720F (A7 2017) | not in the supported device list |
-| `A2CORELTE_MEA_OPEN.pit` | SM-A260F (A2 Core) | `LSI7570` board template, not 7870 |
-
-If you have a genuine stock `.pit` for one of those (or for a dual-SIM /
-Korean variant of the supported models), drop it into this folder (or onto
-your storage before flashing) and `scan-aroma` will pick it up automatically —
-no code change needed.
+If you have a genuine stock `.pit` for a dual-SIM / Korean variant of the
+supported models, drop it into this folder (or onto your storage before
+flashing) and `scan-aroma` will pick it up automatically — no code change
+needed.
