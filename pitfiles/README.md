@@ -31,11 +31,13 @@ Aroma UI or in `pit-tool apply`) that writes a PIT to the device.
 | `T580` | Galaxy Tab A (2016) 10.1", Wi-Fi | SM-T580 | `GTAXLWIFI_EUR_OPEN.pit` | 3864 B | 27 | `LSI7870` | `925b33164cbdbbdc72f18185bdb186f51abd4e252bc1095694460c273bb372cb` |
 | `T585` | Galaxy Tab A (2016) 10.1", LTE | SM-T585 / T585C / T585N0 | `GTAXLLTE_EUR_OPEN.pit` | 3996 B | 28 | `LSI7870` | `e6daa1cfe46f57c516ba998cb648da0586a500ac21083cbdaf325764d6b3f83d` |
 
-* **PIT tag** – thirty-three of the thirty-four stock PITs are tagged `LSI7870`.
-  The exception is the Galaxy A3 (2017) (`a3y17lte`): Samsung built the A3/A5/A7
-  2017 on the same `universal7870` board but reused the 7880 PIT template,
-  so its stock PIT is tagged `LSI7880`. `pit-tool` accepts both tags, reports
-  the real tag in `probe` (`pit_tag`), and refuses any other tag.
+* **PIT tag** – thirty of the thirty-four stock PITs are tagged `LSI7870`.
+  Four carry `LSI7880`: the Galaxy A3 (2017) (`a3y17lte`) and the three Galaxy
+  A6 USA PITs (`A6ELTE_USA_ATT`, `A6ELTE_USA_TMO`, `A6ELTE_USA_SPR`). Samsung
+  built the A3/A5/A7 2017 on the same `universal7870` board but reused the
+  7880 PIT template, so its stock PIT is tagged `LSI7880`; the A6 USA PITs are
+  tagged `LSI7880` as well (see the A6 USA note below). `pit-tool` accepts both
+  tags, reports the real tag in `probe` (`pit_tag`), and refuses any other tag.
 * **European PITs** – every device on the list has its European stock PIT
   bundled, i.e. the `*_EUR_OPEN.pit` template Samsung ships in the European
   CSC for that model. Three of the ten models do not use an `EUR` template at
